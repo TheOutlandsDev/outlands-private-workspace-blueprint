@@ -8,6 +8,12 @@ A useful learning map explains relationships without exposing internal implement
 
 This is a screenshot of an original HTML teaching fixture, not a screenshot of the native app or a live deployment. It contains only invented data. Native appearance and supported customization vary by release.
 
+For the runnable viewer, download
+[Learning System Explorer](https://github.com/TheOutlandsDev/learning-system-explorer)
+and open `dist/index.html` in a desktop browser. Its
+[methods](https://github.com/TheOutlandsDev/learning-system-explorer/blob/main/METHODS.md)
+give the expected graph results and the offline collector replay.
+
 ## 1. Try the local example first
 
 You need Python 3.9+ and a browser for this static demo. From the repository root:
