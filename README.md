@@ -139,6 +139,12 @@ screens a frozen text export before its first public push; it cannot authorize
 publication. The [project map](docs/23-what-this-project-demonstrates.md)
 links the inspectable examples.
 
+[Workflow Lab](https://github.com/TheOutlandsDev/workflow-lab) follows a fictional
+job from a draft estimate through a saved database revision. Its
+[methods and seeded replay](https://github.com/TheOutlandsDev/workflow-lab/blob/main/METHODS.md)
+show how to reproduce the 146.67 estimate and verify that a stale edit leaves
+the saved revision unchanged.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
