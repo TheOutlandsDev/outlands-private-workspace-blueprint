@@ -145,6 +145,11 @@ job from a draft estimate through a saved database revision. Its
 show how to reproduce the 146.67 estimate and verify that a stale edit leaves
 the saved revision unchanged.
 
+[Learning System Explorer](https://github.com/TheOutlandsDev/learning-system-explorer)
+provides a runnable 2D/3D viewer with fictional graphs. Its
+[methods and offline replay](https://github.com/TheOutlandsDev/learning-system-explorer/blob/main/METHODS.md)
+cover graph counts, searching, filtering, and status classification.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
