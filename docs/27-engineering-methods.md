@@ -71,3 +71,67 @@ content hashes, wait for required checks, and merge through the protected PR
 path. Verify the resulting default branch and distinguish hosted results from
 reader-host acceptance. Preserve the existing visibility and license. Follow
 the [publication review](22-publication-review.md) for the complete boundary.
+
+## Project RAG walkthrough
+
+Use these two offline examples to inspect document admission, access-filtered
+retrieval, and evidence scoring. Start with a checkout of this Blueprint, Git
+and Python 3.10 or later on Linux.
+
+### Admit fictional documents
+
+Open the [fictional corpus](../modules/reference-systems/fixtures/corpus.example.json).
+Each document has an ID, an admission flag, a rights declaration and an audience.
+For example, the handbook is available to owner and reader, and the owner note
+is available only to owner. The [retrieval guide](../modules/reference-systems/RETRIEVAL.md)
+explains how the engine validates the fixture and filters chunks before ranking.
+
+### Search as owner and reader
+
+From the Blueprint root, run the same query for both roles.
+
+```sh
+python3 -I -B modules/reference-systems/run.py retrieval --demo owner recovery
+python3 -I -B modules/reference-systems/run.py retrieval --demo reader recovery
+```
+
+| Demo role | Expected results for `recovery` |
+| --- | --- |
+| Owner | One result with `source_id` equal to `fictional-owner-note` |
+| Reader | An empty `results` array |
+
+Both outputs set `synthetic_fixture` to true and `answer_generated` to false.
+The demo role stands in for trusted caller context. Use the
+[integrated workspace](../modules/reference-systems/WORKSPACE.md) to see
+how its session supplies a role.
+
+### Replay evidence scoring
+
+In a separate directory, clone the public Retrieval Quality Evaluator.
+It scores its own lexical and extractive baseline against 26 authored
+fictional documents, using separate frozen tasks and expected answers.
+
+```sh
+git clone https://github.com/TheOutlandsDev/retrieval-quality-evaluator.git
+cd retrieval-quality-evaluator
+python3 -B -m unittest discover -s tests -v
+python3 -B -m rag_quality.cli --split development
+python3 -B -m rag_quality.cli --split heldout
+```
+
+| Split | Correct cases | Required abstentions satisfied |
+| --- | --- | --- |
+| Development | 8/8 | 4/4 |
+| Held-out fixtures | 8/8 | 4/4 |
+
+In each summary, look for `caseCorrectnessPasses` and
+`answerabilityPolicy.requiredAbstentionsSatisfied`. The evaluator measures
+ranking, source selection, claims, citations and abstention separately.
+An irrelevant citation can fail even when a relevant document was retrieved.
+The expected answers in both fixture splits are visible to readers.
+[Evaluator methods](https://github.com/TheOutlandsDev/retrieval-quality-evaluator/blob/main/METHODS.md)
+
+The Blueprint retrieval demo and the evaluator are independently runnable.
+This walkthrough uses their fixed fictional inputs and exercises local
+retrieval and scoring. Live ingestion, deployed access controls and model
+quality remain separate checks.

@@ -150,6 +150,10 @@ provides a runnable 2D/3D viewer with fictional graphs. Its
 [methods and offline replay](https://github.com/TheOutlandsDev/learning-system-explorer/blob/main/METHODS.md)
 cover graph counts, searching, filtering, and status classification.
 
+The [Project RAG walkthrough](docs/27-engineering-methods.md#project-rag-walkthrough)
+covers fictional document admission, owner and reader retrieval, and evidence
+scoring with the frozen Retrieval Quality Evaluator fixtures.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
