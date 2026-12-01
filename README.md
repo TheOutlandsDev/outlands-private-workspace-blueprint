@@ -154,6 +154,12 @@ The [Project RAG walkthrough](docs/27-engineering-methods.md#project-rag-walkthr
 covers fictional document admission, owner and reader retrieval, and evidence
 scoring with the frozen Retrieval Quality Evaluator fixtures.
 
+[Resource Pool Control Plane](https://github.com/TheOutlandsDev/resource-pool-control-plane)
+shows how a fictional node keeps an existing lease during maintenance. Its
+[seeded lease-and-drain replay](https://github.com/TheOutlandsDev/resource-pool-control-plane#replay-the-seeded-lease)
+verifies that liveness stays at HTTP 200 while readiness goes from 200 to 503
+and back to 200.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
