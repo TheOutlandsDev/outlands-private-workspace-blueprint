@@ -131,6 +131,8 @@ An irrelevant citation can fail even when a relevant document was retrieved.
 The expected answers in both fixture splits are visible to readers.
 [Evaluator methods](https://github.com/TheOutlandsDev/retrieval-quality-evaluator/blob/main/METHODS.md)
 
+To score Blueprint search and compare it with the evaluator’s baseline on both fictional splits, follow the [Blueprint retrieval replay](https://github.com/TheOutlandsDev/retrieval-quality-evaluator/blob/main/examples/blueprint-replay/README.md).
+
 The Blueprint retrieval demo and the evaluator are independently runnable.
 This walkthrough uses their fixed fictional inputs and exercises local
 retrieval and scoring. Live ingestion, deployed access controls and model
