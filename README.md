@@ -178,6 +178,12 @@ The [seeded replay](https://github.com/TheOutlandsDev/sqlite-backup-restore-repl
 recovers three records totaling 42, rejects a damaged archive at the checksum
 step, and catches a readable backup that is missing a record.
 
+[Coding Jobs Receipt Replay](https://github.com/TheOutlandsDev/coding-jobs-receipt-replay)
+checks approval receipts for two fictional coding jobs.
+The [seeded replay](https://github.com/TheOutlandsDev/coding-jobs-receipt-replay#run-the-replay)
+accepts matching approvals, rejects a changed patch, and rejects an approval
+copied from another job even when the patch and final source match.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
