@@ -172,6 +172,12 @@ The [seeded replay](https://github.com/TheOutlandsDev/pi-archive-receipt#pi-arch
 records a matching receipt, preserves the original timestamp on a duplicate,
 and leaves a batch pending when the reply carries the wrong checksum.
 
+[SQLite Backup and Restore Replay](https://github.com/TheOutlandsDev/sqlite-backup-restore-replay)
+restores a fictional ledger and checks its contents.
+The [seeded replay](https://github.com/TheOutlandsDev/sqlite-backup-restore-replay#seeded-sqlite-backup-and-restore-replay)
+recovers three records totaling 42, rejects a damaged archive at the checksum
+step, and catches a readable backup that is missing a record.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
