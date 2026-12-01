@@ -166,6 +166,12 @@ follows one fictional case from evidence capture through resolution. Its
 reopens the case, rejects a stale edit, requires a written resolution, and
 verifies that a planted fake secret stays out of saved evidence.
 
+[Pi Archive Receipt](https://github.com/TheOutlandsDev/pi-archive-receipt)
+shows how an archive collector stores a fictional telemetry batch and checks its receipt.
+The [seeded replay](https://github.com/TheOutlandsDev/pi-archive-receipt#pi-archive-receipt-replay)
+records a matching receipt, preserves the original timestamp on a duplicate,
+and leaves a batch pending when the reply carries the wrong checksum.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
