@@ -160,6 +160,12 @@ shows how a fictional node keeps an existing lease during maintenance. Its
 verifies that liveness stays at HTTP 200 while readiness goes from 200 to 503
 and back to 200.
 
+[Steven Incident Ledger](https://github.com/TheOutlandsDev/steven-incident-ledger)
+follows one fictional case from evidence capture through resolution. Its
+[seeded replay](https://github.com/TheOutlandsDev/steven-incident-ledger#run-the-seeded-replay)
+reopens the case, rejects a stale edit, requires a written resolution, and
+verifies that a planted fake secret stays out of saved evidence.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
