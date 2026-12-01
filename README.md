@@ -184,6 +184,12 @@ The [seeded replay](https://github.com/TheOutlandsDev/coding-jobs-receipt-replay
 accepts matching approvals, rejects a changed patch, and rejects an approval
 copied from another job even when the patch and final source match.
 
+[GGUF Metadata Replay](https://github.com/TheOutlandsDev/gguf-metadata-replay)
+inspects fictional GGUF metadata and stops before tensor data.
+The [seeded replay](https://github.com/TheOutlandsDev/gguf-metadata-replay#run-the-seeded-replay)
+reports three metadata entries and zero declared tensors, rejects truncated
+input, and omits paths and raw tokenizer strings from the default output.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
