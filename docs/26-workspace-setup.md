@@ -36,6 +36,10 @@ read-only local-context preflight and private-copy preparation commands. Use its
 new-directory helper before filling any secrets. It refuses an existing
 destination; inspect partial copies privately instead of overwriting them.
 
+Use the [Python Container Baseline](../examples/python-container-baseline/README.md)
+to replay a fictional health response and a missing route before building a
+container. The replay uses Python and a temporary loopback port.
+
 ## 3. Bring up one runtime module at a time
 
 | Order | Setup guide | Evidence before continuing |
