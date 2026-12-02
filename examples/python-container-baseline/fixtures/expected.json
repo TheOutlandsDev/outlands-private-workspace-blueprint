@@ -1,0 +1,18 @@
+[
+  {
+    "path": "/healthz",
+    "status": 200,
+    "body": {
+      "service": "cedar-python-demo",
+      "status": "ok"
+    }
+  },
+  {
+    "path": "/fictional-missing-route",
+    "status": 404,
+    "body": {
+      "service": "cedar-python-demo",
+      "status": "not_found"
+    }
+  }
+]
