@@ -190,6 +190,12 @@ The [seeded replay](https://github.com/TheOutlandsDev/gguf-metadata-replay#run-t
 reports three metadata entries and zero declared tensors, rejects truncated
 input, and omits paths and raw tokenizer strings from the default output.
 
+[Service Telemetry Privacy Replay](https://github.com/TheOutlandsDev/service-telemetry-privacy-replay)
+runs five fictional requests through a small WSGI application.
+The [seeded replay](https://github.com/TheOutlandsDev/service-telemetry-privacy-replay#run-the-seeded-replay)
+groups successful requests by route template and unknown paths under one label.
+A failing request returns 500 with planted values absent from logs and metrics.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
