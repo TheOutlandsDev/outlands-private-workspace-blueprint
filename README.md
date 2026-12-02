@@ -196,6 +196,12 @@ The [seeded replay](https://github.com/TheOutlandsDev/service-telemetry-privacy-
 groups successful requests by route template and unknown paths under one label.
 A failing request returns 500 with planted values absent from logs and metrics.
 
+[Service Backup Coverage Replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay)
+matches fictional service registrations to backup receipts.
+The [seeded replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay#run-the-seeded-replay)
+records a matching nonempty receipt, marks a missing receipt unverified,
+and rejects receipts for the wrong target or with zero bytes.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained
