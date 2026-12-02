@@ -137,3 +137,33 @@ The Blueprint retrieval demo and the evaluator are independently runnable.
 This walkthrough uses their fixed fictional inputs and exercises local
 retrieval and scoring. Live ingestion, deployed access controls and model
 quality remain separate checks.
+
+## From request telemetry to backup and restore
+
+Use these three replays to follow the evidence from a request through backup
+coverage and recovery. Each replay has its own fictional fixtures.
+
+Use Python 3.12 and run this command from the root of each replay checkout.
+
+```sh
+python3.12 -I -B replay.py
+```
+
+1. **Check request telemetry.** Two successful requests share a route
+   template, and two unknown paths share one label. A failing request returns
+   500. Its application logs and metrics omit the planted values.
+   [Run Service Telemetry Privacy Replay](https://github.com/TheOutlandsDev/service-telemetry-privacy-replay/blob/25e58aa0fb6f0336592d714bb7df0851e6790af3/README.md#run-the-seeded-replay) ·
+   [Expected output](https://github.com/TheOutlandsDev/service-telemetry-privacy-replay/blob/25e58aa0fb6f0336592d714bb7df0851e6790af3/fixtures/replay.expected.json)
+2. **Check backup coverage.** The matching 4,096-byte receipt is recorded.
+   The missing receipt stays unverified, and the wrong-target and zero-byte
+   receipts are flagged.
+   [Run Service Backup Coverage Replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay/blob/dd248d259e7ca083c4cf506c1af0bd6b874fdb52/README.md#run-the-seeded-replay) ·
+   [Expected output](https://github.com/TheOutlandsDev/service-backup-coverage-replay/blob/dd248d259e7ca083c4cf506c1af0bd6b874fdb52/fixtures/replay.expected.json)
+3. **Check the restored records.** The complete SQLite backup restores three
+   records totaling 42. Damage fails the checksum check, and the readable
+   backup missing a record fails the expected-state check.
+   [Run SQLite Backup and Restore Replay](https://github.com/TheOutlandsDev/sqlite-backup-restore-replay/blob/0185e2354765f3c383977e5d634bf2bc0187831f/README.md#seeded-sqlite-backup-and-restore-replay) ·
+   [Expected output](https://github.com/TheOutlandsDev/sqlite-backup-restore-replay/blob/0185e2354765f3c383977e5d634bf2bc0187831f/fixtures/replay.expected.json)
+
+A receipt records a backup result. The restore check confirms the recovered
+rows match the expected state.
