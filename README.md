@@ -145,6 +145,13 @@ job from a draft estimate through a saved database revision. Its
 show how to reproduce the 146.67 estimate and verify that a stale edit leaves
 the saved revision unchanged.
 
+[Workflow Dashboard](https://github.com/TheOutlandsDev/workflow-dashboard) shows how
+to plan fictional tasks, save a browser view, and archive and restore a task.
+Its [six-task browser replay](https://github.com/TheOutlandsDev/workflow-dashboard#run-the-six-task-replay)
+checks UTC due-date filters, reopens the saved view without changing SQLite,
+and verifies that archive and restore move the upcoming count from two to one
+and back to two.
+
 [Learning System Explorer](https://github.com/TheOutlandsDev/learning-system-explorer)
 provides a runnable 2D/3D viewer with fictional graphs. Its
 [methods and offline replay](https://github.com/TheOutlandsDev/learning-system-explorer/blob/main/METHODS.md)
