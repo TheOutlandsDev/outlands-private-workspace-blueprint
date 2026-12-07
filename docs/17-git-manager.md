@@ -18,6 +18,10 @@ python3 -I -B examples/app-tour/serve_demo.py --port 8766
 
 Open `http://127.0.0.1:8766/git-manager.html`. Stop the server with Ctrl+C when finished. It serves only the fixed demo files on loopback. It has no app APIs, identity sessions, collector, automatic refresh or Docker connection. See the [demo README](../examples/app-tour/README.md).
 
+Run the [seeded project coverage replay](../examples/git-manager-coverage/README.md)
+to combine fictional Git, source, and delivery observations. Compare a completed
+scan that found zero files with a project whose scan is unrecorded.
+
 ## 2. Set up a separate staging copy
 
 Build a small original view rather than publishing an existing private manager. Define a fixed registry of approved repository display names and locations in a private collector config. The browser should receive only projected status data, not filesystem paths, remotes with credentials or file contents.

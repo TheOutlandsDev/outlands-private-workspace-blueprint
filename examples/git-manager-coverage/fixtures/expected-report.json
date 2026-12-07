@@ -1,0 +1,28 @@
+{
+  "projects": [
+    {
+      "project": "Cedar",
+      "git_initialized": true,
+      "git_clean": true,
+      "source_scan_ok": true,
+      "source_files": 12,
+      "delivery_checks_reporting": 1
+    },
+    {
+      "project": "Juniper",
+      "git_initialized": true,
+      "git_clean": false,
+      "source_scan_ok": true,
+      "source_files": 0,
+      "delivery_checks_reporting": null
+    },
+    {
+      "project": "Willow",
+      "git_initialized": true,
+      "git_clean": null,
+      "source_scan_ok": null,
+      "source_files": null,
+      "delivery_checks_reporting": null
+    }
+  ]
+}

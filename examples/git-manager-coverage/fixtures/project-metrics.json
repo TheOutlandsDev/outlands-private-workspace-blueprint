@@ -1,0 +1,14 @@
+{
+  "git": [
+    {"project": "Cedar", "initialized": true, "clean": true},
+    {"project": "Juniper", "initialized": true, "clean": false},
+    {"project": "Willow", "initialized": true}
+  ],
+  "source": [
+    {"project": "Cedar", "scan_ok": true, "files": 12},
+    {"project": "Juniper", "scan_ok": true, "files": 0}
+  ],
+  "delivery": [
+    {"project": "Cedar", "reports": [true]}
+  ]
+}
