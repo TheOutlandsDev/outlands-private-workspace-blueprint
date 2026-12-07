@@ -1,0 +1,34 @@
+{
+  "firstSubmission": {
+    "state": "queued",
+    "reservationHeld": false
+  },
+  "reservation": {
+    "state": "reservation_held",
+    "reservationHeld": true
+  },
+  "cancellation": {
+    "state": "cancel_requested_held",
+    "reservationHeld": true
+  },
+  "secondJobBeforeReopen": "blocked",
+  "mismatchedTermination": "rejected",
+  "afterMismatch": {
+    "state": "cancel_requested_held",
+    "reservationHeld": true
+  },
+  "reopened": {
+    "state": "recovery_held",
+    "lastKnownState": "cancel_requested_held",
+    "reservationHeld": true
+  },
+  "secondJobDuringRecovery": "blocked",
+  "firstJobAfterMatchingEvidence": {
+    "state": "cancelled",
+    "reservationHeld": false
+  },
+  "secondJobAfterRelease": {
+    "state": "queued",
+    "reservationHeld": false
+  }
+}

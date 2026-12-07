@@ -1,0 +1,42 @@
+{
+  "observedAt": "2030-01-15T12:00:00.000Z",
+  "owner": "sub_maple",
+  "catalog": {
+    "contractVersion": "fabric-model-catalog/1-fixture",
+    "source": {
+      "provenance": "synthetic-fixture",
+      "observedAt": "2030-01-15T12:00:00.000Z",
+      "maxAgeSeconds": 30,
+      "freshness": "current"
+    },
+    "models": [
+      {
+        "id": "mdl_mapledemo",
+        "displayName": "Maple Fixture",
+        "backend": "ollama",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "installed": true,
+        "compatibility": "fixture-verified",
+        "taskKinds": ["development_review"],
+        "minGpuMemoryMiB": 2048
+      }
+    ]
+  },
+  "jobs": [
+    {"jobId": "j_maplea", "idempotencyKey": "idem_maple000a"},
+    {"jobId": "j_mapleb", "idempotencyKey": "idem_maple000b"}
+  ],
+  "reservation": {
+    "kind": "reservation-observed/1-fixture",
+    "source": "synthetic-fixture",
+    "jobId": "j_maplea",
+    "workerId": "w_maplefixture",
+    "deviceId": "d_maplefixture",
+    "fence": 1,
+    "epoch": "epoch_maple0001",
+    "claimDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "observedAt": "2030-01-15T12:00:00.000Z",
+    "exclusiveClaim": true
+  },
+  "mismatchedEpoch": "epoch_maple0002"
+}
