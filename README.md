@@ -167,6 +167,12 @@ shows how a fictional node keeps an existing lease during maintenance. Its
 verifies that liveness stays at HTTP 200 while readiness goes from 200 to 503
 and back to 200.
 
+The [Compute Fabric reservation recovery replay](examples/compute-fabric-recovery/README.md)
+shows how a fictional reservation stays held through cancellation and a normal
+reopen. The [methods](examples/compute-fabric-recovery/METHODS.md) explain why
+the replay rejects a mismatched epoch and how matching termination evidence
+lets the next job queue.
+
 [Steven Incident Ledger](https://github.com/TheOutlandsDev/steven-incident-ledger)
 follows one fictional case from evidence capture through resolution. Its
 [seeded replay](https://github.com/TheOutlandsDev/steven-incident-ledger#run-the-seeded-replay)
