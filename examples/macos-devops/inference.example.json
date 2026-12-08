@@ -1,0 +1,20 @@
+{
+  "prompt": "Add the fictional line totals 12 and 3. Reply with one JSON object with exactly one integer property named sum.",
+  "expected": {
+    "sum": 15
+  },
+  "rag": {
+    "attachment_name": "fictional-inventory.txt",
+    "attachment_text": "Fictional inventory record. The verification code is TERN-4726.\n",
+    "prompt": "Use only this chat's attachment. Reply with one JSON object with exactly one string property named code. If no attachment is available, use NOT_FOUND.",
+    "expected_with_attachment": {"code": "TERN-4726"},
+    "expected_without_attachment": {"code": "NOT_FOUND"},
+    "expected_new_tasks_per_chat": 0,
+    "expected_new_automations_per_chat": 0
+  },
+  "publish_checks": {
+    "first_admin_and_signed_out_denial": "NOT_RUN",
+    "webui_fictional_answer": "NOT_RUN",
+    "rag_no_tasks_or_automations": "NOT_RUN"
+  }
+}

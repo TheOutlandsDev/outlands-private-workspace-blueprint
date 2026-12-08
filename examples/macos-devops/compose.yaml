@@ -1,0 +1,28 @@
+{
+  "name": "outlands-macos-devops",
+  "services": {
+    "open-webui": {
+      "image": "${OPEN_WEBUI_IMAGE:?Use the reviewed ARM64 image pin}",
+      "platform": "linux/arm64",
+      "ports": [
+        "127.0.0.1:3100:8080"
+      ],
+      "environment": {
+        "WEBUI_AUTH": "true",
+        "ENABLE_SIGNUP": "false",
+        "ENABLE_OPENAI_API": "false",
+        "ENABLE_OLLAMA_API": "true",
+        "ENABLE_AUTOMATIONS": "false",
+        "OFFLINE_MODE": "true",
+        "OLLAMA_BASE_URL": "http://host.docker.internal:11434",
+        "WEBUI_SECRET_KEY_FILE": "/app/backend/data/.webui_secret_key"
+      },
+      "volumes": [
+        "open-webui-data:/app/backend/data"
+      ]
+    }
+  },
+  "volumes": {
+    "open-webui-data": {}
+  }
+}
