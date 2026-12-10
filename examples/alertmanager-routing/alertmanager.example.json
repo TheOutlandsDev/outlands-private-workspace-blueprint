@@ -1,0 +1,37 @@
+{
+  "global": {
+    "smtp_smarthost": "127.0.0.1:2525",
+    "smtp_from": "alerts@example.invalid",
+    "smtp_require_tls": false
+  },
+  "route": {
+    "receiver": "discard",
+    "group_by": ["alertname"],
+    "group_wait": "200ms",
+    "group_interval": "400ms",
+    "repeat_interval": "1h",
+    "routes": [
+      {
+        "receiver": "fictional-inbox",
+        "matchers": ["alertname=\"FableShelfDelay\""]
+      }
+    ]
+  },
+  "receivers": [
+    {"name": "discard"},
+    {
+      "name": "fictional-inbox",
+      "email_configs": [
+        {
+          "to": "inbox@example.invalid",
+          "send_resolved": true,
+          "headers": {
+            "Subject": "{{ .Status }} {{ .CommonLabels.service }} {{ .CommonLabels.severity }}"
+          },
+          "text": "Service: {{ .CommonLabels.service }}\nSeverity: {{ .CommonLabels.severity }}\nState: {{ .Status }}\n",
+          "html": "<p>Service: {{ .CommonLabels.service }}</p><p>Severity: {{ .CommonLabels.severity }}</p><p>State: {{ .Status }}</p>"
+        }
+      ]
+    }
+  ]
+}

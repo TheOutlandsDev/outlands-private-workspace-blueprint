@@ -212,6 +212,10 @@ The [seeded replay](https://github.com/TheOutlandsDev/service-telemetry-privacy-
 groups successful requests by route template and unknown paths under one label.
 A failing request returns 500 with planted values absent from logs and metrics.
 
+The [Alertmanager routing replay](examples/alertmanager-routing/README.md)
+checks firing and resolved messages, discards an unmatched alert, and verifies
+that a planted annotation stays out of messages delivered to a test inbox.
+
 [Service Backup Coverage Replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay)
 matches fictional service registrations to backup receipts.
 The [seeded replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay#run-the-seeded-replay)

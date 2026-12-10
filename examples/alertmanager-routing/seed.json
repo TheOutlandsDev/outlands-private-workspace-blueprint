@@ -1,0 +1,23 @@
+{
+  "matched": {
+    "alertname": "FableShelfDelay",
+    "service": "fable-shelf",
+    "severity": "warning"
+  },
+  "unmatched": {
+    "alertname": "FableShelfInventory",
+    "service": "fable-shelf",
+    "severity": "warning"
+  },
+  "planted_marker": "FICTIONAL-NOTE-WILLOW-LANTERN",
+  "expected": {
+    "alert_lifecycle": {"firing": 1, "resolved": 1},
+    "unmatched_alert": {"accepted_by_alertmanager": true, "received": 0},
+    "privacy_filter": {
+      "annotation_present_at_source": true,
+      "allowed_fields_received": true,
+      "marker_found_in_message": false,
+      "received": 1
+    }
+  }
+}
