@@ -32,7 +32,7 @@ receivers:
   - name: discard-lab
 ```
 
-Do not copy it over production routing: that would suppress notifications. Validate a lab copy with `amtool check-config alertmanager.yml` using the matching release. To test routing later, use a deliberately approved test receiver and alert. Record whether a message was actually delivered; valid YAML alone does not prove delivery.
+Do not copy it over production routing: that would suppress notifications. Validate a lab copy with `amtool check-config alertmanager.yml` using the matching release. To test routing later, use a deliberately approved test receiver and alert. Record whether a message was actually delivered; valid YAML alone does not prove delivery. Run the [seeded routing replay](../examples/alertmanager-routing/README.md) to check delivery in a disposable loopback SMTP inbox.
 
 ## 3. Match the OUTLANDS design
 
