@@ -196,6 +196,9 @@ checks approval receipts for two fictional coding jobs.
 The [seeded replay](https://github.com/TheOutlandsDev/coding-jobs-receipt-replay#run-the-replay)
 accepts matching approvals, rejects a changed patch, and rejects an approval
 copied from another job even when the patch and final source match.
+The [approval, install, and rollback example](examples/coding-jobs-rollback/README.md)
+applies a fictional approved patch in a disposable checkout, rejects changed
+inputs, and checks that rollback restores the original file hashes.
 
 [GGUF Metadata Replay](https://github.com/TheOutlandsDev/gguf-metadata-replay)
 inspects fictional GGUF metadata and stops before tensor data.
