@@ -222,6 +222,10 @@ The [seeded replay](https://github.com/TheOutlandsDev/service-backup-coverage-re
 records a matching nonempty receipt, marks a missing receipt unverified,
 and rejects receipts for the wrong target or with zero bytes.
 
+The [Grafana dashboard backup and restore replay](examples/grafana-dashboard-restore/README.md)
+checks that a restored dashboard can query its datasource and detects a stale
+snapshot or a missing datasource even when Grafana is healthy.
+
 ## Design direction
 
 Charcoal surfaces, a red digital-wall motif, clear service labels and restrained

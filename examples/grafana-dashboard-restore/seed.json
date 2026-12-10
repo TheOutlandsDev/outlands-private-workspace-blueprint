@@ -1,0 +1,51 @@
+{
+  "dashboard": {
+    "uid": "orchid-bell-recovery",
+    "title": "Orchid Bell recovery",
+    "schemaVersion": 41,
+    "panels": [
+      {
+        "id": 1,
+        "type": "stat",
+        "title": "Fictional jobs",
+        "gridPos": {"h": 6, "w": 12, "x": 0, "y": 0},
+        "datasource": {"type": "prometheus", "uid": "orchid-bell-metrics"},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "prometheus", "uid": "orchid-bell-metrics"},
+            "expr": "orchid_bell_jobs",
+            "instant": true,
+            "range": false
+          }
+        ]
+      }
+    ]
+  },
+  "datasource": {
+    "uid": "orchid-bell-metrics",
+    "name": "Orchid Bell fixture",
+    "type": "prometheus",
+    "access": "proxy",
+    "jsonData": {"httpMethod": "GET", "prometheusType": "Prometheus", "prometheusVersion": "2.50.1"}
+  },
+  "sample": {"metric": "orchid_bell_jobs", "value": 17},
+  "expected": {
+    "complete_restore": {
+      "healthy": true,
+      "dashboard_uid": "orchid-bell-recovery",
+      "datasource_uid": "orchid-bell-metrics",
+      "query": "ok",
+      "samples": [17],
+      "fixture_queries": 1
+    },
+    "stale_snapshot": {"healthy": true, "dashboard": "missing", "fixture_queries": 0},
+    "missing_datasource": {
+      "healthy": true,
+      "dashboard_uid": "orchid-bell-recovery",
+      "datasource_uid": "orchid-bell-metrics",
+      "query": "missing_datasource",
+      "fixture_queries": 0
+    }
+  }
+}

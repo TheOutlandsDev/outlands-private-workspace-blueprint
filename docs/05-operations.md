@@ -20,6 +20,10 @@ Display **UNKNOWN** when source data is missing and **STALE** when it exceeds th
 
 Define a consistent snapshot method for each app's database and files. A live directory copy may not be application-consistent. Include configuration, state, and the information needed to retrieve the correct image version. Keep secrets in protected recovery storage rather than in the public repository. Grafana's backup guide covers configuration, plugin data, and databases, and calls out stopping Grafana for an integrity-preserving SQLite copy. [Grafana backups](https://grafana.com/docs/grafana/latest/administration/back-up-grafana/)
 
+Use the [seeded Grafana restore replay](../examples/grafana-dashboard-restore/README.md)
+to check that a healthy restored instance serves the expected dashboard and
+that the saved panel can still query its datasource.
+
 Use these labels honestly:
 
 | Label | Evidence required |
