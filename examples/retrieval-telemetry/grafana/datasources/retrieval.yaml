@@ -1,0 +1,16 @@
+apiVersion: 1
+
+datasources:
+  - name: Fictional retrieval counts
+    uid: retrieval-counts
+    type: grafana-clickhouse-datasource
+    access: proxy
+    editable: false
+    jsonData:
+      host: clickhouse
+      port: 9000
+      protocol: native
+      username: telemetry_reader
+      defaultDatabase: telemetry
+    secureJsonData:
+      password: $REPLAY_READER_PASSWORD
