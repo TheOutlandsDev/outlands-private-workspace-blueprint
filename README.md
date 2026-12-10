@@ -216,6 +216,9 @@ The [Alertmanager routing replay](examples/alertmanager-routing/README.md)
 checks firing and resolved messages, discards an unmatched alert, and verifies
 that a planted annotation stays out of messages delivered to a test inbox.
 
+The [backup source preflight replay](examples/backup-source-preflight/README.md)
+checks the mount, readiness marker, and payload before a backup starts.
+
 [Service Backup Coverage Replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay)
 matches fictional service registrations to backup receipts.
 The [seeded replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay#run-the-seeded-replay)
