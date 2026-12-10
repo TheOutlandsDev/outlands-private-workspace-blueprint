@@ -1,0 +1,10 @@
+apiVersion: 1
+
+providers:
+  - name: fictional-retrieval
+    orgId: 1
+    type: file
+    allowUiUpdates: false
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

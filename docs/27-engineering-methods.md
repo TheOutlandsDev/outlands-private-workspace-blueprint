@@ -138,6 +138,13 @@ This walkthrough uses their fixed fictional inputs and exercises local
 retrieval and scoring. Live ingestion, deployed access controls and model
 quality remain separate checks.
 
+### Replay counts-only retrieval telemetry
+
+Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
+to see a local retrieval service feed one count per outcome into ClickHouse
+and Grafana. The Compose rehearsal checks a match, a no-match response,
+and a source integrity failure.
+
 ## From request telemetry to backup and restore
 
 Use these three replays to follow the evidence from a request through backup

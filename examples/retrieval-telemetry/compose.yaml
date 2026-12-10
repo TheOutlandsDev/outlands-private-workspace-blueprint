@@ -1,0 +1,81 @@
+services:
+  retrieval:
+    image: python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+    command: ["python", "-I", "-B", "/demo/retrieval.py"]
+    user: "65534:65534"
+    read_only: true
+    volumes:
+      - type: bind
+        source: ${REPLAY_ASSET_DIR:?Run the retrieval telemetry rehearsal}/retrieval.py
+        target: /demo/retrieval.py
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${REPLAY_ASSET_DIR:?Run the retrieval telemetry rehearsal}/fixture.json
+        target: /demo/fixture.json
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [replay]
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.7-alpine@sha256:2a36c138b8ed843fad95cf41e67df74bdfb6f1b5d7cedded62884b90add251db
+    environment:
+      CLICKHOUSE_DB: telemetry
+      CLICKHOUSE_USER: telemetry_loader
+      CLICKHOUSE_PASSWORD: ${REPLAY_LOADER_PASSWORD:?Run the retrieval telemetry rehearsal}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+    networks: [replay]
+
+  grafana:
+    image: grafana/grafana:13.2.0@sha256:3fd54ae1214669f8355f065ec9f6445d5279a3d77095ab048ca045685272429b
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${REPLAY_GRAFANA_PASSWORD:?Run the retrieval telemetry rehearsal}
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+      REPLAY_READER_PASSWORD: ${REPLAY_READER_PASSWORD:?Run the retrieval telemetry rehearsal}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - type: bind
+        source: ${REPLAY_PLUGIN_DIR:?Run the retrieval telemetry rehearsal}
+        target: /var/lib/grafana/plugins/grafana-clickhouse-datasource
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${REPLAY_ASSET_DIR:?Run the retrieval telemetry rehearsal}/grafana/datasources/retrieval.yaml
+        target: /etc/grafana/provisioning/datasources/retrieval.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${REPLAY_ASSET_DIR:?Run the retrieval telemetry rehearsal}/grafana/dashboards/provider.yaml
+        target: /etc/grafana/provisioning/dashboards/provider.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${REPLAY_ASSET_DIR:?Run the retrieval telemetry rehearsal}/grafana/outcomes.json
+        target: /var/lib/grafana/dashboards/outcomes.json
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [replay]
+
+networks:
+  replay:
+    internal: true
+
+volumes:
+  clickhouse-data:
+  grafana-data:

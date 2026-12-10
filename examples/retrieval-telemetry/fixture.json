@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "question": "Who owns the fictional Quillbarrow Relay?",
+  "sources": {
+    "quillbarrow-draft": {
+      "text": "status: draft\nFictional ownership note.\nQuillbarrow Relay | owner | Vale\n",
+      "sha256": "0ef5e484673273e2216b62b80666fc26dbb5c87f75233183bdb9365ed8a75ac8"
+    },
+    "quillbarrow-current": {
+      "text": "status: current\nFictional ownership record.\nQuillbarrow Relay | owner | Neri\n",
+      "sha256": "c11915b1a2e8ece8ac538fe144bb7e05476631e423cc7a7928e57f341a0a96d7"
+    },
+    "quillbarrow-current-damaged": {
+      "text": "status: current\nFictional ownership record.\nQuillbarrow Relay | owner | Mori\n",
+      "sha256": "c11915b1a2e8ece8ac538fe144bb7e05476631e423cc7a7928e57f341a0a96d7"
+    }
+  }
+}

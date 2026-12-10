@@ -1,0 +1,31 @@
+{
+  "uid": "fictional-retrieval-outcomes",
+  "title": "Fictional retrieval outcomes",
+  "schemaVersion": 39,
+  "editable": false,
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Runs per outcome",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 8 },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "retrieval-counts"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "retrieval-counts"
+          },
+          "editorType": "sql",
+          "pluginVersion": "4.24.0",
+          "format": 1,
+          "rawSql": "SELECT outcome AS label, sum(runs) AS runs FROM telemetry.retrieval_outcomes GROUP BY outcome ORDER BY outcome"
+        }
+      ]
+    }
+  ]
+}
