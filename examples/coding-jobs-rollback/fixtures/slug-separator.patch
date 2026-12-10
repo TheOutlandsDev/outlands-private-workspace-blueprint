@@ -1,0 +1,7 @@
+diff --git a/slug.py b/slug.py
+--- a/slug.py
++++ b/slug.py
+@@ -5,2 +5,2 @@
+ if __name__ == "__main__":
+-    print("_".join(sys.argv[1].lower().split()))
++    print("-".join(sys.argv[1].lower().split()))

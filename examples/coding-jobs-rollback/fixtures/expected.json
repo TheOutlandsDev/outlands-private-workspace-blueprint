@@ -1,0 +1,21 @@
+[
+  {
+    "case": "approved_patch",
+    "result": "installed_and_restored",
+    "baseline_slug": "copper_finch",
+    "installed_slug": "copper-finch",
+    "installed_hash_matches_approval": true,
+    "restored_slug": "copper_finch",
+    "baseline_hashes_restored": true
+  },
+  {
+    "case": "changed_patch",
+    "result": "patch_changed",
+    "checkout_unchanged": true
+  },
+  {
+    "case": "stale_checkout",
+    "result": "stale_checkout",
+    "checkout_unchanged": true
+  }
+]
