@@ -1,0 +1,5 @@
+{
+  "initial": {"birch:counter": "12", "birch:marker": "draft"},
+  "update": {"key": "birch:counter", "value": "19"},
+  "delete": "birch:marker"
+}

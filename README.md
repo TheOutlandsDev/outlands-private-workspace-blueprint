@@ -262,6 +262,10 @@ The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.m
 verifies two versions of a fictional project and checks that a wrong password
 leaves the restore target empty.
 
+The [Redis append-only file recovery replay](examples/redis-aof-recovery/README.md)
+checks which fictional keys survive restarts and verifies strict startup
+refuses a truncated append-only log copy.
+
 The [WebDAV verified transfer replay](examples/webdav-transfer-replay/README.md)
 checks the SHA-256 of a staged fictional file before moving it and verifies
 that an occupied destination stays intact.
