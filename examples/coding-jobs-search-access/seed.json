@@ -1,0 +1,48 @@
+{
+  "grants": {"fixture-owner": true, "fixture-member": false},
+  "jobs": [
+    ["CJ-101", "Copper Quill report", "Add a cedartrace summary to the fictional report."],
+    ["CJ-102", "Copper Quill import", "Index a quarternote field in the fictional importer."]
+  ],
+  "cases": {
+    "authorized": {
+      "remote_user": "fixture-owner",
+      "requests": [
+        {
+          "term": "cedartrace",
+          "status": "200 OK",
+          "body": {"jobs": [{"job_id": "CJ-101", "title": "Copper Quill report"}]},
+          "uses_sqlite": true
+        },
+        {
+          "term": "lilacband",
+          "status": "200 OK",
+          "body": {"jobs": []},
+          "uses_sqlite": true
+        }
+      ]
+    },
+    "signed_out": {
+      "remote_user": null,
+      "requests": [
+        {
+          "term": "cedartrace",
+          "status": "401 Unauthorized",
+          "body": {"error": "Search unavailable for this account."},
+          "uses_sqlite": false
+        }
+      ]
+    },
+    "signed_in_without_permission": {
+      "remote_user": "fixture-member",
+      "requests": [
+        {
+          "term": "cedartrace",
+          "status": "403 Forbidden",
+          "body": {"error": "Search unavailable for this account."},
+          "uses_sqlite": false
+        }
+      ]
+    }
+  }
+}
