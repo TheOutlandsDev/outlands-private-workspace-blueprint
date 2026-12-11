@@ -239,6 +239,10 @@ The [storage headroom replay](examples/storage-headroom/README.md)
 checks measured capacity on the intended filesystem and reports reclaimable
 estimates separately.
 
+The [Docker volume reference replay](examples/docker-volume-inventory/README.md)
+checks running and stopped container references and reports unknown when
+a listed inspection is missing.
+
 The [backup source preflight replay](examples/backup-source-preflight/README.md)
 checks the mount, readiness marker, and payload before a backup starts.
 
