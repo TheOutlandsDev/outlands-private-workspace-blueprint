@@ -1,0 +1,8 @@
+{
+  "payload": "Kite Atlas. Synthetic OCI layer for integrity replay.\n",
+  "manifest_digests": {
+    "amd64": "sha256:d7676be22bf8a6e80a36c8e8d7e77504196f63e9c761d5e4959911ccd49d7bba",
+    "arm64": "sha256:7fff5aa91227a5ff74c6cbfada87f2497291bf5b747d51191be6dcc2de38757f"
+  },
+  "layer_digest": "sha256:e6e58bb968ec6b103ea2240b7002a49bf7e9b9cc9d5f3db682164d5062ea19ac"
+}
