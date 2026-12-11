@@ -20,6 +20,10 @@ Use the [seeded textfile publishing replay](../examples/textfile-metrics-publish
 to publish a measured zero and verify that interrupted or invalid updates
 preserve the last complete reading and its timestamp.
 
+Use the [seeded Alloy and Loki log privacy replay](../examples/alloy-loki-log-privacy/README.md)
+to verify stored log lines and labels while filtering out planted fields and
+malformed input.
+
 ## Back up state, then prove recovery
 
 Define a consistent snapshot method for each app's database and files. A live directory copy may not be application-consistent. Include configuration, state, and the information needed to retrieve the correct image version. Keep secrets in protected recovery storage rather than in the public repository. Grafana's backup guide covers configuration, plugin data, and databases, and calls out stopping Grafana for an integrity-preserving SQLite copy. [Grafana backups](https://grafana.com/docs/grafana/latest/administration/back-up-grafana/)

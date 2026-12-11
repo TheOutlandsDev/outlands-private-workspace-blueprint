@@ -1,0 +1,54 @@
+loki.source.api "fixture" {
+  http {
+    listen_address = "127.0.0.1"
+    listen_port    = @INGEST_PORT@
+  }
+  grpc {
+    listen_address = "127.0.0.1"
+    listen_port    = @INGEST_GRPC_PORT@
+  }
+  use_incoming_timestamp = true
+  forward_to             = [loki.process.public_fixture.receiver]
+}
+
+loki.process "public_fixture" {
+  stage.json {
+    expressions = {
+      event   = "event",
+      outcome = "outcome",
+    }
+    drop_malformed = true
+  }
+
+  stage.template {
+    source   = "public_line"
+    template = "{{ $key := printf \"%v:%v\" .event .outcome }}{{ if eq $key \"job_completed:ok\" }}{\"event\":\"job_completed\",\"outcome\":\"ok\"}{{ else if eq $key \"job_retried:retry\" }}{\"event\":\"job_retried\",\"outcome\":\"retry\"}{{ else if eq $key \"job_control:ok\" }}{\"event\":\"job_control\",\"outcome\":\"ok\"}{{ else }}DISCARD{{ end }}"
+  }
+
+  stage.drop {
+    source              = "public_line"
+    value               = "DISCARD"
+    drop_counter_reason = "outside_fixture_schema"
+  }
+
+  stage.output {
+    source = "public_line"
+  }
+
+  stage.static_labels {
+    values = { service_name = "fictional-quay" }
+  }
+
+  stage.label_keep {
+    values = ["service_name"]
+  }
+
+  forward_to = [loki.write.scratch.receiver]
+}
+
+loki.write "scratch" {
+  endpoint {
+    url        = "http://127.0.0.1:@LOKI_PORT@/loki/api/v1/push"
+    batch_wait = "100ms"
+  }
+}
