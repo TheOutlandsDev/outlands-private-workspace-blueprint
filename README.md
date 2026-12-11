@@ -251,6 +251,10 @@ The [Docker Compose configuration replay](examples/compose-config-replay/README.
 checks how override order changes a fictional service and its hash, and
 verifies that Compose refuses a missing input.
 
+The [OCI image archive verification replay](examples/oci-image-archive-verification/README.md)
+checks the selected platform and the manifest, config, and layer digests
+in a fictional archive before any import.
+
 The [Docker volume reference replay](examples/docker-volume-inventory/README.md)
 checks running and stopped container references and reports unknown when
 a listed inspection is missing.
