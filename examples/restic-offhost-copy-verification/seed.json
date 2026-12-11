@@ -1,0 +1,28 @@
+{
+  "ledger": "Silver Quay training ledger\nCrate 03 | 12 paper tokens\nCrate 08 | 3 paper tokens\n",
+  "note": "Fictional transfer exercise materials only.\n",
+  "snapshot_time": "2025-05-20 12:00:00",
+  "expected": {
+    "verified_copy": {
+      "status": "verified",
+      "missing": 0,
+      "unexpected": 0,
+      "size_mismatches": 0,
+      "digest_mismatches": 0
+    },
+    "incomplete_copy": {
+      "status": "rejected",
+      "missing": 1,
+      "unexpected": 0,
+      "size_mismatches": 0,
+      "digest_mismatches": 0
+    },
+    "same_size_corruption": {
+      "status": "rejected",
+      "missing": 0,
+      "unexpected": 0,
+      "size_mismatches": 0,
+      "digest_mismatches": 1
+    }
+  }
+}

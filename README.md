@@ -273,6 +273,10 @@ The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.m
 verifies two versions of a fictional project and checks that a wrong password
 leaves the restore target empty.
 
+The [off-host Restic repository copy verification replay](examples/restic-offhost-copy-verification/README.md)
+checks a fictional repository copy for missing files and same-size corruption
+against a frozen source manifest.
+
 The [Redis append-only file recovery replay](examples/redis-aof-recovery/README.md)
 checks which fictional keys survive restarts and verifies strict startup
 refuses a truncated append-only log copy.
