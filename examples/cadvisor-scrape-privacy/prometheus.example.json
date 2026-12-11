@@ -1,0 +1,27 @@
+{
+  "global": {"scrape_interval": "1s", "scrape_timeout": "1s"},
+  "scrape_configs": [
+    {
+      "job_name": "fixture-cadvisor",
+      "static_configs": [
+        {"targets": ["127.0.0.1:1"], "labels": {"instance": "fixture-exporter"}}
+      ],
+      "metric_relabel_configs": [
+        {
+          "source_labels": ["__name__"],
+          "regex": "container_memory_working_set_bytes",
+          "action": "keep"
+        },
+        {"regex": "workload", "action": "labeldrop"},
+        {
+          "source_labels": ["container_label_com_docker_compose_service", "name"],
+          "regex": "binder;fixture-binder-(east|west)",
+          "target_label": "workload",
+          "replacement": "binder-$1"
+        },
+        {"source_labels": ["workload"], "regex": "binder-(east|west)", "action": "keep"},
+        {"regex": "__name__|workload|job|instance", "action": "labelkeep"}
+      ]
+    }
+  ]
+}

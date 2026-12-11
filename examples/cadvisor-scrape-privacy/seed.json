@@ -1,0 +1,9 @@
+{
+  "samples": [
+    "container_memory_working_set_bytes{container_label_com_docker_compose_service=\"binder\",name=\"fixture-binder-east\",id=\"/fiction/copper-east\",image=\"registry.example.invalid/fiction/east:seed\",container_label_fixture_path=\"/fiction/scratch/east\"} 1048576",
+    "container_memory_working_set_bytes{container_label_com_docker_compose_service=\"binder\",name=\"fixture-binder-west\",id=\"/fiction/copper-west\",image=\"registry.example.invalid/fiction/west:seed\",container_label_fixture_path=\"/fiction/scratch/west\"} 2097152",
+    "container_memory_working_set_bytes{container_label_com_docker_compose_service=\"unapproved\",name=\"fixture-unknown\",workload=\"binder-east\"} 4194304",
+    "container_cpu_usage_seconds_total{container_label_com_docker_compose_service=\"binder\",name=\"fixture-binder-east\"} 99"
+  ],
+  "expected_values": {"binder-east": 1048576, "binder-west": 2097152}
+}

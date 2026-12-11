@@ -212,6 +212,10 @@ The [seeded replay](https://github.com/TheOutlandsDev/service-telemetry-privacy-
 groups successful requests by route template and unknown paths under one label.
 A failing request returns 500 with planted values absent from logs and metrics.
 
+The [cAdvisor scrape privacy replay](examples/cadvisor-scrape-privacy/README.md)
+uses a fictional exporter and disposable Prometheus to verify which workload
+metrics and labels are stored after relabeling.
+
 The [Alloy and Loki log privacy replay](examples/alloy-loki-log-privacy/README.md)
 checks which fictional log lines and stream labels Loki stores after
 projection and malformed-input filtering.
