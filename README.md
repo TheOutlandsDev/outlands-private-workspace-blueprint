@@ -239,6 +239,10 @@ prior attempt for review.
 The [Prometheus alert rule replay](examples/prometheus-rule-replay/README.md)
 checks when fresh, stale, and missing fictional metrics produce alerts.
 
+The [Prometheus bind-mounted config reload replay](examples/prometheus-bind-mounted-reload/README.md)
+checks which scratch config is mounted and which fictional targets are
+healthy after a reload.
+
 The [Alertmanager routing replay](examples/alertmanager-routing/README.md)
 checks firing and resolved messages, discards an unmatched alert, and verifies
 that a planted annotation stays out of messages delivered to a test inbox.
