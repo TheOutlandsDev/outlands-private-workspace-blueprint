@@ -27,6 +27,10 @@ Use the [seeded Grafana restore replay](../examples/grafana-dashboard-restore/RE
 to check that a healthy restored instance serves the expected dashboard and
 that the saved panel can still query its datasource.
 
+Use the [seeded ClickHouse restore replay](../examples/clickhouse-backup-restore/README.md)
+to verify restored rows and partition coverage after the database reports
+that the restore completed.
+
 Use these labels honestly:
 
 | Label | Evidence required |
