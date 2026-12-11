@@ -1,0 +1,5 @@
+services:
+  press:
+    environment:
+      PRESS_MODE: layout-proof
+      PRESS_LAYOUT: two-column

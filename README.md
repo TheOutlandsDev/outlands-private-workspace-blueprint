@@ -247,6 +247,10 @@ The [storage headroom replay](examples/storage-headroom/README.md)
 checks measured capacity on the intended filesystem and reports reclaimable
 estimates separately.
 
+The [Docker Compose configuration replay](examples/compose-config-replay/README.md)
+checks how override order changes a fictional service and its hash, and
+verifies that Compose refuses a missing input.
+
 The [Docker volume reference replay](examples/docker-volume-inventory/README.md)
 checks running and stopped container references and reports unknown when
 a listed inspection is missing.

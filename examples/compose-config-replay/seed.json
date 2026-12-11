@@ -1,0 +1,18 @@
+{
+  "compose_version": "5.5.0",
+  "image": "registry.example.invalid/blueprint/harbor-press:fixture",
+  "command": ["preview", "--foreground"],
+  "common_environment": {
+    "PRESS_COLOR": "monochrome",
+    "PRESS_FORMAT": "proof",
+    "PRESS_LAYOUT": "two-column"
+  },
+  "approved": {
+    "mode": "release-preview",
+    "hash": "5432995bf164f906a83fcfa0e11899d856ad1bb37d2e38c6e063693440a7d983"
+  },
+  "reversed": {
+    "mode": "layout-proof",
+    "hash": "54bbf29ed1c55e983d7f05a26a1a34951ad6d32c5dc33ab5b7ad5e29fbf7beeb"
+  }
+}
