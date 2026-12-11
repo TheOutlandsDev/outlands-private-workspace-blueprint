@@ -220,6 +220,10 @@ The [Alertmanager routing replay](examples/alertmanager-routing/README.md)
 checks firing and resolved messages, discards an unmatched alert, and verifies
 that a planted annotation stays out of messages delivered to a test inbox.
 
+The [storage headroom replay](examples/storage-headroom/README.md)
+checks measured capacity on the intended filesystem and reports reclaimable
+estimates separately.
+
 The [backup source preflight replay](examples/backup-source-preflight/README.md)
 checks the mount, readiness marker, and payload before a backup starts.
 

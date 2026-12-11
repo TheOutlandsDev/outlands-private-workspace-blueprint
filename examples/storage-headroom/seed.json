@@ -1,0 +1,49 @@
+{
+  "policy": {
+    "filesystem_id": "kestrel-orchard-work",
+    "minimum_available_bytes": 21474836480
+  },
+  "cases": {
+    "measured_recovery": {
+      "before": {"filesystem_id": "kestrel-orchard-work", "f_bavail": 2097152, "f_frsize": 4096},
+      "after": {"filesystem_id": "kestrel-orchard-work", "f_bavail": 6291456, "f_frsize": 4096},
+      "reclaimable_estimate_bytes": null,
+      "expected": {
+        "decision": "READY",
+        "reason": "minimum_met",
+        "target_available_bytes": 25769803776,
+        "measured_change_bytes": 17179869184,
+        "reclaimable_estimate_bytes": null
+      }
+    },
+    "estimate_only": {
+      "before": {"filesystem_id": "kestrel-orchard-work", "f_bavail": 2097152, "f_frsize": 4096},
+      "after": {
+        "filesystem_id": "kestrel-orchard-work",
+        "f_bavail": 2097152,
+        "f_bfree": 6291456,
+        "f_frsize": 4096
+      },
+      "reclaimable_estimate_bytes": 64424509440,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "below_minimum",
+        "target_available_bytes": 8589934592,
+        "measured_change_bytes": 0,
+        "reclaimable_estimate_bytes": 64424509440
+      }
+    },
+    "wrong_filesystem": {
+      "before": {"filesystem_id": "kestrel-orchard-work", "f_bavail": 2097152, "f_frsize": 4096},
+      "after": {"filesystem_id": "kestrel-orchard-archive", "f_bavail": 6291456, "f_frsize": 4096},
+      "reclaimable_estimate_bytes": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "target_headroom_unverified",
+        "target_available_bytes": null,
+        "measured_change_bytes": null,
+        "reclaimable_estimate_bytes": null
+      }
+    }
+  }
+}

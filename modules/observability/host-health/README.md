@@ -14,6 +14,9 @@ This is separate from the [fictional Prometheus/Grafana module](../synthetic-met
 
 The bounds are **teaching examples**, not a capacity policy or a health certificate. A one-second CPU sample can miss bursts; `MemAvailable` is a kernel estimate; the root-filesystem result says nothing about other mounts, volume recovery, disk errors, or backup readiness. Counter regressions, missing fields, and read failures return `UNKNOWN`, never a healthy label. The [Linux `/proc` documentation](https://docs.kernel.org/filesystems/proc.html) defines the counter fields and memory estimate; [Python's `statvfs` reference](https://docs.python.org/3/library/os.html#os.statvfs) defines the block fields.
 
+Use the [storage headroom replay](../../../examples/storage-headroom/README.md)
+to test a capacity threshold with fictional before-and-after measurements.
+
 ## 1. Inspect the fictional example
 
 From a downloaded repository copy, use Python 3.9 or later:
