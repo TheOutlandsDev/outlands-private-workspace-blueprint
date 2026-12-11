@@ -270,6 +270,10 @@ The [Redis append-only file recovery replay](examples/redis-aof-recovery/README.
 checks which fictional keys survive restarts and verifies strict startup
 refuses a truncated append-only log copy.
 
+The [GnuPG encrypted backup recovery replay](examples/gpg-backup-recovery/README.md)
+verifies a fictional archive after decryption and keeps failed attempts from
+releasing a final plaintext file.
+
 The [WebDAV verified transfer replay](examples/webdav-transfer-replay/README.md)
 checks the SHA-256 of a staged fictional file before moving it and verifies
 that an occupied destination stays intact.
