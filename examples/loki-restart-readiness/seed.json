@@ -1,0 +1,14 @@
+{
+  "scripted_deadline_seconds": 3,
+  "readiness_sequences": {
+    "warmup_succeeds": [503, 503, 200],
+    "warmup_times_out": [503, 503, 503]
+  },
+  "before_line": "Jade Station training marker before restart",
+  "after_line": "Jade Station training marker after restart",
+  "expected": {
+    "warmup_succeeds": {"ready": true, "statuses": [503, 503, 200], "pushes": 1},
+    "warmup_times_out": {"ready": false, "statuses": [503, 503, 503], "pushes": 0},
+    "restart_continuity": {"pre_restart_rows": 1, "post_restart_rows": 2, "new_marker_queryable": true}
+  }
+}

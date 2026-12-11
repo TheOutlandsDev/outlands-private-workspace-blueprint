@@ -224,6 +224,10 @@ The [Alloy and Loki log privacy replay](examples/alloy-loki-log-privacy/README.m
 checks which fictional log lines and stream labels Loki stores after
 projection and malformed-input filtering.
 
+The [Loki restart readiness and log continuity replay](examples/loki-restart-readiness/README.md)
+checks bounded warm-up and verifies that a fictional log remains queryable
+after restarting a disposable Loki.
+
 The [Code Atlas scoped scan and refresh replay](examples/code-atlas-scan-refresh/README.md)
 checks a fictional project catalog after editing and deleting source files,
 and verifies that a symlink outside the selected root stays excluded.
