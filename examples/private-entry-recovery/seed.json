@@ -1,0 +1,38 @@
+{
+  "route_id": "larkspur-entry",
+  "backend": {
+    "service_id": "larkspur-switchyard",
+    "message": "Fictional route check 17"
+  },
+  "wrong_backend": {
+    "service_id": "larkspur-inventory",
+    "message": "Fictional route check 17"
+  },
+  "cases": {
+    "stopped_route": {
+      "decision": "RECOVERED",
+      "reason": "route_verified",
+      "backend_http": 200,
+      "route_http": 200,
+      "start_calls": 1,
+      "receipt": "confirmed"
+    },
+    "wrong_backend": {
+      "decision": "HOLD",
+      "reason": "backend_identity_mismatch",
+      "backend_http": 200,
+      "route_http": null,
+      "start_calls": 0,
+      "receipt": "absent"
+    },
+    "uncertain_start": {
+      "decision": "HOLD",
+      "reason": "prior_start_receipt",
+      "backend_http": null,
+      "route_http": null,
+      "start_calls": 0,
+      "receipt": "pending",
+      "prior_receipt_unchanged": true
+    }
+  }
+}

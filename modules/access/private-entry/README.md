@@ -62,6 +62,9 @@ Treat a failed or unrun denial case as incomplete. Never use a mutation endpoint
 
 ## 5. Roll back and decide on persistence
 
+Use the [private entry recovery replay](../../../examples/private-entry-recovery/README.md)
+to practice a guarded route start with a fictional backend and a one-start receipt.
+
 The foreground trial should end when its process ends; verify by reading Serve status. Keep the app on loopback and its native login intact. If the test fails, remove only your trial route and investigate the specific policy or app gate; never reset all Serve routes or weaken the policy to make a page open. Persist a route only after the allowed and denied cases pass and you have a scoped removal plan. A later identity integration, route edit, app upgrade, or certificate change calls for repeating the affected cases.
 
 `check_example.py` verifies only that the checked-in fixture remains fictional and every result stays `NOT_RUN`; its tests exercise rejected real-route shapes and unearned PASS labels. It sends no traffic and cannot assess a real tailnet. The published module makes no claim that any reader's route, authorization, or rollback was accepted. Upstream Serve and Open WebUI references checked 2026-10-30.
