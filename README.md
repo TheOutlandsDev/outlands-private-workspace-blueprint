@@ -212,6 +212,10 @@ The [seeded replay](https://github.com/TheOutlandsDev/service-telemetry-privacy-
 groups successful requests by route template and unknown paths under one label.
 A failing request returns 500 with planted values absent from logs and metrics.
 
+The [private entry recovery replay](examples/private-entry-recovery/README.md)
+checks backend identity, starts a fictional route once, and holds an uncertain
+prior attempt for review.
+
 The [Alertmanager routing replay](examples/alertmanager-routing/README.md)
 checks firing and resolved messages, discards an unmatched alert, and verifies
 that a planted annotation stays out of messages delivered to a test inbox.
