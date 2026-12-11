@@ -1,0 +1,28 @@
+{
+  "input_labels": {
+    "service_name": "FICTIONAL-FORGED-SERVICE",
+    "request_id": "FICTIONAL-REQUEST-ORCHID"
+  },
+  "valid_event": {"event": "job_completed", "outcome": "ok"},
+  "private_fields": {
+    "event": "job_retried",
+    "outcome": "retry",
+    "token": "FICTIONAL-TOKEN-ORCHID",
+    "internal_note": "FICTIONAL-NOTE-LANTERN"
+  },
+  "malformed_event": "{\"event\": \"FICTIONAL-BROKEN-QUAY\"",
+  "known_good_control": {"event": "job_control", "outcome": "ok"},
+  "planted_markers": [
+    "FICTIONAL-FORGED-SERVICE",
+    "FICTIONAL-REQUEST-ORCHID",
+    "FICTIONAL-TOKEN-ORCHID",
+    "FICTIONAL-NOTE-LANTERN",
+    "FICTIONAL-BROKEN-QUAY"
+  ],
+  "expected_stream_labels": {"service_name": "fictional-quay"},
+  "expected_lines": [
+    {"event": "job_completed", "outcome": "ok"},
+    {"event": "job_retried", "outcome": "retry"},
+    {"event": "job_control", "outcome": "ok"}
+  ]
+}
