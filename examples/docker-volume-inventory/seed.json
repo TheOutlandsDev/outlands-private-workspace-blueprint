@@ -1,0 +1,37 @@
+{
+  "inventory": {
+    "volume_names": ["lantern-live", "lantern-archive", "lantern-spare"],
+    "container_ids": ["lamp-worker", "lamp-previous", "lamp-preview"],
+    "inspections": [
+      {
+        "Id": "lamp-worker",
+        "State": {"Running": true},
+        "Mounts": [{"Type": "volume", "Name": "lantern-live"}]
+      },
+      {
+        "Id": "lamp-previous",
+        "State": {"Running": false},
+        "Mounts": [
+          {"Type": "volume", "Name": "lantern-live"},
+          {"Type": "volume", "Name": "lantern-archive"}
+        ]
+      },
+      {
+        "Id": "lamp-preview",
+        "State": {"Running": true},
+        "Mounts": [{"Type": "bind", "Destination": "/preview/lantern-spare"}]
+      }
+    ]
+  },
+  "omit_inspection": "lamp-preview",
+  "expected": {
+    "active": ["lantern-live"],
+    "stopped_only": ["lantern-archive"],
+    "unreferenced": ["lantern-spare"],
+    "incomplete": {
+      "lantern-live": "ACTIVE",
+      "lantern-archive": "UNKNOWN",
+      "lantern-spare": "UNKNOWN"
+    }
+  }
+}
