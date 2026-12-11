@@ -1,0 +1,33 @@
+{
+  "mount": {
+    "parent_target": "/fixture/Cedar Lantern",
+    "parent_root": "/",
+    "export_target": "/fixture/Cedar Lantern/export",
+    "export_root": "/exports/checkpoint",
+    "device": "253:7",
+    "filesystem": "ext4",
+    "source": "/dev/mapper/cedar-lantern-fixture"
+  },
+  "marker": {"name": ".export-ready", "text": "fictional cedar-lantern export v1\n"},
+  "payload": {"ledger.txt": "Fictional Cedar Lantern entry 17\n"},
+  "cases": [
+    {
+      "name": "ready_source",
+      "mountinfo": "ready.mountinfo",
+      "write_payload": true,
+      "expected": {"decision": "READY", "reason": "source_verified", "backup_calls": 1}
+    },
+    {
+      "name": "wrong_mount",
+      "mountinfo": "wrong.mountinfo",
+      "write_payload": true,
+      "expected": {"decision": "HOLD", "reason": "export_mount_mismatch", "backup_calls": 0}
+    },
+    {
+      "name": "marker_only_export",
+      "mountinfo": "ready.mountinfo",
+      "write_payload": false,
+      "expected": {"decision": "HOLD", "reason": "empty_export", "backup_calls": 0}
+    }
+  ]
+}

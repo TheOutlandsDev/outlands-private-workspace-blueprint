@@ -1,0 +1,2 @@
+41 1 253:7 / /fixture/Cedar\040Lantern rw,relatime shared:4 - ext4 /dev/mapper/cedar-lantern-fixture rw
+42 41 253:7 /exports/checkpoint /fixture/Cedar\040Lantern/export rw,relatime - ext4 /dev/mapper/cedar-lantern-fixture rw
