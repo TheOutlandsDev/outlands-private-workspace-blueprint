@@ -1,0 +1,26 @@
+{
+  "jobs": {
+    "harbor-east": 7,
+    "harbor-west": 12
+  },
+  "expected": {
+    "baseline": {
+      "same_file": true,
+      "same_sha256": true,
+      "mounted_sha256_is_original": true,
+      "active_jobs": ["harbor-east"]
+    },
+    "stale_file_bind": {
+      "same_file": false,
+      "same_sha256": false,
+      "mounted_sha256_is_original": true,
+      "active_jobs": ["harbor-east"]
+    },
+    "rebound_update": {
+      "same_file": true,
+      "same_sha256": true,
+      "mounted_sha256_is_original": false,
+      "active_jobs": ["harbor-east", "harbor-west"]
+    }
+  }
+}
