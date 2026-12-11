@@ -1,0 +1,6 @@
+{
+  "fold_initial": "def fold():\n    return 2\n",
+  "tail_initial": "def tail():\n    return 3\n",
+  "fold_edited": "def fold():\n    return 42\n",
+  "outside_canary": "def outside_canary(\n"
+}
