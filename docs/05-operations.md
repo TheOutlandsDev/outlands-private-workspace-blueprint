@@ -16,6 +16,10 @@ For Fleet, retain only fields needed to answer an operational question. Use sepa
 
 Display **UNKNOWN** when source data is missing and **STALE** when it exceeds the chosen age limit. An offline Tailscale device can remain in inventory. A recent metrics sample is not proof that an application login works. Keep telemetry viewers and upstream endpoints independently protected. [Tailscale CLI inventory](https://tailscale.com/docs/reference/tailscale-cli), [Prometheus security model](https://prometheus.io/docs/operating/security/)
 
+Use the [seeded textfile publishing replay](../examples/textfile-metrics-publish/README.md)
+to publish a measured zero and verify that interrupted or invalid updates
+preserve the last complete reading and its timestamp.
+
 ## Back up state, then prove recovery
 
 Define a consistent snapshot method for each app's database and files. A live directory copy may not be application-consistent. Include configuration, state, and the information needed to retrieve the correct image version. Keep secrets in protected recovery storage rather than in the public repository. Grafana's backup guide covers configuration, plugin data, and databases, and calls out stopping Grafana for an integrity-preserving SQLite copy. [Grafana backups](https://grafana.com/docs/grafana/latest/administration/back-up-grafana/)

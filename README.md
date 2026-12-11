@@ -220,6 +220,10 @@ The [Alertmanager routing replay](examples/alertmanager-routing/README.md)
 checks firing and resolved messages, discards an unmatched alert, and verifies
 that a planted annotation stays out of messages delivered to a test inbox.
 
+The [textfile metrics publishing replay](examples/textfile-metrics-publish/README.md)
+uses a local Node Exporter scrape to verify a published zero and preserve the
+last complete reading after a failed update.
+
 The [storage headroom replay](examples/storage-headroom/README.md)
 checks measured capacity on the intended filesystem and reports reclaimable
 estimates separately.
