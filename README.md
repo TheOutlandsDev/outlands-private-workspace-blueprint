@@ -262,6 +262,10 @@ The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.m
 verifies two versions of a fictional project and checks that a wrong password
 leaves the restore target empty.
 
+The [WebDAV verified transfer replay](examples/webdav-transfer-replay/README.md)
+checks the SHA-256 of a staged fictional file before moving it and verifies
+that an occupied destination stays intact.
+
 The [service registry reconciliation replay](examples/service-registry-reconciliation/README.md)
 compares fictional registrations with running services in the same project
 and reports unknown when a partial capture cannot establish absence.
