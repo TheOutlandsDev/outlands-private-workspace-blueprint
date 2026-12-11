@@ -1,0 +1,8 @@
+{
+  "payload": "Juniper parcel: approved copy.\n",
+  "payload_sha256": "2199939d72cc196ab2f4c20fb852989e3baaf96e43982906f9805955c12bd5b1",
+  "altered_payload": "Juniper parcel: altered copy.\n",
+  "altered_sha256": "e7d90d347dd6f9b30f30da689d370f42c6953393f3ed6911c16df125ef42d146",
+  "existing_payload": "Juniper parcel: keep this original.\n",
+  "existing_sha256": "bf511b6decff74232c40352dec2a3f21815d7b6cf10fda4e29fdc603c918df70"
+}
