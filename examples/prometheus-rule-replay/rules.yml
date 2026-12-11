@@ -1,0 +1,22 @@
+groups:
+  - name: finch-fixture-alerts
+    rules:
+      - alert: FinchBatchStale
+        expr: |
+          (time() - fictional_finch_batch_last_success_seconds{job="finch-fixture"} > 600)
+          and on (job, instance) (up{job="finch-fixture"} == 1)
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Fictional Finch batch success is stale
+
+      - alert: FinchBatchMetricMissing
+        expr: |
+          (up{job="finch-fixture"} == 1)
+          unless on (job, instance) fictional_finch_batch_last_success_seconds{job="finch-fixture"}
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Fictional Finch batch success metric is missing
