@@ -1,0 +1,41 @@
+{
+  "events": [
+    {"batch": 1, "event_id": 1, "value": 1},
+    {"batch": 1, "event_id": 2, "value": 2},
+    {"batch": 1, "event_id": 3, "value": 3},
+    {"batch": 2, "event_id": 4, "value": 4},
+    {"batch": 2, "event_id": 5, "value": 5},
+    {"batch": 2, "event_id": 6, "value": 6}
+  ],
+  "partial_batch": 1,
+  "sentinel": {"batch": 3, "event_id": 99, "value": 77},
+  "expected": {
+    "complete_restore": {
+      "backup": "BACKUP_CREATED",
+      "restore": "RESTORED",
+      "archive_hash_matches": true,
+      "batches": [1, 2],
+      "rows": 6,
+      "value_sum": 21,
+      "matches_seed": true,
+      "decision": "PASS"
+    },
+    "incomplete_backup": {
+      "backup": "BACKUP_CREATED",
+      "restore": "RESTORED",
+      "archive_hash_matches": true,
+      "batches": [1],
+      "rows": 3,
+      "value_sum": 6,
+      "matches_seed": false,
+      "decision": "HOLD"
+    },
+    "occupied_target": {
+      "restore": "RESTORE_FAILED",
+      "native_denial": "CANNOT_RESTORE_TABLE",
+      "sentinel_unchanged": true,
+      "rows": 1,
+      "decision": "HOLD"
+    }
+  }
+}
