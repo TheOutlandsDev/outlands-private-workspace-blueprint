@@ -242,6 +242,10 @@ estimates separately.
 The [backup source preflight replay](examples/backup-source-preflight/README.md)
 checks the mount, readiness marker, and payload before a backup starts.
 
+The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.md)
+verifies two versions of a fictional project and checks that a wrong password
+leaves the restore target empty.
+
 [Service Backup Coverage Replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay)
 matches fictional service registrations to backup receipts.
 The [seeded replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay#run-the-seeded-replay)

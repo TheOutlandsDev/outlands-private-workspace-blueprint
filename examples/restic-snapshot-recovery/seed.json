@@ -1,0 +1,12 @@
+{
+  "original_beacon": "signal: amber\n",
+  "original_note": "Training note: use the west pier.\n",
+  "revised_beacon": "signal: green and steady\n",
+  "original_sha256": {
+    "beacon.txt": "2a132c50d736552dde72cb40f1e2d2be59c31c95917504c76f7e45d5697cdda9",
+    "retired-note.txt": "c6495b89c0651403b2de8bc175648628e14d3c1f09bf9f62db526fd0f7c8a0d4"
+  },
+  "latest_sha256": {
+    "beacon.txt": "18909f604437e26507956344f418c5b2e4b0ef5f7409b524c0fb683c8b1ebab1"
+  }
+}
