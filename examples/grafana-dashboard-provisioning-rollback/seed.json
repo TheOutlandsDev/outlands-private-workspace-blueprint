@@ -1,0 +1,23 @@
+{
+  "uid": "quartz-pier",
+  "samples": {
+    "quartz_pier_baseline": 17,
+    "quartz_pier_verified": 23,
+    "quartz_pier_wrong": 41
+  },
+  "revisions": {
+    "baseline": "quartz_pier_baseline",
+    "verified_update": "quartz_pier_verified",
+    "wrong_panel_value": "quartz_pier_wrong"
+  },
+  "expected": {
+    "baseline": 17,
+    "verified_update": 23,
+    "rollback": {
+      "decision": "rolled_back",
+      "candidate_value": 41,
+      "hash_restored": true,
+      "restored_value": 23
+    }
+  }
+}

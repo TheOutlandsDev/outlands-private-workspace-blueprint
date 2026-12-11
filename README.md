@@ -311,6 +311,10 @@ The [Grafana dashboard backup and restore replay](examples/grafana-dashboard-res
 checks that a restored dashboard can query its datasource and detects a stale
 snapshot or a missing datasource even when Grafana is healthy.
 
+The [Grafana dashboard provisioning and rollback replay](examples/grafana-dashboard-provisioning-rollback/README.md)
+queries each fictional revision and restores the last verified dashboard
+file after a wrong panel value.
+
 The [ClickHouse backup and restore replay](examples/clickhouse-backup-restore/README.md)
 checks restored telemetry partitions and verifies that a populated target is
 preserved when ClickHouse rejects the restore.
