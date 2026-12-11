@@ -37,6 +37,9 @@ scrape_configs:
 
 Run `promtool check config prometheus.yml` with the tool version matching your server before a controlled reload. The command checks syntax, not reachability or authorization. Use `up{job="example-node"}` to inspect scrape availability. For CPU, RAM, disk and uptime, first confirm which exporter metrics actually exist and what their units mean. Missing series are unknown, not zero.
 
+Use the [seeded alert rule replay](../examples/prometheus-rule-replay/README.md)
+to verify fresh, stale, and missing fictional metrics with offline promtool tests.
+
 ## 3. Match the OUTLANDS design
 
 Keep the upstream explorer usable. Use supported appearance options when available; otherwise show the OUTLANDS presentation in Grafana or an original read-only wrapper. Do not promise a universal CSS adapter for every Prometheus release. A proxy overlay needs a release-specific asset and route review, including all query endpoints and any management flags.

@@ -216,6 +216,9 @@ The [private entry recovery replay](examples/private-entry-recovery/README.md)
 checks backend identity, starts a fictional route once, and holds an uncertain
 prior attempt for review.
 
+The [Prometheus alert rule replay](examples/prometheus-rule-replay/README.md)
+checks when fresh, stale, and missing fictional metrics produce alerts.
+
 The [Alertmanager routing replay](examples/alertmanager-routing/README.md)
 checks firing and resolved messages, discards an unmatched alert, and verifies
 that a planted annotation stays out of messages delivered to a test inbox.
