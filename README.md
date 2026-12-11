@@ -216,6 +216,10 @@ The [Alloy and Loki log privacy replay](examples/alloy-loki-log-privacy/README.m
 checks which fictional log lines and stream labels Loki stores after
 projection and malformed-input filtering.
 
+The [Code Atlas scoped scan and refresh replay](examples/code-atlas-scan-refresh/README.md)
+checks a fictional project catalog after editing and deleting source files,
+and verifies that a symlink outside the selected root stays excluded.
+
 The [private entry recovery replay](examples/private-entry-recovery/README.md)
 checks backend identity, starts a fictional route once, and holds an uncertain
 prior attempt for review.
