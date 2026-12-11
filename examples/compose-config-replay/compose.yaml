@@ -1,0 +1,7 @@
+services:
+  press:
+    image: registry.example.invalid/blueprint/harbor-press:fixture
+    command: ["preview", "--foreground"]
+    environment:
+      PRESS_MODE: base
+      PRESS_FORMAT: proof

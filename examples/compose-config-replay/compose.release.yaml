@@ -1,0 +1,5 @@
+services:
+  press:
+    environment:
+      PRESS_MODE: release-preview
+      PRESS_COLOR: monochrome
