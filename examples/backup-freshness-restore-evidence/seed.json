@@ -1,0 +1,105 @@
+{
+  "as_of": "2030-05-20T12:00:00Z",
+  "max_age_hours": 24,
+  "cases": [
+    {
+      "name": "fresh_matching_restore",
+      "service": "copper-orchard",
+      "backup_receipts": [
+        {
+          "service": "copper-orchard",
+          "backup_id": "orchard-a",
+          "captured_at": "2030-05-20T04:00:00Z",
+          "status": "success",
+          "bytes": 32,
+          "sha256": "ec262f5bc46d4268b01bcf2ac76174711a71c248ddffe94130e774f25f5967c9"
+        }
+      ],
+      "restore_receipts": [
+        {
+          "service": "copper-orchard",
+          "backup_id": "orchard-a",
+          "completed_at": "2030-05-20T05:00:00Z",
+          "status": "pass",
+          "sha256": "ec262f5bc46d4268b01bcf2ac76174711a71c248ddffe94130e774f25f5967c9"
+        }
+      ],
+      "expected": {
+        "status": "ready",
+        "backup_id": "orchard-a",
+        "age_seconds": 28800
+      }
+    },
+    {
+      "name": "stale_despite_recent_success",
+      "service": "copper-orchard",
+      "backup_receipts": [
+        {
+          "service": "copper-orchard",
+          "backup_id": "orchard-empty",
+          "captured_at": "2030-05-20T11:00:00Z",
+          "status": "success",
+          "bytes": 0,
+          "sha256": null
+        },
+        {
+          "service": "copper-orchard",
+          "backup_id": "orchard-b",
+          "captured_at": "2030-05-19T11:00:00Z",
+          "status": "success",
+          "bytes": 32,
+          "sha256": "006a304eb801526bd03f8d3cb5df8a908742b23b44f575f5f3d786f1072c0da4"
+        }
+      ],
+      "restore_receipts": [
+        {
+          "service": "copper-orchard",
+          "backup_id": "orchard-b",
+          "completed_at": "2030-05-19T12:00:00Z",
+          "status": "pass",
+          "sha256": "006a304eb801526bd03f8d3cb5df8a908742b23b44f575f5f3d786f1072c0da4"
+        }
+      ],
+      "expected": {
+        "status": "stale",
+        "backup_id": "orchard-b",
+        "age_seconds": 90000
+      }
+    },
+    {
+      "name": "restore_evidence_for_different_artifact",
+      "service": "copper-orchard",
+      "backup_receipts": [
+        {
+          "service": "copper-orchard",
+          "backup_id": "orchard-c",
+          "captured_at": "2030-05-20T08:00:00Z",
+          "status": "success",
+          "bytes": 32,
+          "sha256": "516cb68f1c398b2faa044e30c2eb14dac0f9b691a17620ef6372f3ff221336ce"
+        }
+      ],
+      "restore_receipts": [
+        {
+          "service": "copper-orchard",
+          "backup_id": "orchard-b",
+          "completed_at": "2030-05-20T09:00:00Z",
+          "status": "pass",
+          "sha256": "516cb68f1c398b2faa044e30c2eb14dac0f9b691a17620ef6372f3ff221336ce"
+        },
+        {
+          "service": "copper-orchard",
+          "backup_id": "orchard-c",
+          "completed_at": "2030-05-20T10:00:00Z",
+          "status": "pass",
+          "sha256": "006a304eb801526bd03f8d3cb5df8a908742b23b44f575f5f3d786f1072c0da4"
+        }
+      ],
+      "expected": {
+        "status": "restore_unverified",
+        "backup_id": "orchard-c",
+        "age_seconds": 14400
+      }
+    }
+  ]
+}
