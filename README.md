@@ -200,6 +200,10 @@ The [approval, install, and rollback example](examples/coding-jobs-rollback/READ
 applies a fictional approved patch in a disposable checkout, rejects changed
 inputs, and checks that rollback restores the original file hashes.
 
+The [Coding Jobs FTS5 search access replay](examples/coding-jobs-search-access/README.md)
+checks fictional search results and verifies that denied requests execute no
+SQLite statements.
+
 [GGUF Metadata Replay](https://github.com/TheOutlandsDev/gguf-metadata-replay)
 inspects fictional GGUF metadata and stops before tensor data.
 The [seeded replay](https://github.com/TheOutlandsDev/gguf-metadata-replay#run-the-seeded-replay)
