@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "name": "successful_job",
+      "run": {
+        "job": "lantern-index-refresh.service",
+        "run_id": "lantern-101",
+        "exit_code": "exited",
+        "exit_status": 0
+      },
+      "receipts": [
+        {
+          "job": "lantern-index-refresh.service",
+          "run_id": "lantern-101",
+          "kind": "success",
+          "state": "completed"
+        }
+      ],
+      "expected": {"status": "success", "reason": "matching_receipt_completed"}
+    },
+    {
+      "name": "expected_failure_handled",
+      "run": {
+        "job": "lantern-index-refresh.service",
+        "run_id": "lantern-102",
+        "exit_code": "exited",
+        "exit_status": 1
+      },
+      "receipts": [
+        {
+          "job": "lantern-index-refresh.service",
+          "run_id": "lantern-102",
+          "kind": "failure_handler",
+          "state": "completed"
+        }
+      ],
+      "expected": {"status": "failure_handled", "reason": "matching_receipt_completed"}
+    },
+    {
+      "name": "stale_handler_receipt",
+      "run": {
+        "job": "lantern-index-refresh.service",
+        "run_id": "lantern-103",
+        "exit_code": "exited",
+        "exit_status": 1
+      },
+      "receipts": [
+        {
+          "job": "lantern-index-refresh.service",
+          "run_id": "lantern-102",
+          "kind": "failure_handler",
+          "state": "completed"
+        }
+      ],
+      "expected": {"status": "hold", "reason": "missing_failure_handler_receipt"}
+    }
+  ]
+}

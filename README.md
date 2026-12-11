@@ -243,6 +243,9 @@ The [textfile metrics publishing replay](examples/textfile-metrics-publish/READM
 uses a local Node Exporter scrape to verify a published zero and preserve the
 last complete reading after a failed update.
 
+The [systemd scheduled job failure handling replay](examples/systemd-scheduled-job-failure/README.md)
+checks fictional job exits and requires a completion receipt for the same run.
+
 The [storage headroom replay](examples/storage-headroom/README.md)
 checks measured capacity on the intended filesystem and reports reclaimable
 estimates separately.
