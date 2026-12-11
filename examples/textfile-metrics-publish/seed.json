@@ -1,0 +1,34 @@
+{
+  "previous_jobs": 7,
+  "next_jobs": 0,
+  "previous_mtime_seconds": 1700000000,
+  "next_mtime_seconds": 1700000060,
+  "partial_text": "fictional_finch_shelf_jobs ",
+  "invalid_value": "broken",
+  "expected": {
+    "successful_update": {
+      "decision": "PUBLISHED",
+      "scraped_jobs": 0,
+      "scraped_mtime_seconds": 1700000060,
+      "scrape_error": 0,
+      "prior_file_preserved": false,
+      "staged_file_present": false
+    },
+    "interrupted_write": {
+      "decision": "INTERRUPTED",
+      "scraped_jobs": 7,
+      "scraped_mtime_seconds": 1700000000,
+      "scrape_error": 0,
+      "prior_file_preserved": true,
+      "staged_file_present": true
+    },
+    "invalid_candidate": {
+      "decision": "REJECTED",
+      "scraped_jobs": 7,
+      "scraped_mtime_seconds": 1700000000,
+      "scrape_error": 0,
+      "prior_file_preserved": true,
+      "staged_file_present": false
+    }
+  }
+}
