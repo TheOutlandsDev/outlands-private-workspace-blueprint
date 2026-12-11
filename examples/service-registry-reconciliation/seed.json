@@ -1,0 +1,51 @@
+{
+  "registry": {
+    "project": "paper-finch",
+    "expected_services": ["print-queue", "indexer"]
+  },
+  "cases": {
+    "match": {
+      "capture": {
+        "scope": "paper-finch",
+        "complete": true,
+        "running_services": [
+          {"project": "paper-finch", "service_id": "indexer"},
+          {"project": "paper-finch", "service_id": "print-queue"}
+        ]
+      },
+      "expected": {
+        "registered": {"indexer": "RUNNING", "print-queue": "RUNNING"},
+        "unregistered_running": []
+      }
+    },
+    "drift": {
+      "capture": {
+        "scope": "paper-finch",
+        "complete": true,
+        "running_services": [
+          {"project": "paper-finch", "service_id": "print-queue"},
+          {"project": "paper-finch", "service_id": "event-spool"},
+          {"project": "paper-finch-preview", "service_id": "indexer"},
+          {"project": "paper-finch-preview", "service_id": "sample-worker"}
+        ]
+      },
+      "expected": {
+        "registered": {"indexer": "MISSING", "print-queue": "RUNNING"},
+        "unregistered_running": ["event-spool"]
+      }
+    },
+    "partial": {
+      "capture": {
+        "scope": "paper-finch",
+        "complete": false,
+        "running_services": [
+          {"project": "paper-finch", "service_id": "print-queue"}
+        ]
+      },
+      "expected": {
+        "registered": {"indexer": "UNKNOWN", "print-queue": "RUNNING"},
+        "unregistered_running": []
+      }
+    }
+  }
+}

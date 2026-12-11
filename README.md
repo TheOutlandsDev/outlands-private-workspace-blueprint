@@ -254,6 +254,10 @@ The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.m
 verifies two versions of a fictional project and checks that a wrong password
 leaves the restore target empty.
 
+The [service registry reconciliation replay](examples/service-registry-reconciliation/README.md)
+compares fictional registrations with running services in the same project
+and reports unknown when a partial capture cannot establish absence.
+
 [Service Backup Coverage Replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay)
 matches fictional service registrations to backup receipts.
 The [seeded replay](https://github.com/TheOutlandsDev/service-backup-coverage-replay#run-the-seeded-replay)
