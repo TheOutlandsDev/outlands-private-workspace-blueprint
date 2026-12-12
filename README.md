@@ -247,6 +247,10 @@ The [Alertmanager routing replay](examples/alertmanager-routing/README.md)
 checks firing and resolved messages, discards an unmatched alert, and verifies
 that a planted annotation stays out of messages delivered to a test inbox.
 
+The [Prometheus to Alertmanager alert lifecycle replay](examples/prometheus-alertmanager-alert-lifecycle/README.md)
+drives a fictional gauge through a real rule and verifies matching firing
+and resolved notifications at a loopback webhook.
+
 The [textfile metrics publishing replay](examples/textfile-metrics-publish/README.md)
 uses a local Node Exporter scrape to verify a published zero and preserve the
 last complete reading after a failed update.

@@ -1,0 +1,9 @@
+{
+  "threshold": 30,
+  "gauges": {"healthy": 17, "firing": 41, "resolved": 23},
+  "expected": {
+    "healthy": {"gauge": 17, "rule_state": "inactive", "notifications": 0},
+    "firing": {"gauge": 41, "rule_state": "firing", "notifications": 1},
+    "resolved": {"gauge": 23, "rule_state": "inactive", "notifications": 1, "same_fingerprint": true}
+  }
+}
