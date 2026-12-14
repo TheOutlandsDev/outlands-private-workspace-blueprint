@@ -1,0 +1,77 @@
+services:
+  gateway:
+    image: &python python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+    command: [python, -I, -B, /workbench/gateway.py]
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      BLUEPRINT_WRITER_PASSWORD: ${BLUEPRINT_WRITER_PASSWORD:?Use the example launcher}
+    volumes:
+      - ${REPLAY_ASSET_DIR:?Use the example launcher}/workbench:/workbench:ro
+    networks: [replay]
+
+  ollama:
+    image: ollama/ollama:0.33.2@sha256:9e7d782e99880c70f9563c51633da875ca605518a8f8d95c2532bda70a027b7a
+    environment:
+      OLLAMA_HOST: "[::]:11434"
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_MODELS: /models
+      HOME: /tmp
+    volumes:
+      - ${BLUEPRINT_MODEL_DIR:?Use the example launcher}:/models:ro
+    networks: [replay]
+
+  webui:
+    image: ghcr.io/open-webui/open-webui:v0.11.1@sha256:6bb1fbe8ab0a3e0456067f493044ffb66a30a65a34be47f6a5862176a370dd16
+    environment:
+      WEBUI_AUTH: "true"
+      WEBUI_ADMIN_EMAIL: reviewer@example.invalid
+      WEBUI_ADMIN_PASSWORD: ${BLUEPRINT_WEBUI_PASSWORD:?Use the example launcher}
+      WEBUI_SECRET_KEY: ${BLUEPRINT_WEBUI_KEY:?Use the example launcher}
+      ENABLE_SIGNUP: "false"
+      ENABLE_PERSISTENT_CONFIG: "false"
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URL: http://gateway:8000/v1
+      OPENAI_API_KEY: blueprint-fixture-only
+      ENABLE_DIRECT_CONNECTIONS: "false"
+      ENABLE_WEB_SEARCH: "false"
+      ENABLE_AUTOCOMPLETE_GENERATION: "false"
+      ENABLE_TITLE_GENERATION: "false"
+      ENABLE_TAGS_GENERATION: "false"
+      ENABLE_FOLLOW_UP_GENERATION: "false"
+      ENABLE_RETRIEVAL_QUERY_GENERATION: "false"
+      OFFLINE_MODE: "true"
+      HF_HUB_OFFLINE: "1"
+      RAG_EMBEDDING_ENGINE: openai
+      RAG_OPENAI_API_BASE_URL: http://gateway:8000/v1
+      RAG_OPENAI_API_KEY: blueprint-fixture-only
+    volumes:
+      - blueprint-webui:/app/backend/data
+      - ${REPLAY_ASSET_DIR:?Use the example launcher}/workbench/custom.css:/app/backend/open_webui/static/custom.css:ro
+    networks: [replay]
+
+  relay:
+    image: *python
+    command: [python, -I, -B, /workbench/relay.py]
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ${REPLAY_ASSET_DIR:?Use the example launcher}/workbench:/workbench:ro
+    ports:
+      - "127.0.0.1::8080"
+      - "127.0.0.1::3000"
+    networks:
+      replay: {}
+      access:
+        gw_priority: 1
+
+networks:
+  access: {}
+
+volumes:
+  blueprint-webui:
