@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Restic off-host copy verification.** Added a synthetic replay that accepts a complete copy and rejects both missing files and same-size corruption. [PR #70](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/pull/70) · [Commit `9dc8931`](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/commit/9dc8931a941b74637b669166d966d343c00ba321)
+- **Loki restart readiness.** Added a replay that waits for readiness before sending logs, skips the write on timeout, and verifies that logs remain queryable after restart. [PR #71](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/pull/71) · [Commit `855dfde`](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/commit/855dfde028cc950ec3c5ee39e73caed66ac46466)
+- **Prometheus bind-mounted reload.** Added a replay that detects when an atomic config replacement leaves a stale file mounted and verifies that rebinding activates the updated scrape jobs. [PR #72](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/pull/72) · [Commit `6934f8d`](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/commit/6934f8da2382719d63d3c6b0be35a518ff89281e)
+- **Grafana provisioning rollback.** Added a replay that rejects a dashboard with an incorrect panel value, restores the exact prior file, and verifies the restored value through Grafana. [PR #73](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/pull/73) · [Commit `c93110a`](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/commit/c93110a48b933ead9f52455e83a15fb5203f3346)
+- **Prometheus to Alertmanager alert lifecycle.** Added an offline replay that verifies no notification while healthy, one firing notification, and one resolved notification with the same alert fingerprint. [PR #74](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/pull/74) · [Commit `2dd2337`](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/commit/2dd2337713bfe3d5c4875b17a8c555696ca39a9c)
+
+GitHub credits `TheOutlandsDev` with submitting and merging all five PRs.
+
 ## Synthetic native authentication — 2026-11-17
 
 - Added a fixture-only OIDC Authorization Code/PKCE adapter using maintained OAuth/JWT libraries, exact invented issuer/subject role mapping, ephemeral secure sessions and no demo-password fallback.
