@@ -321,6 +321,9 @@ The [WebDAV verified transfer replay](examples/webdav-transfer-replay/README.md)
 checks the SHA-256 of a staged fictional file before moving it and verifies
 that an occupied destination stays intact.
 
+The [Fleet Inventory replay](examples/fleet-inventory-replay/README.md)
+shows registry presence, health freshness, and fictional Git coverage in a read-only view.
+
 The [service registry reconciliation replay](examples/service-registry-reconciliation/README.md)
 compares fictional registrations with running services in the same project
 and reports unknown when a partial capture cannot establish absence.

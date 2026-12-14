@@ -1,0 +1,27 @@
+{
+  "as_of": 1956528000,
+  "max_age_seconds": 60,
+  "registry": {
+    "project": "willow-paperworks",
+    "expected_services": ["folder-index", "print-spool", "archive-reader"]
+  },
+  "capture": {
+    "scope": "willow-paperworks",
+    "complete": false,
+    "running_services": [
+      {"project": "willow-paperworks", "service_id": "folder-index"},
+      {"project": "willow-paperworks", "service_id": "print-spool"},
+      {"project": "willow-paperworks-preview", "service_id": "archive-reader"}
+    ]
+  },
+  "health_evidence": [
+    {"project": "willow-paperworks", "service_id": "folder-index", "observed_at": 1956527985, "healthy": true},
+    {"project": "willow-paperworks", "service_id": "print-spool", "observed_at": 1956527820, "healthy": true},
+    {"project": "willow-paperworks-preview", "service_id": "archive-reader", "observed_at": 1956527995, "healthy": true}
+  ],
+  "expected_fleet": [
+    {"service": "archive-reader", "presence": "UNKNOWN", "health": "unavailable", "age_seconds": null},
+    {"service": "folder-index", "presence": "RUNNING", "health": "healthy", "age_seconds": 15},
+    {"service": "print-spool", "presence": "RUNNING", "health": "stale", "age_seconds": 180}
+  ]
+}
