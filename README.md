@@ -292,6 +292,9 @@ restore receipt belongs to the same artifact.
 The [backup readiness alerting replay](examples/backup-readiness-alerting/README.md)
 turns fictional backup evidence into status metrics and checks which Prometheus alerts fire.
 
+The [seeded backup recovery drill](examples/seeded-backup-recovery-drill/README.md)
+joins source preflight, a disposable SQLite restore, receipt verification, and Prometheus alerts.
+
 The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.md)
 verifies two versions of a fictional project and checks that a wrong password
 leaves the restore target empty.
