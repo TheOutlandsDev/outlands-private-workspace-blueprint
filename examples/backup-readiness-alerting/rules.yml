@@ -1,0 +1,16 @@
+groups:
+  - name: copper-orchard-backup-readiness
+    rules:
+      - alert: CopperOrchardBackupStale
+        expr: fictional_copper_orchard_backup_readiness{service="copper-orchard",state="stale"} == 1
+        labels:
+          severity: warning
+        annotations:
+          summary: Fictional Copper Orchard backup is stale
+
+      - alert: CopperOrchardRestoreUnverified
+        expr: fictional_copper_orchard_backup_readiness{service="copper-orchard",state="restore_unverified"} == 1
+        labels:
+          severity: warning
+        annotations:
+          summary: Fictional Copper Orchard backup has no matching restore receipt

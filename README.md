@@ -289,6 +289,9 @@ The [backup freshness and restore evidence replay](examples/backup-freshness-res
 checks whether fictional backup receipts are recent and whether a passing
 restore receipt belongs to the same artifact.
 
+The [backup readiness alerting replay](examples/backup-readiness-alerting/README.md)
+turns fictional backup evidence into status metrics and checks which Prometheus alerts fire.
+
 The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.md)
 verifies two versions of a fictional project and checks that a wrong password
 leaves the restore target empty.
