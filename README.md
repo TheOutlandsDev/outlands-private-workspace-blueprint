@@ -191,6 +191,10 @@ The [seeded replay](https://github.com/TheOutlandsDev/sqlite-backup-restore-repl
 recovers three records totaling 42, rejects a damaged archive at the checksum
 step, and catches a readable backup that is missing a record.
 
+The [SQLite WAL backup consistency replay](examples/sqlite-wal-backup-consistency/README.md)
+checks a stale main-file copy and a consistent online backup while the
+fictional source has uncheckpointed commits.
+
 [Coding Jobs Receipt Replay](https://github.com/TheOutlandsDev/coding-jobs-receipt-replay)
 checks approval receipts for two fictional coding jobs.
 The [seeded replay](https://github.com/TheOutlandsDev/coding-jobs-receipt-replay#run-the-replay)
