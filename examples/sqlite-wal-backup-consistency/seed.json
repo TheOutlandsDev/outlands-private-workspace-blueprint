@@ -1,0 +1,28 @@
+{
+  "baseline_rows": [["ferry-01", 11], ["ferry-02", 13]],
+  "wal_row": ["ferry-03", 18],
+  "uncommitted_row": ["ferry-04", 77],
+  "expected": {
+    "checkpointed_baseline": {
+      "quick_check": "ok",
+      "records": 2,
+      "total": 24,
+      "matches_committed_rows": true
+    },
+    "stale_main_file_copy": {
+      "quick_check": "ok",
+      "records": 2,
+      "total": 24,
+      "matches_committed_rows": false,
+      "source_total": 42
+    },
+    "online_backup": {
+      "quick_check": "ok",
+      "records": 3,
+      "total": 42,
+      "matches_committed_rows": true,
+      "writer_transaction_open_during_backup": true,
+      "uncommitted_row_present": false
+    }
+  }
+}
