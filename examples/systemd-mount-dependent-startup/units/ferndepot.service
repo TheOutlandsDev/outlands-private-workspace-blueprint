@@ -1,0 +1,9 @@
+[Unit]
+Description=Fictional Fern Depot startup
+DefaultDependencies=no
+RequiresMountsFor=/var/lib/ferndepot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/true
+RemainAfterExit=yes

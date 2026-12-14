@@ -258,6 +258,10 @@ last complete reading after a failed update.
 The [systemd scheduled job failure handling replay](examples/systemd-scheduled-job-failure/README.md)
 checks fictional job exits and requires a completion receipt for the same run.
 
+The [systemd mount-dependent startup replay](examples/systemd-mount-dependent-startup/README.md)
+verifies a fictional unit's mount dependency and checks that startup writes
+stay on the scratch mount.
+
 The [storage headroom replay](examples/storage-headroom/README.md)
 checks measured capacity on the intended filesystem and reports reclaimable
 estimates separately.

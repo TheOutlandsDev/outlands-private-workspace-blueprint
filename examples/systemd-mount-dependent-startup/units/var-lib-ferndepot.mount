@@ -1,0 +1,8 @@
+[Unit]
+Description=Fictional Fern Depot storage
+DefaultDependencies=no
+
+[Mount]
+What=tmpfs
+Where=/var/lib/ferndepot
+Type=tmpfs
