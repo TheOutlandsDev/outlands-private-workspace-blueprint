@@ -1,0 +1,56 @@
+{
+  "as_of": "2030-05-20T12:00:00Z",
+  "max_age_hours": 24,
+  "rows": [["cedar-pier-a", 11], ["cedar-pier-b", 13], ["cedar-pier-c", 18]],
+  "cases": [
+    {
+      "name": "fresh_verified_restore",
+      "attempts": [
+        {"backup_id": "cedar-pier-fresh", "captured_at": "2030-05-20T04:00:00Z", "mountinfo": "ready.mountinfo"}
+      ],
+      "substitute_restore_id": false,
+      "expected": {
+        "preflight": [{"decision": "READY", "reason": "source_verified", "archive_written": true}],
+        "restore": {"quick_check": "ok", "rows": 3, "total": 42},
+        "receipt_matches": true,
+        "status": "ready",
+        "age_seconds": 28800
+      },
+      "expected_alert": null
+    },
+    {
+      "name": "blocked_newer_backup",
+      "attempts": [
+        {"backup_id": "cedar-pier-old", "captured_at": "2030-05-19T11:00:00Z", "mountinfo": "ready.mountinfo"},
+        {"backup_id": "cedar-pier-blocked", "captured_at": "2030-05-20T11:00:00Z", "mountinfo": "wrong.mountinfo"}
+      ],
+      "substitute_restore_id": false,
+      "expected": {
+        "preflight": [
+          {"decision": "READY", "reason": "source_verified", "archive_written": true},
+          {"decision": "HOLD", "reason": "export_mount_mismatch", "archive_written": false}
+        ],
+        "restore": {"quick_check": "ok", "rows": 3, "total": 42},
+        "receipt_matches": true,
+        "status": "stale",
+        "age_seconds": 90000
+      },
+      "expected_alert": "CopperOrchardBackupStale"
+    },
+    {
+      "name": "restore_receipt_for_wrong_artifact",
+      "attempts": [
+        {"backup_id": "cedar-pier-unverified", "captured_at": "2030-05-20T08:00:00Z", "mountinfo": "ready.mountinfo"}
+      ],
+      "substitute_restore_id": true,
+      "expected": {
+        "preflight": [{"decision": "READY", "reason": "source_verified", "archive_written": true}],
+        "restore": {"quick_check": "ok", "rows": 3, "total": 42},
+        "receipt_matches": false,
+        "status": "restore_unverified",
+        "age_seconds": 14400
+      },
+      "expected_alert": "CopperOrchardRestoreUnverified"
+    }
+  ]
+}
