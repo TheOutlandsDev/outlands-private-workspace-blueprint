@@ -293,6 +293,9 @@ The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.m
 verifies two versions of a fictional project and checks that a wrong password
 leaves the restore target empty.
 
+The [Restic snapshot retention preview](examples/restic-retention-preview/README.md)
+checks a fictional keep and remove plan without changing the snapshot inventory.
+
 The [off-host Restic repository copy verification replay](examples/restic-offhost-copy-verification/README.md)
 checks a fictional repository copy for missing files and same-size corruption
 against a frozen source manifest.
