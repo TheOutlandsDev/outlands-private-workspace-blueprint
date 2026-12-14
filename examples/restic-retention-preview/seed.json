@@ -1,0 +1,38 @@
+{
+  "snapshots": [
+    {"label": "a1", "host": "lantern-quay-a", "time": "2025-05-01 00:00:00"},
+    {"label": "b1", "host": "lantern-quay-b", "time": "2025-05-02 00:00:00"},
+    {"label": "a2", "host": "lantern-quay-a", "time": "2025-05-03 00:00:00"},
+    {"label": "a3", "host": "lantern-quay-a", "time": "2025-05-04 00:00:00"}
+  ],
+  "protected_snapshot": "a2",
+  "cases": [
+    {
+      "name": "keep_latest_two",
+      "host": "lantern-quay-a",
+      "keep_last": 2,
+      "expected_groups": {
+        "lantern-quay-a": {"keep": ["a2", "a3"], "remove": ["a1"]}
+      },
+      "expected_decision": "ACCEPT"
+    },
+    {
+      "name": "preserve_second_host",
+      "keep_last": 2,
+      "expected_groups": {
+        "lantern-quay-a": {"keep": ["a2", "a3"], "remove": ["a1"]},
+        "lantern-quay-b": {"keep": ["b1"], "remove": []}
+      },
+      "expected_decision": "ACCEPT"
+    },
+    {
+      "name": "reject_loss_of_recovery_point",
+      "keep_last": 1,
+      "expected_groups": {
+        "lantern-quay-a": {"keep": ["a3"], "remove": ["a1", "a2"]},
+        "lantern-quay-b": {"keep": ["b1"], "remove": []}
+      },
+      "expected_decision": "REJECT"
+    }
+  ]
+}
