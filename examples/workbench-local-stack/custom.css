@@ -1,0 +1,8 @@
+:root {
+  --blueprint-workbench-accent: #0f766e;
+}
+
+#chat-input:focus-within {
+  outline: 2px solid var(--blueprint-workbench-accent);
+  outline-offset: 3px;
+}

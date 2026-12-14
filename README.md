@@ -292,6 +292,9 @@ restore receipt belongs to the same artifact.
 The [backup readiness alerting replay](examples/backup-readiness-alerting/README.md)
 turns fictional backup evidence into status metrics and checks which Prometheus alerts fire.
 
+The [local Workbench stack](examples/workbench-local-stack/README.md)
+runs three fictional browser chats with Open WebUI, local Ollama, retrieval, ClickHouse and Grafana.
+
 The [seeded backup recovery drill](examples/seeded-backup-recovery-drill/README.md)
 joins source preflight, a disposable SQLite restore, receipt verification, and Prometheus alerts.
 
