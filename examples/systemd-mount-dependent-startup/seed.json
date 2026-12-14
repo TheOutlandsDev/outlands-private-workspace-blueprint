@@ -1,0 +1,31 @@
+{
+  "cases": {
+    "mount_ready": {
+      "events": ["mount_ready", "start_requested"],
+      "expected": {
+        "trace": ["idle", "started"],
+        "start_calls": 1,
+        "mounted_writes": 1,
+        "fallback_unchanged": true
+      }
+    },
+    "mount_delayed": {
+      "events": ["start_requested", "mount_ready", "mount_ready"],
+      "expected": {
+        "trace": ["waiting_for_mount", "started", "started"],
+        "start_calls": 1,
+        "mounted_writes": 1,
+        "fallback_unchanged": true
+      }
+    },
+    "mount_failed": {
+      "events": ["start_requested", "mount_failed"],
+      "expected": {
+        "trace": ["waiting_for_mount", "blocked"],
+        "start_calls": 0,
+        "mounted_writes": 0,
+        "fallback_unchanged": true
+      }
+    }
+  }
+}
