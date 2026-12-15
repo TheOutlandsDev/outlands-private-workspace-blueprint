@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-$script_digest'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Daily Cockpit</title>
+<style>
+:root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #193047; background: #eef3f5 }
+body { margin: 0 }
+main { width: min(68rem, calc(100% - 2.5rem)); margin-inline: auto; padding-block: clamp(2rem, 7vw, 5rem) }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem }
+h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.08; letter-spacing: -.04em }
+header p { margin: .55rem 0 0; color: #425969 }
+button { min-height: 44px; padding: .6rem 1rem; border: 1px solid #234f68; border-radius: .45rem;
+  background: #234f68; color: #fff; font: inherit; font-weight: 650; cursor: pointer }
+button:focus-visible { outline: 3px solid #32779d; outline-offset: 3px }
+button:disabled { color: #425969; border-color: #b9cbd4; background: #e5edf1; cursor: default }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem }
+article { padding: 1.15rem 1.3rem; background: #fff; border: 1px solid #b9cbd4; border-top: 4px solid #436b81; border-radius: .6rem }
+article[data-freshness=stale] { background: #fff9ec; border-top-color: #9b560d }
+h2 { margin: 0; font-size: 1.1rem }
+.count { margin: .25rem 0; font-size: 2.9rem; font-weight: 720; font-variant-numeric: tabular-nums; line-height: 1.2 }
+.freshness { margin: .45rem 0 0; color: #245b4c; font-weight: 720 }
+article[data-freshness=stale] .freshness { color: #80440c }
+article[data-freshness=unavailable] .freshness { color: #425969 }
+.verified { margin: .16rem 0 0; color: #425969 }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Daily Cockpit</h1><p>Fictional snapshot <time id="snapshot-time"></time></p></div>
+<button type="button" id="refresh">Refresh snapshot</button>
+</header>
+<section class="metrics" aria-label="Daily counts" aria-live="polite">
+<article aria-labelledby="tasks-label" data-metric="due_tasks">
+<h2 id="tasks-label">Due tasks</h2><p class="count"></p><p class="freshness"></p>
+<p class="verified">Last verified <time></time></p>
+</article>
+<article aria-labelledby="incidents-label" data-metric="open_incidents">
+<h2 id="incidents-label">Open incidents</h2><p class="count"></p><p class="freshness"></p>
+<p class="verified">Last verified <time></time></p>
+</article>
+<article aria-labelledby="workers-label" data-metric="held_workers">
+<h2 id="workers-label">Held workers</h2><p class="count"></p><p class="freshness"></p>
+<p class="verified">Last verified <time></time></p>
+</article>
+</section>
+</main>
+<script type="application/json" id="snapshots">$snapshots</script>
+<script>$cockpit_script</script>
+</body>
+</html>
