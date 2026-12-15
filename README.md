@@ -179,6 +179,10 @@ follows one fictional case from evidence capture through resolution. Its
 reopens the case, rejects a stale edit, requires a written resolution, and
 verifies that a planted fake secret stays out of saved evidence.
 
+The [Incident Triage replay](examples/incident-triage-replay/README.md) turns
+a fictional queued alert into one case, returns the same case on retry, and
+keeps an alert pending when its service is unknown.
+
 [Pi Archive Receipt](https://github.com/TheOutlandsDev/pi-archive-receipt)
 shows how an archive collector stores a fictional telemetry batch and checks its receipt.
 The [seeded replay](https://github.com/TheOutlandsDev/pi-archive-receipt#pi-archive-receipt-replay)
