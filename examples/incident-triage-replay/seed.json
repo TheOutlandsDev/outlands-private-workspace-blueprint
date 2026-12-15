@@ -1,0 +1,42 @@
+{
+  "services": ["maple-sorter"],
+  "queue": [
+    {"alert_id": "demo-alert-amber", "service_id": "maple-sorter"},
+    {"alert_id": "demo-alert-violet", "service_id": "unlisted-lantern"}
+  ],
+  "steps": [
+    {
+      "name": "known_service",
+      "alert_id": "demo-alert-amber",
+      "expected": {
+        "outcome": "opened",
+        "case_id": 1,
+        "pending_reason": null,
+        "incidents_created": 1,
+        "incident_count": 1
+      }
+    },
+    {
+      "name": "retry_same_alert",
+      "alert_id": "demo-alert-amber",
+      "expected": {
+        "outcome": "already_open",
+        "case_id": 1,
+        "pending_reason": null,
+        "incidents_created": 0,
+        "incident_count": 1
+      }
+    },
+    {
+      "name": "unknown_service",
+      "alert_id": "demo-alert-violet",
+      "expected": {
+        "outcome": "pending",
+        "case_id": null,
+        "pending_reason": "unknown_service",
+        "incidents_created": 0,
+        "incident_count": 1
+      }
+    }
+  ]
+}
