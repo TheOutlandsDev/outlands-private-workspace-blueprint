@@ -1,0 +1,41 @@
+{
+  "valid_graph": {
+    "graph": {
+      "dashboard": ["index-worker", "catalog-store"],
+      "index-worker": ["catalog-store"],
+      "catalog-store": []
+    },
+    "expected": {
+      "decision": "ordered",
+      "startup_order": ["catalog-store", "index-worker", "dashboard"]
+    }
+  },
+  "missing_prerequisite": {
+    "graph": {
+      "metrics-sampler": [],
+      "dashboard": ["index-worker"],
+      "index-worker": ["catalog-store"]
+    },
+    "expected": {
+      "decision": "blocked",
+      "startup_order": [],
+      "reason": "missing_prerequisite",
+      "blocked_service": "index-worker",
+      "missing_service": "catalog-store"
+    }
+  },
+  "circular_dependency": {
+    "graph": {
+      "catalog-store": [],
+      "dashboard": ["index-worker"],
+      "index-worker": ["cache-worker"],
+      "cache-worker": ["index-worker"]
+    },
+    "expected": {
+      "decision": "blocked",
+      "startup_order": [],
+      "reason": "circular_dependency",
+      "cycle": ["index-worker", "cache-worker", "index-worker"]
+    }
+  }
+}
