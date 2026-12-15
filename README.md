@@ -167,6 +167,10 @@ shows how a fictional node keeps an existing lease during maintenance. Its
 verifies that liveness stays at HTTP 200 while readiness goes from 200 to 503
 and back to 200.
 
+The [Resource Capacity replay](examples/resource-capacity-replay/README.md)
+shows when a fictional worker is eligible for new work and why draining or
+unverified target headroom holds the job.
+
 The [Compute Fabric reservation recovery replay](examples/compute-fabric-recovery/README.md)
 shows how a fictional reservation stays held through cancellation and a normal
 reopen. The [methods](examples/compute-fabric-recovery/METHODS.md) explain why

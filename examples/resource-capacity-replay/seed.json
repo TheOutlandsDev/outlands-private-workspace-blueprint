@@ -1,0 +1,50 @@
+{
+  "job": {"required_bytes": 21474836480},
+  "cases": {
+    "eligible_worker": {
+      "sample": {
+        "worker": "Clover Press",
+        "worker_state": "ready",
+        "target_filesystem": "clover-work",
+        "reading": {"filesystem_id": "clover-work", "f_bavail": 6291456, "f_frsize": 4096},
+        "existing_lease": null
+      },
+      "expected": {
+        "decision": "eligible",
+        "reason": "minimum_met",
+        "available_bytes": 25769803776,
+        "existing_lease": null
+      }
+    },
+    "draining_worker": {
+      "sample": {
+        "worker": "Mallow Press",
+        "worker_state": "draining",
+        "target_filesystem": "mallow-work",
+        "reading": {"filesystem_id": "mallow-work", "f_bavail": 6291456, "f_frsize": 4096},
+        "existing_lease": "sample-lease-mallow"
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "worker_draining",
+        "available_bytes": 25769803776,
+        "existing_lease": "sample-lease-mallow"
+      }
+    },
+    "unverified_target": {
+      "sample": {
+        "worker": "Sorrel Press",
+        "worker_state": "ready",
+        "target_filesystem": "sorrel-work",
+        "reading": {"filesystem_id": "sorrel-spare", "f_bavail": 6291456, "f_frsize": 4096},
+        "existing_lease": null
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "target_headroom_unverified",
+        "available_bytes": null,
+        "existing_lease": null
+      }
+    }
+  }
+}
