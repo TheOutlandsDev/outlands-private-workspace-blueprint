@@ -12,6 +12,19 @@ GATES = ('source_review', 'isolated_setup', 'allowed_access', 'denied_access',
          'state_retention', 'isolated_restore', 'rollback')
 
 
+class MissingDependency(ValueError):
+    def __init__(self, system, dependency):
+        super().__init__('missing dependency')
+        self.system = system
+        self.dependency = dependency
+
+
+class DependencyCycle(ValueError):
+    def __init__(self, path):
+        super().__init__('dependency cycle')
+        self.path = path
+
+
 def unique_object(pairs):
     result = {}
     for key, value in pairs:
@@ -49,8 +62,9 @@ def validate(data):
             raise ValueError('system contract')
         index[item['id']] = item
     for item in systems:
-        if any(dep not in index for dep in item['requires']):
-            raise ValueError('missing dependency')
+        for dependency in item['requires']:
+            if dependency not in index:
+                raise MissingDependency(item['id'], dependency)
     profiles = data['profiles']
     if not isinstance(profiles, dict) or set(profiles) != PROFILES:
         raise ValueError('profile contract')
@@ -63,17 +77,17 @@ def validate(data):
 
 
 def order_systems(index, selected):
-    visiting, complete, ordered = set(), set(), []
+    path, complete, ordered = [], set(), []
 
     def visit(system):
-        if system in visiting:
-            raise ValueError('dependency cycle')
+        if system in path:
+            raise DependencyCycle(path[path.index(system):] + [system])
         if system in complete:
             return
-        visiting.add(system)
+        path.append(system)
         for dependency in index[system]['requires']:
             visit(dependency)
-        visiting.remove(system)
+        path.pop()
         complete.add(system)
         ordered.append(system)
 

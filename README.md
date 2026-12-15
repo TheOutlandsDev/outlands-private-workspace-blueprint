@@ -270,6 +270,10 @@ last complete reading after a failed update.
 The [systemd scheduled job failure handling replay](examples/systemd-scheduled-job-failure/README.md)
 checks fictional job exits and requires a completion receipt for the same run.
 
+The [Service Dependency Planner replay](examples/service-dependency-planner/README.md)
+orders fictional services and reports the prerequisite or cycle that blocks
+an invalid startup plan.
+
 The [systemd mount-dependent startup replay](examples/systemd-mount-dependent-startup/README.md)
 verifies a fictional unit's mount dependency and checks that startup writes
 stay on the scratch mount.
