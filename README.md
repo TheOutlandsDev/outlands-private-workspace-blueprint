@@ -152,6 +152,10 @@ checks UTC due-date filters, reopens the saved view without changing SQLite,
 and verifies that archive and restore move the upcoming count from two to one
 and back to two.
 
+The [Daily Cockpit replay](examples/daily-cockpit-replay/README.md) shows
+fictional task, incident, and worker counts through two refreshes. It
+keeps a last verified zero visible when its feed becomes stale.
+
 [Learning System Explorer](https://github.com/TheOutlandsDev/learning-system-explorer)
 provides a runnable 2D/3D viewer with fictional graphs. Its
 [methods and offline replay](https://github.com/TheOutlandsDev/learning-system-explorer/blob/main/METHODS.md)

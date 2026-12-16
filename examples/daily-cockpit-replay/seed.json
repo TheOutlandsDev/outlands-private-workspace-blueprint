@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2030-05-15T08:00:00Z",
+    "counts": {"due_tasks": 2, "open_incidents": 1, "held_workers": 1}
+  },
+  {
+    "at": "2030-05-15T08:05:00Z",
+    "counts": {"due_tasks": 1, "open_incidents": 0, "held_workers": 2}
+  },
+  {
+    "at": "2030-05-15T08:10:00Z",
+    "counts": {"due_tasks": 0, "held_workers": 1}
+  }
+]
