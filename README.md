@@ -337,6 +337,10 @@ The [WebDAV verified transfer replay](examples/webdav-transfer-replay/README.md)
 checks the SHA-256 of a staged fictional file before moving it and verifies
 that an occupied destination stays intact.
 
+The [Node Command replay](examples/node-command-replay/README.md) verifies
+fictional CPU, memory, and filesystem panels in disposable Grafana and
+Prometheus. It distinguishes a measured zero from missing data.
+
 The [Fleet Inventory replay](examples/fleet-inventory-replay/README.md)
 shows registry presence, health freshness, and fictional Git coverage in a read-only view.
 
