@@ -1,0 +1,25 @@
+{
+  "source_mtime": 1900000000,
+  "destination_mtime": 1900003600,
+  "cases": [
+    {
+      "path": "packets/new-note.txt",
+      "source": "Fictional parcel note\n",
+      "destination": null,
+      "expected": {"decision": "copy", "reason": "destination_missing"}
+    },
+    {
+      "path": "packets/repeated-note.txt",
+      "source": "Frozen fictional label\n",
+      "destination": "Frozen fictional label\n",
+      "expected": {"decision": "skip", "reason": "same_bytes"}
+    },
+    {
+      "path": "packets/ink-note.txt",
+      "source": "Ink: blue\n",
+      "destination": "Ink: gray\n",
+      "expected": {"decision": "conflict", "reason": "different_bytes"}
+    }
+  ],
+  "destination_only": {"archive/keep.txt": "Keep this fictional destination note.\n"}
+}
