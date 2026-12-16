@@ -151,6 +151,10 @@ The [Python Service Template readiness replay](examples/python-service-readiness
 checks that liveness survives a fictional dependency outage, readiness
 recovers when the dependency returns, and invalid configuration blocks startup.
 
+The [Python Service Template metrics replay](examples/python-service-metrics/README.md)
+verifies exact fictional request counts, keeps raw request identifiers
+out of labels, and observes a failed Prometheus scrape after service stop.
+
 [Workflow Lab](https://github.com/TheOutlandsDev/workflow-lab) follows a fictional
 job from a draft estimate through a saved database revision. Its
 [methods and seeded replay](https://github.com/TheOutlandsDev/workflow-lab/blob/main/METHODS.md)
