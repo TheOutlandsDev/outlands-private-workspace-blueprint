@@ -1,0 +1,217 @@
+{
+  "uid": "node-command-fixture",
+  "title": "Node Command",
+  "schemaVersion": 39,
+  "description": "Fictional worker readings. Filesystem free space below 10% is low headroom.",
+  "editable": false,
+  "version": 1,
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "scenario",
+        "label": "Seeded case",
+        "type": "custom",
+        "query": "within_bounds,low_disk,missing_memory",
+        "current": {
+          "text": "within_bounds",
+          "value": "within_bounds"
+        },
+        "options": [
+          {
+            "text": "within_bounds",
+            "value": "within_bounds",
+            "selected": true
+          },
+          {
+            "text": "low_disk",
+            "value": "low_disk",
+            "selected": false
+          },
+          {
+            "text": "missing_memory",
+            "value": "missing_memory",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "CPU busy",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "node-command-prom"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "y": 0,
+        "x": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "node-command-prom"
+          },
+          "instant": true,
+          "range": false,
+          "expr": "outlands_node_cpu_busy_percent{job=\"node-command-fixture\",scenario=\"$scenario\"}"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "Available memory",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "node-command-prom"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "y": 0,
+        "x": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "node-command-prom"
+          },
+          "instant": true,
+          "range": false,
+          "expr": "outlands_node_available_memory_percent{job=\"node-command-fixture\",scenario=\"$scenario\"}"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Filesystem free space",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "node-command-prom"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "y": 0,
+        "x": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "node-command-prom"
+          },
+          "instant": true,
+          "range": false,
+          "expr": "outlands_node_filesystem_free_percent{job=\"node-command-fixture\",scenario=\"$scenario\"}"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    }
+  ]
+}
