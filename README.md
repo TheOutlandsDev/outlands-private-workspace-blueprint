@@ -314,6 +314,10 @@ runs three fictional browser chats with Open WebUI, local Ollama, retrieval, Cli
 The [seeded backup recovery drill](examples/seeded-backup-recovery-drill/README.md)
 joins source preflight, a disposable SQLite restore, receipt verification, and Prometheus alerts.
 
+The [Storage & Recovery dashboard](examples/storage-recovery-dashboard/README.md)
+shows fictional backup age, restore verification, and the exact firing
+alerts from the recovery drill in Grafana.
+
 The [Restic snapshot recovery replay](examples/restic-snapshot-recovery/README.md)
 verifies two versions of a fictional project and checks that a wrong password
 leaves the restore target empty.

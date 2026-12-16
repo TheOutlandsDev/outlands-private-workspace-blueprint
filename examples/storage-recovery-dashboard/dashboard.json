@@ -1,0 +1,261 @@
+{
+  "uid": "storage-recovery-fixture",
+  "title": "Storage & Recovery",
+  "schemaVersion": 39,
+  "description": "Fictional Copper Orchard evidence from the seeded backup recovery drill.",
+  "editable": false,
+  "version": 1,
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "scenario",
+        "label": "Seeded case",
+        "type": "custom",
+        "query": "fresh_verified_restore,blocked_newer_backup,restore_receipt_for_wrong_artifact",
+        "current": {
+          "text": "fresh_verified_restore",
+          "value": "fresh_verified_restore"
+        },
+        "options": [
+          {
+            "text": "fresh_verified_restore",
+            "value": "fresh_verified_restore",
+            "selected": true
+          },
+          {
+            "text": "blocked_newer_backup",
+            "value": "blocked_newer_backup",
+            "selected": false
+          },
+          {
+            "text": "restore_receipt_for_wrong_artifact",
+            "value": "restore_receipt_for_wrong_artifact",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Latest usable backup age",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "storage-recovery-prom"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "y": 0,
+        "x": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "storage-recovery-prom"
+          },
+          "expr": "fictional_recovery_backup_age_hours{service=\"copper-orchard\",scenario=\"$scenario\"}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "No data",
+          "unit": "suffix: h"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Backup freshness",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "storage-recovery-prom"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "y": 0,
+        "x": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "storage-recovery-prom"
+          },
+          "expr": "fictional_recovery_backup_fresh{service=\"copper-orchard\",scenario=\"$scenario\"}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "Fresh",
+                  "color": "green"
+                },
+                "0": {
+                  "text": "Stale",
+                  "color": "red"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Restore receipt",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "storage-recovery-prom"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "y": 0,
+        "x": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "storage-recovery-prom"
+          },
+          "expr": "fictional_recovery_restore_verified{service=\"copper-orchard\",scenario=\"$scenario\"}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "Verified",
+                  "color": "green"
+                },
+                "0": {
+                  "text": "Unverified",
+                  "color": "red"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Firing alerts",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "storage-recovery-prom"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "y": 7,
+        "x": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "storage-recovery-prom"
+          },
+          "expr": "ALERTS{alertstate=\"firing\",scenario=\"$scenario\"} or on() label_replace(0 * count(fictional_copper_orchard_backup_readiness{service=\"copper-orchard\",scenario=\"$scenario\"}), \"alertname\", \"None\", \"\", \".*\")",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "No data",
+          "displayName": "${__field.labels.alertname}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "name",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    }
+  ]
+}
