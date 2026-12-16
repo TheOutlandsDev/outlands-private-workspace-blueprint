@@ -1,0 +1,32 @@
+{
+  "exact_counts": {
+    "requests": [
+      ["/healthz", 200],
+      ["/healthz", 200],
+      ["/missing-widget-route", 404]
+    ],
+    "expected": [
+      ["/healthz", "200", 2],
+      ["unmatched", "404", 1]
+    ]
+  },
+  "route_privacy": {
+    "requests": [
+      ["/widgets/sample-orchid-71?note=fixture-saffron-canary", 200],
+      ["/widgets/sample-cedar-39?note=fixture-saffron-canary", 200]
+    ],
+    "canaries": [
+      "sample-orchid-71",
+      "sample-cedar-39",
+      "fixture-saffron-canary"
+    ],
+    "expected": [
+      ["/healthz", "200", 2],
+      ["/widgets/{id}", "200", 2],
+      ["unmatched", "404", 1]
+    ]
+  },
+  "scrape_failure": {
+    "expected_up": 0
+  }
+}
