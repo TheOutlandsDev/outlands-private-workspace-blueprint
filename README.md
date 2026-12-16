@@ -143,6 +143,10 @@ The [Transfer Manifest Planner replay](examples/transfer-manifest-planner/README
 compares fictional source and destination manifests and verifies copy,
 skip, and conflict decisions without applying the plan.
 
+The [Dependency Lock Tools replay](examples/dependency-lock-replay/README.md)
+turns a fictional pip report into exact hash-pinned requirements and checks
+that missing hashes or conflicting versions leave no lockfile.
+
 [Workflow Lab](https://github.com/TheOutlandsDev/workflow-lab) follows a fictional
 job from a draft estimate through a saved database revision. Its
 [methods and seeded replay](https://github.com/TheOutlandsDev/workflow-lab/blob/main/METHODS.md)
