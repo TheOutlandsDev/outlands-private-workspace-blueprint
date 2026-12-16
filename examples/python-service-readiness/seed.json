@@ -1,0 +1,103 @@
+{
+  "http_cases": [
+    {
+      "name": "ready",
+      "config": {
+        "service": "alder-template-demo"
+      },
+      "steps": [
+        {
+          "name": "dependency-present",
+          "dependency_available": true,
+          "health": {
+            "status": 200,
+            "body": {
+              "service": "alder-template-demo",
+              "status": "alive"
+            }
+          },
+          "readiness": {
+            "status": 200,
+            "body": {
+              "service": "alder-template-demo",
+              "status": "ready"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dependency-outage-and-recovery",
+      "config": {
+        "service": "alder-template-demo"
+      },
+      "steps": [
+        {
+          "name": "before-outage",
+          "dependency_available": true,
+          "health": {
+            "status": 200,
+            "body": {
+              "service": "alder-template-demo",
+              "status": "alive"
+            }
+          },
+          "readiness": {
+            "status": 200,
+            "body": {
+              "service": "alder-template-demo",
+              "status": "ready"
+            }
+          }
+        },
+        {
+          "name": "during-outage",
+          "dependency_available": false,
+          "health": {
+            "status": 200,
+            "body": {
+              "service": "alder-template-demo",
+              "status": "alive"
+            }
+          },
+          "readiness": {
+            "status": 503,
+            "body": {
+              "service": "alder-template-demo",
+              "status": "dependency_unavailable"
+            }
+          }
+        },
+        {
+          "name": "after-recovery",
+          "dependency_available": true,
+          "health": {
+            "status": 200,
+            "body": {
+              "service": "alder-template-demo",
+              "status": "alive"
+            }
+          },
+          "readiness": {
+            "status": 200,
+            "body": {
+              "service": "alder-template-demo",
+              "status": "ready"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "invalid_case": {
+    "name": "invalid-configuration",
+    "config": {
+      "service": ""
+    },
+    "expected": {
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "INVALID_CONFIGURATION\n"
+    }
+  }
+}

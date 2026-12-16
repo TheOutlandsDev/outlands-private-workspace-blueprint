@@ -147,6 +147,10 @@ The [Dependency Lock Tools replay](examples/dependency-lock-replay/README.md)
 turns a fictional pip report into exact hash-pinned requirements and checks
 that missing hashes or conflicting versions leave no lockfile.
 
+The [Python Service Template readiness replay](examples/python-service-readiness/README.md)
+checks that liveness survives a fictional dependency outage, readiness
+recovers when the dependency returns, and invalid configuration blocks startup.
+
 [Workflow Lab](https://github.com/TheOutlandsDev/workflow-lab) follows a fictional
 job from a draft estimate through a saved database revision. Its
 [methods and seeded replay](https://github.com/TheOutlandsDev/workflow-lab/blob/main/METHODS.md)
