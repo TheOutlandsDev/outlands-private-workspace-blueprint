@@ -1,0 +1,6 @@
+{
+  "workers": [
+    {"label": "Clover Relay", "scenario": "within_bounds", "summary": "All three readings available"},
+    {"label": "Sorrel Index", "scenario": "missing_memory", "summary": "Memory reading unavailable"}
+  ]
+}

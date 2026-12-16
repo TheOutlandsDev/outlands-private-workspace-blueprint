@@ -337,6 +337,10 @@ The [WebDAV verified transfer replay](examples/webdav-transfer-replay/README.md)
 checks the SHA-256 of a staged fictional file before moving it and verifies
 that an occupied destination stays intact.
 
+The [Mobile Command replay](examples/mobile-command-replay/README.md)
+checks phone-width worker navigation and signed-out access in a fictional
+Grafana dashboard.
+
 The [Node Command replay](examples/node-command-replay/README.md) verifies
 fictional CPU, memory, and filesystem panels in disposable Grafana and
 Prometheus. It distinguishes a measured zero from missing data.
