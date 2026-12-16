@@ -138,6 +138,10 @@ This walkthrough uses their fixed fictional inputs and exercises local
 retrieval and scoring. Live ingestion, deployed access controls and model
 quality remain separate checks.
 
+Use the [Model Evaluation Receipt Binding replay](../examples/model-evaluation-receipt-binding/README.md)
+to verify that a fictional passing result belongs to the expected job, attempt,
+candidate, and evaluation version before recording acceptance.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
