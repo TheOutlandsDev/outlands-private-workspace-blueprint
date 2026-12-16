@@ -139,6 +139,10 @@ screens a frozen text export before its first public push; it cannot authorize
 publication. The [project map](docs/23-what-this-project-demonstrates.md)
 links the inspectable examples.
 
+The [Transfer Manifest Planner replay](examples/transfer-manifest-planner/README.md)
+compares fictional source and destination manifests and verifies copy,
+skip, and conflict decisions without applying the plan.
+
 [Workflow Lab](https://github.com/TheOutlandsDev/workflow-lab) follows a fictional
 job from a draft estimate through a saved database revision. Its
 [methods and seeded replay](https://github.com/TheOutlandsDev/workflow-lab/blob/main/METHODS.md)
