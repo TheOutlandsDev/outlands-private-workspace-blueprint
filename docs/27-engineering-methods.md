@@ -146,6 +146,10 @@ Use the [Model Evaluation Receipt Binding replay](../examples/model-evaluation-r
 to verify that a fictional passing result belongs to the expected job, attempt,
 candidate, and evaluation version before recording acceptance.
 
+Use the [Held-Out Evaluation Acceptance replay](../examples/held-out-evaluation-acceptance/README.md)
+to apply a frozen rubric to fictional results, verify mandatory checks, and
+withhold acceptance when any expected result is missing.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)

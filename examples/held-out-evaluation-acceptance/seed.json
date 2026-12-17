@@ -1,0 +1,75 @@
+{
+  "rubric": {
+    "id": "alder-qa-rubric",
+    "minimum_passes": 4,
+    "checks": {
+      "exact_output": true,
+      "invalid_input": true,
+      "empty_input": false,
+      "stable_order": false,
+      "optional_formatting": false
+    }
+  },
+  "cases": [
+    {
+      "name": "threshold-and-mandatory-pass",
+      "results": {
+        "exact_output": "pass",
+        "invalid_input": "pass",
+        "empty_input": "pass",
+        "stable_order": "pass",
+        "optional_formatting": "fail"
+      },
+      "expected": {
+        "status": "accepted",
+        "reason": "RUBRIC_PASSED",
+        "passed_checks": 4,
+        "reported_checks": 5,
+        "expected_checks": 5,
+        "missing_checks": [],
+        "failed_mandatory_checks": []
+      }
+    },
+    {
+      "name": "mandatory-check-failed",
+      "results": {
+        "exact_output": "pass",
+        "invalid_input": "fail",
+        "empty_input": "pass",
+        "stable_order": "pass",
+        "optional_formatting": "pass"
+      },
+      "expected": {
+        "status": "rejected",
+        "reason": "MANDATORY_CHECK_FAILED",
+        "passed_checks": 4,
+        "reported_checks": 5,
+        "expected_checks": 5,
+        "missing_checks": [],
+        "failed_mandatory_checks": [
+          "invalid_input"
+        ]
+      }
+    },
+    {
+      "name": "missing-check-result",
+      "results": {
+        "exact_output": "pass",
+        "invalid_input": "pass",
+        "empty_input": "pass",
+        "stable_order": "pass"
+      },
+      "expected": {
+        "status": "incomplete",
+        "reason": "MISSING_CHECK_RESULT",
+        "passed_checks": 4,
+        "reported_checks": 4,
+        "expected_checks": 5,
+        "missing_checks": [
+          "optional_formatting"
+        ],
+        "failed_mandatory_checks": []
+      }
+    }
+  ]
+}
