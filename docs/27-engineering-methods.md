@@ -166,6 +166,10 @@ Use the [Coding Queue Recovery replay](../examples/coding-queue-recovery/README.
 to preserve fictional queue outcomes after an interruption and reserve only
 the original unstarted tasks under a newly reviewed manifest.
 
+Use the [Coding Queue Budget Enforcement replay](../examples/coding-queue-budget-enforcement/README.md)
+to verify a fictional request reservation against the queue cap, task cap,
+and deadline using disposable SQLite and a seeded clock.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
