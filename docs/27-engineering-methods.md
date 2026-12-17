@@ -183,6 +183,11 @@ to verify the whole fictional sequence in one disposable ledger. It checks
 input pins before admission and carries the original request cap and deadline
 across cancellation, settlement, and reviewed recovery.
 
+Use the [Coding Jobs multi-file install and rollback replay](../examples/coding-jobs-multifile-rollback/README.md)
+to switch two fictional file changes into service together. The replay checks
+that interrupted staging preserves the baseline and that rollback refuses to
+overwrite an edit made after activation.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
