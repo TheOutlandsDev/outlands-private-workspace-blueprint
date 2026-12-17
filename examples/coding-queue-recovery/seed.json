@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "name": "duplicate-submission",
+      "original": {
+        "queue_id": "alder-queue-recovery-demo",
+        "state": "reserved",
+        "tasks": [
+          [
+            "alder-draft",
+            "unstarted"
+          ]
+        ]
+      },
+      "expected": {
+        "decision": "QUEUE_ID_ALREADY_RESERVED",
+        "original": {
+          "state": "reserved",
+          "tasks": [
+            [
+              "alder-draft",
+              "unstarted"
+            ]
+          ]
+        },
+        "original_unchanged": true,
+        "queue_reservations": 1
+      }
+    },
+    {
+      "name": "uncertain-outcome",
+      "original": {
+        "queue_id": "alder-queue-recovery-demo",
+        "state": "reserved",
+        "tasks": [
+          [
+            "alder-started",
+            "reserved"
+          ],
+          [
+            "alder-followup",
+            "unstarted"
+          ]
+        ]
+      },
+      "expected": {
+        "decision": "UNCERTAIN_OUTCOME",
+        "uncertain_tasks": 1,
+        "original": {
+          "state": "held",
+          "tasks": [
+            [
+              "alder-started",
+              "uncertain"
+            ],
+            [
+              "alder-followup",
+              "unstarted"
+            ]
+          ]
+        },
+        "original_unchanged": false,
+        "queue_reservations": 1
+      }
+    },
+    {
+      "name": "partial-recovery",
+      "original": {
+        "queue_id": "alder-queue-recovery-demo",
+        "state": "held",
+        "tasks": [
+          [
+            "alder-finished",
+            "completed"
+          ],
+          [
+            "alder-failed",
+            "failed"
+          ],
+          [
+            "alder-uncertain",
+            "uncertain"
+          ],
+          [
+            "alder-followup",
+            "unstarted"
+          ],
+          [
+            "alder-summary",
+            "unstarted"
+          ]
+        ]
+      },
+      "recovery_manifest": {
+        "queue_id": "alder-recovery-02",
+        "source_queue_id": "alder-queue-recovery-demo",
+        "task_ids": [
+          "alder-followup",
+          "alder-summary"
+        ]
+      },
+      "review": {
+        "decision": "approve",
+        "manifest_sha256": "afd9b5ed5fabd4d5e78979975b29e928ff23f5a7bfb15456dafee8cd677c874c"
+      },
+      "expected": {
+        "decision": "RECOVERY_RESERVED",
+        "recovery": {
+          "state": "reserved",
+          "tasks": [
+            [
+              "alder-followup",
+              "unstarted"
+            ],
+            [
+              "alder-summary",
+              "unstarted"
+            ]
+          ]
+        },
+        "original": {
+          "state": "held",
+          "tasks": [
+            [
+              "alder-finished",
+              "completed"
+            ],
+            [
+              "alder-failed",
+              "failed"
+            ],
+            [
+              "alder-uncertain",
+              "uncertain"
+            ],
+            [
+              "alder-followup",
+              "unstarted"
+            ],
+            [
+              "alder-summary",
+              "unstarted"
+            ]
+          ]
+        },
+        "original_unchanged": true,
+        "queue_reservations": 2
+      }
+    }
+  ]
+}
