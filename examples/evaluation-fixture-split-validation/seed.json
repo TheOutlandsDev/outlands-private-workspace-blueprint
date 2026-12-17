@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "name": "clean-split",
+      "files": {
+        "development/alder-task.txt": "alder-split-demo: return the sum of fictional items 2 and 7.\n",
+        "held-out/birch-task.txt": "birch-split-demo: return the sum of fictional items 3 and 5.\n"
+      },
+      "manifest": {
+        "schema_version": 1,
+        "files": [
+          {
+            "path": "development/alder-task.txt",
+            "bytes": 61,
+            "sha256": "0ee3e0d6eb3b67c5173090e1df0f80a6f981e0b546b8a7c8b57a51d26e5183a8"
+          },
+          {
+            "path": "held-out/birch-task.txt",
+            "bytes": 61,
+            "sha256": "90e9378c04270c9675452aa22c6c18438c10f12b4f2f0b3a40f4544b2e237f7b"
+          }
+        ]
+      },
+      "expected": {
+        "status": "passed",
+        "verified_files": 2
+      }
+    },
+    {
+      "name": "renamed-duplicate",
+      "files": {
+        "development/alder-task.txt": "alder-split-demo: return the sum of fictional items 2 and 7.\n",
+        "held-out/orchid-task.txt": "alder-split-demo: return the sum of fictional items 2 and 7.\n"
+      },
+      "manifest": {
+        "schema_version": 1,
+        "files": [
+          {
+            "path": "development/alder-task.txt",
+            "bytes": 61,
+            "sha256": "0ee3e0d6eb3b67c5173090e1df0f80a6f981e0b546b8a7c8b57a51d26e5183a8"
+          },
+          {
+            "path": "held-out/orchid-task.txt",
+            "bytes": 61,
+            "sha256": "0ee3e0d6eb3b67c5173090e1df0f80a6f981e0b546b8a7c8b57a51d26e5183a8"
+          }
+        ]
+      },
+      "expected": {
+        "status": "rejected",
+        "reason": "CROSS_SPLIT_DUPLICATE",
+        "verified_files": 2
+      }
+    },
+    {
+      "name": "changed-held-out-fixture",
+      "files": {
+        "development/alder-task.txt": "alder-split-demo: return the sum of fictional items 2 and 7.\n",
+        "held-out/birch-task.txt": "birch-split-demo: return the sum of fictional items 3 and 6.\n"
+      },
+      "manifest": {
+        "schema_version": 1,
+        "files": [
+          {
+            "path": "development/alder-task.txt",
+            "bytes": 61,
+            "sha256": "0ee3e0d6eb3b67c5173090e1df0f80a6f981e0b546b8a7c8b57a51d26e5183a8"
+          },
+          {
+            "path": "held-out/birch-task.txt",
+            "bytes": 61,
+            "sha256": "90e9378c04270c9675452aa22c6c18438c10f12b4f2f0b3a40f4544b2e237f7b"
+          }
+        ]
+      },
+      "expected": {
+        "status": "rejected",
+        "reason": "HASH_MISMATCH"
+      }
+    }
+  ]
+}
