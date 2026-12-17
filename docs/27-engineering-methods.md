@@ -170,6 +170,10 @@ Use the [Coding Queue Budget Enforcement replay](../examples/coding-queue-budget
 to verify a fictional request reservation against the queue cap, task cap,
 and deadline using disposable SQLite and a seeded clock.
 
+Use the [Coding Queue Cancellation replay](../examples/coding-queue-cancellation/README.md)
+to stop fictional task reservations and require matching settlement evidence
+before a reviewed follow-on can carry the unstarted task.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)

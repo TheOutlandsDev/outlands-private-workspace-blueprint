@@ -1,0 +1,141 @@
+{
+  "original": {
+    "queue_id": "alder-cancel-demo",
+    "state": "reserved",
+    "tasks": [
+      [
+        "alder-draft",
+        "unstarted"
+      ],
+      [
+        "birch-summary",
+        "unstarted"
+      ]
+    ]
+  },
+  "first_reservation_id": "fictional-reservation-01",
+  "late_reservation_id": "fictional-reservation-02",
+  "recovery_manifest": {
+    "queue_id": "alder-cancel-follow-on",
+    "source_queue_id": "alder-cancel-demo",
+    "task_ids": [
+      "birch-summary"
+    ]
+  },
+  "review": {
+    "decision": "approve",
+    "manifest_sha256": "663b14c264c8c2faa9483bff53257d211fc3a2a20f68eada15ca8c85858e030d"
+  },
+  "wrong_settlement": {
+    "queue_id": "alder-cancel-demo",
+    "task_id": "alder-draft",
+    "reservation_id": "fictional-other-reservation",
+    "outcome": "stopped"
+  },
+  "matching_settlement": {
+    "queue_id": "alder-cancel-demo",
+    "task_id": "alder-draft",
+    "reservation_id": "fictional-reservation-01",
+    "outcome": "stopped"
+  },
+  "cases": [
+    {
+      "name": "cancel-before-reservation",
+      "reserve_before_cancel": false,
+      "settle": false,
+      "expected": {
+        "cancellation": "CANCEL_RECORDED",
+        "after_cancel": "QUEUE_HELD",
+        "original": {
+          "state": "held",
+          "tasks": [
+            [
+              "alder-draft",
+              "unstarted"
+            ],
+            [
+              "birch-summary",
+              "unstarted"
+            ]
+          ]
+        },
+        "task_reservations": [],
+        "queue_count": 1
+      }
+    },
+    {
+      "name": "cancel-after-reservation",
+      "reserve_before_cancel": true,
+      "settle": false,
+      "expected": {
+        "cancellation": "CANCEL_RECORDED",
+        "after_cancel": "QUEUE_HELD",
+        "original": {
+          "state": "held",
+          "tasks": [
+            [
+              "alder-draft",
+              "reserved"
+            ],
+            [
+              "birch-summary",
+              "unstarted"
+            ]
+          ]
+        },
+        "task_reservations": [
+          {
+            "reservation_id": "fictional-reservation-01",
+            "task_id": "alder-draft",
+            "stop_confirmed": false
+          }
+        ],
+        "queue_count": 1
+      }
+    },
+    {
+      "name": "recover-after-settlement",
+      "reserve_before_cancel": true,
+      "settle": true,
+      "expected": {
+        "cancellation": "CANCEL_RECORDED",
+        "after_cancel": "QUEUE_HELD",
+        "original": {
+          "state": "held",
+          "tasks": [
+            [
+              "alder-draft",
+              "uncertain"
+            ],
+            [
+              "birch-summary",
+              "unstarted"
+            ]
+          ]
+        },
+        "task_reservations": [
+          {
+            "reservation_id": "fictional-reservation-01",
+            "task_id": "alder-draft",
+            "stop_confirmed": true
+          }
+        ],
+        "queue_count": 2,
+        "recovery_before_settlement": "SOURCE_HAS_UNRECONCILED_TASKS",
+        "wrong_settlement": "SETTLEMENT_MISMATCH",
+        "recovery_after_wrong_settlement": "SOURCE_HAS_UNRECONCILED_TASKS",
+        "matching_settlement": "STOP_CONFIRMED",
+        "recovery_after_settlement": "RECOVERY_RESERVED",
+        "follow_on": {
+          "state": "reserved",
+          "tasks": [
+            [
+              "birch-summary",
+              "unstarted"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}
