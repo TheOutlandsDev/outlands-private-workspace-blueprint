@@ -158,6 +158,10 @@ Use the [Reviewed Lesson Pack Assembly replay](../examples/reviewed-lesson-pack-
 to assemble a deterministic pack from approved fictional lessons and reject
 pending or changed revisions before creating an output file.
 
+Use the [Lesson Evaluation Handoff replay](../examples/lesson-evaluation-handoff/README.md)
+to run the fictional workflow from fixture validation through pack assembly
+and check where a wrong-attempt receipt or a stale approval stops the handoff.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
