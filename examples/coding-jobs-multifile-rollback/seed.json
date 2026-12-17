@@ -1,0 +1,142 @@
+{
+  "approval": {
+    "baseline": {
+      "schema_version": 1,
+      "files": [
+        {
+          "path": "dispatch-mode.txt",
+          "bytes": 15,
+          "sha256": "02f77fb9fff1352418a01b8d870d4e5f2ae21a702fb055d5d1593380d85a9e5f"
+        },
+        {
+          "path": "dispatch-template.txt",
+          "bytes": 20,
+          "sha256": "c558cf7eaf8308541be9a39aeef90a8c5b7089343ebe5ef631aab95c227c3eae"
+        },
+        {
+          "path": "notice.txt",
+          "bytes": 34,
+          "sha256": "0a551c2dc29675be8f5c73ff4976bf29496ecde19eb4d70d05d9aaface89b175"
+        }
+      ]
+    },
+    "candidate": {
+      "schema_version": 1,
+      "files": [
+        {
+          "path": "dispatch-mode.txt",
+          "bytes": 15,
+          "sha256": "f1494af6c989f68b5e74486c6fd8865d317f07375abe50ca6267a61862d42794"
+        },
+        {
+          "path": "dispatch-template.txt",
+          "bytes": 18,
+          "sha256": "d129a29aef73d0bf3a7862dec511827e3856c5508845842d5d37f5079fb8dc55"
+        },
+        {
+          "path": "notice.txt",
+          "bytes": 34,
+          "sha256": "0a551c2dc29675be8f5c73ff4976bf29496ecde19eb4d70d05d9aaface89b175"
+        }
+      ]
+    }
+  },
+  "contents": {
+    "baseline": {
+      "dispatch-mode.txt": "mode=on-demand\n",
+      "dispatch-template.txt": "template=short-list\n",
+      "notice.txt": "Fictional Finch Dispatch release.\n"
+    },
+    "candidate": {
+      "dispatch-mode.txt": "mode=scheduled\n",
+      "dispatch-template.txt": "template=dayboard\n",
+      "notice.txt": "Fictional Finch Dispatch release.\n"
+    }
+  },
+  "cases": [
+    {
+      "name": "install-and-rollback",
+      "expected": {
+        "installed": {
+          "release": "candidate",
+          "hashes": {
+            "dispatch-mode.txt": "f1494af6c989f68b5e74486c6fd8865d317f07375abe50ca6267a61862d42794",
+            "dispatch-template.txt": "d129a29aef73d0bf3a7862dec511827e3856c5508845842d5d37f5079fb8dc55",
+            "notice.txt": "0a551c2dc29675be8f5c73ff4976bf29496ecde19eb4d70d05d9aaface89b175"
+          }
+        },
+        "decision": "INSTALLED_AND_RESTORED",
+        "staged_files": [
+          "dispatch-mode.txt",
+          "dispatch-template.txt",
+          "notice.txt"
+        ],
+        "baseline_active_during_staging": true,
+        "active_after": {
+          "release": "baseline",
+          "hashes": {
+            "dispatch-mode.txt": "02f77fb9fff1352418a01b8d870d4e5f2ae21a702fb055d5d1593380d85a9e5f",
+            "dispatch-template.txt": "c558cf7eaf8308541be9a39aeef90a8c5b7089343ebe5ef631aab95c227c3eae",
+            "notice.txt": "0a551c2dc29675be8f5c73ff4976bf29496ecde19eb4d70d05d9aaface89b175"
+          }
+        },
+        "staging_removed": true
+      }
+    },
+    {
+      "name": "interrupted-staging",
+      "interrupt_after": 1,
+      "expected": {
+        "decision": "STAGING_INTERRUPTED",
+        "candidate_present": false,
+        "staged_files": [
+          "dispatch-mode.txt"
+        ],
+        "baseline_active_during_staging": true,
+        "active_after": {
+          "release": "baseline",
+          "hashes": {
+            "dispatch-mode.txt": "02f77fb9fff1352418a01b8d870d4e5f2ae21a702fb055d5d1593380d85a9e5f",
+            "dispatch-template.txt": "c558cf7eaf8308541be9a39aeef90a8c5b7089343ebe5ef631aab95c227c3eae",
+            "notice.txt": "0a551c2dc29675be8f5c73ff4976bf29496ecde19eb4d70d05d9aaface89b175"
+          }
+        },
+        "staging_removed": true
+      }
+    },
+    {
+      "name": "installed-drift",
+      "edit": {
+        "path": "dispatch-mode.txt",
+        "text": "mode=manualrun\n"
+      },
+      "expected": {
+        "installed": {
+          "release": "candidate",
+          "hashes": {
+            "dispatch-mode.txt": "f1494af6c989f68b5e74486c6fd8865d317f07375abe50ca6267a61862d42794",
+            "dispatch-template.txt": "d129a29aef73d0bf3a7862dec511827e3856c5508845842d5d37f5079fb8dc55",
+            "notice.txt": "0a551c2dc29675be8f5c73ff4976bf29496ecde19eb4d70d05d9aaface89b175"
+          }
+        },
+        "decision": "INSTALLED_RELEASE_CHANGED:HASH_MISMATCH",
+        "edit_preserved": true,
+        "staged_files": [
+          "dispatch-mode.txt",
+          "dispatch-template.txt",
+          "notice.txt"
+        ],
+        "baseline_active_during_staging": true,
+        "active_after": {
+          "release": "candidate",
+          "hashes": {
+            "dispatch-mode.txt": "efa8c1ee584e27b417f4e8078b2bd1705525258cfb0a7400d4fd22a41d26debf",
+            "dispatch-template.txt": "d129a29aef73d0bf3a7862dec511827e3856c5508845842d5d37f5079fb8dc55",
+            "notice.txt": "0a551c2dc29675be8f5c73ff4976bf29496ecde19eb4d70d05d9aaface89b175"
+          }
+        },
+        "staging_removed": true
+      }
+    }
+  ]
+}
