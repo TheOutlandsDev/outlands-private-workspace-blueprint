@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "name": "ready-for-review",
+      "lesson": "# alder-lesson-title-order\nKeep the fictional report title first.\n",
+      "evidence": {
+        "lesson_sha256": "609c2feb73d70c06ca62681819276018f5fb9132756e844694e8f186cba3a704",
+        "rubric_id": "alder-qa-rubric",
+        "results": {
+          "exact_output": "pass",
+          "invalid_input": "pass",
+          "empty_input": "pass",
+          "stable_order": "pass",
+          "optional_formatting": "pass"
+        }
+      },
+      "review": null,
+      "expected": {
+        "candidate": {
+          "state": "pending_review",
+          "lesson_sha256": "609c2feb73d70c06ca62681819276018f5fb9132756e844694e8f186cba3a704",
+          "failed_checks": [],
+          "missing_checks": [],
+          "evaluation_reason": "RUBRIC_PASSED"
+        },
+        "review_outcome": "NO_REVIEW_SUBMITTED"
+      }
+    },
+    {
+      "name": "held-out-regression",
+      "lesson": "# alder-lesson-title-order\nKeep the fictional report title first.\n",
+      "evidence": {
+        "lesson_sha256": "609c2feb73d70c06ca62681819276018f5fb9132756e844694e8f186cba3a704",
+        "rubric_id": "alder-qa-rubric",
+        "results": {
+          "exact_output": "pass",
+          "invalid_input": "fail",
+          "empty_input": "pass",
+          "stable_order": "pass",
+          "optional_formatting": "pass"
+        }
+      },
+      "review": null,
+      "expected": {
+        "candidate": {
+          "state": "held",
+          "lesson_sha256": "609c2feb73d70c06ca62681819276018f5fb9132756e844694e8f186cba3a704",
+          "failed_checks": [
+            "invalid_input"
+          ],
+          "missing_checks": [],
+          "evaluation_reason": "MANDATORY_CHECK_FAILED"
+        },
+        "review_outcome": "NO_REVIEW_SUBMITTED"
+      }
+    },
+    {
+      "name": "stale-approval",
+      "lesson": "# alder-lesson-title-order\nKeep the fictional report title first, followed by its summary.\n",
+      "evidence": {
+        "lesson_sha256": "bb3c79f720be922698cd76c3374510c27075c0de40a61e7b6143ad6ef9a6d1e8",
+        "rubric_id": "alder-qa-rubric",
+        "results": {
+          "exact_output": "pass",
+          "invalid_input": "pass",
+          "empty_input": "pass",
+          "stable_order": "pass",
+          "optional_formatting": "pass"
+        }
+      },
+      "review": {
+        "decision": "approve",
+        "lesson_sha256": "609c2feb73d70c06ca62681819276018f5fb9132756e844694e8f186cba3a704"
+      },
+      "expected": {
+        "candidate": {
+          "state": "pending_review",
+          "lesson_sha256": "bb3c79f720be922698cd76c3374510c27075c0de40a61e7b6143ad6ef9a6d1e8",
+          "failed_checks": [],
+          "missing_checks": [],
+          "evaluation_reason": "RUBRIC_PASSED"
+        },
+        "review_outcome": "STALE_REVIEW_DIGEST"
+      }
+    }
+  ]
+}

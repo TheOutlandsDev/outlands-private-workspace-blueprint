@@ -150,6 +150,10 @@ Use the [Held-Out Evaluation Acceptance replay](../examples/held-out-evaluation-
 to apply a frozen rubric to fictional results, verify mandatory checks, and
 withhold acceptance when any expected result is missing.
 
+Use the [Lesson Candidate Review replay](../examples/lesson-candidate-review/README.md)
+to stage a passing fictional lesson for review, hold a regression, and reject an
+approval tied to an earlier lesson digest.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
