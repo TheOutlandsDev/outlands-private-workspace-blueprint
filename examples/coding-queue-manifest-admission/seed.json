@@ -1,0 +1,54 @@
+{
+  "source_text": "Fictional worksheet instructions\nDisplay the title before the item totals.\n",
+  "approval": {
+    "decision": "approve",
+    "manifest_sha256": "e7e0332527eccc9962bb41f4e684d534b373cf36b348ec887de8f3c566ed4c8e"
+  },
+  "cases": [
+    {
+      "name": "exact-match",
+      "manifest_text": "{\"lesson_pack_sha256\":\"e69b3c4ef89917f2b60248ac854a85b79409581cd09af0d64e0084ef380a2585\",\"queue_id\":\"alder-admission-demo\",\"request_limit\":5,\"source_sha256\":\"74151e257f1e6915c96a45988ad9068093eb78fc122487b65de0cb3c8cf58f3e\",\"task_ids\":[\"alder-title\",\"birch-summary\"],\"wall_seconds\":60}",
+      "pack_suffix": "",
+      "expected": {
+        "decision": "ADMITTED",
+        "admission_records": 1,
+        "task_records": 2,
+        "admission": {
+          "queue_id": "alder-admission-demo",
+          "manifest_sha256": "e7e0332527eccc9962bb41f4e684d534b373cf36b348ec887de8f3c566ed4c8e",
+          "state": "reserved",
+          "tasks": [
+            [
+              "alder-title",
+              "unstarted"
+            ],
+            [
+              "birch-summary",
+              "unstarted"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "changed-manifest",
+      "manifest_text": "{\"lesson_pack_sha256\":\"e69b3c4ef89917f2b60248ac854a85b79409581cd09af0d64e0084ef380a2585\",\"queue_id\":\"alder-admission-demo\",\"request_limit\":6,\"source_sha256\":\"74151e257f1e6915c96a45988ad9068093eb78fc122487b65de0cb3c8cf58f3e\",\"task_ids\":[\"alder-title\",\"birch-summary\"],\"wall_seconds\":60}",
+      "pack_suffix": "",
+      "expected": {
+        "decision": "MANIFEST_APPROVAL_MISMATCH",
+        "admission_records": 0,
+        "task_records": 0
+      }
+    },
+    {
+      "name": "changed-lesson-pack",
+      "manifest_text": "{\"lesson_pack_sha256\":\"e69b3c4ef89917f2b60248ac854a85b79409581cd09af0d64e0084ef380a2585\",\"queue_id\":\"alder-admission-demo\",\"request_limit\":5,\"source_sha256\":\"74151e257f1e6915c96a45988ad9068093eb78fc122487b65de0cb3c8cf58f3e\",\"task_ids\":[\"alder-title\",\"birch-summary\"],\"wall_seconds\":60}",
+      "pack_suffix": "\n",
+      "expected": {
+        "decision": "LESSON_PACK_DIGEST_MISMATCH",
+        "admission_records": 0,
+        "task_records": 0
+      }
+    }
+  ]
+}

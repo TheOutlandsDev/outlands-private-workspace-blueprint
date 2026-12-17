@@ -162,6 +162,10 @@ Use the [Lesson Evaluation Handoff replay](../examples/lesson-evaluation-handoff
 to run the fictional workflow from fixture validation through pack assembly
 and check where a wrong-attempt receipt or a stale approval stops the handoff.
 
+Use the [Coding Queue Manifest Admission replay](../examples/coding-queue-manifest-admission/README.md)
+to verify approval of the exact fictional manifest and check the source and
+lesson pack hashes before reserving a queue.
+
 Use the [Coding Queue Recovery replay](../examples/coding-queue-recovery/README.md)
 to preserve fictional queue outcomes after an interruption and reserve only
 the original unstarted tasks under a newly reviewed manifest.
