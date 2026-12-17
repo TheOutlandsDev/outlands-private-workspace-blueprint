@@ -1,0 +1,97 @@
+{
+  "pack_id": "alder-handoff-pack",
+  "lesson": {
+    "lesson_id": "alder-worksheet-order",
+    "text": "# alder-handoff-eval\nKeep the fictional worksheet title before the item totals.\n"
+  },
+  "expected_run": {
+    "job_id": "alder-handoff-eval",
+    "attempt_id": "attempt-02",
+    "evaluation_version": "v2"
+  },
+  "held_out_evidence": {
+    "lesson_sha256": "77e31ae1d7a1e0bc350d37a28984662faddd03bb86663949633e7545c6126e39",
+    "fixture_manifest_sha256": "e4d837e12079a24f944a2aeaf044ed9a2bc28e7e6df5fcd9696af7ba172baf74",
+    "rubric_id": "alder-qa-rubric",
+    "results": {
+      "exact_output": "pass",
+      "invalid_input": "pass",
+      "empty_input": "pass",
+      "stable_order": "pass",
+      "optional_formatting": "fail"
+    }
+  },
+  "cases": [
+    {
+      "name": "complete-handoff",
+      "receipt": {
+        "job_id": "alder-handoff-eval",
+        "attempt_id": "attempt-02",
+        "evaluation_version": "v2",
+        "candidate_sha256": "77e31ae1d7a1e0bc350d37a28984662faddd03bb86663949633e7545c6126e39",
+        "result": "pass"
+      },
+      "review": {
+        "lesson_sha256": "77e31ae1d7a1e0bc350d37a28984662faddd03bb86663949633e7545c6126e39",
+        "decision": "approve"
+      },
+      "expected": {
+        "fixture_split": "passed",
+        "receipt_status": "accepted",
+        "acceptance_records": 1,
+        "evaluation_reason": "RUBRIC_PASSED",
+        "review_state": "approved",
+        "review_outcome": "REVIEW_APPLIED",
+        "pack_sha256": "b97d19abe73f159dbd1d403c088dd251ec62584b8d4c950078338c01b613367f",
+        "pack_written": true
+      }
+    },
+    {
+      "name": "wrong-attempt-receipt",
+      "receipt": {
+        "job_id": "alder-handoff-eval",
+        "attempt_id": "attempt-01",
+        "evaluation_version": "v2",
+        "candidate_sha256": "77e31ae1d7a1e0bc350d37a28984662faddd03bb86663949633e7545c6126e39",
+        "result": "pass"
+      },
+      "review": {
+        "lesson_sha256": "77e31ae1d7a1e0bc350d37a28984662faddd03bb86663949633e7545c6126e39",
+        "decision": "approve"
+      },
+      "expected": {
+        "fixture_split": "passed",
+        "receipt_status": "rejected",
+        "acceptance_records": 0,
+        "stopped_at": "receipt-binding",
+        "reason": "ATTEMPT_ID_MISMATCH",
+        "pack_written": false
+      }
+    },
+    {
+      "name": "stale-approval",
+      "receipt": {
+        "job_id": "alder-handoff-eval",
+        "attempt_id": "attempt-02",
+        "evaluation_version": "v2",
+        "candidate_sha256": "77e31ae1d7a1e0bc350d37a28984662faddd03bb86663949633e7545c6126e39",
+        "result": "pass"
+      },
+      "review": {
+        "lesson_sha256": "948d378da2995f3f3dcb4f9e83edd0e22325aa3116ca44a431f0af273d294477",
+        "decision": "approve"
+      },
+      "expected": {
+        "fixture_split": "passed",
+        "receipt_status": "accepted",
+        "acceptance_records": 1,
+        "evaluation_reason": "RUBRIC_PASSED",
+        "review_state": "pending_review",
+        "review_outcome": "STALE_REVIEW_DIGEST",
+        "stopped_at": "lesson-review",
+        "reason": "STALE_REVIEW_DIGEST",
+        "pack_written": false
+      }
+    }
+  ]
+}
