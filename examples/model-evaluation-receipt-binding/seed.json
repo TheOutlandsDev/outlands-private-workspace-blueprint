@@ -1,0 +1,51 @@
+{
+  "expected_context": {
+    "job_id": "alder-eval-run",
+    "attempt_id": "attempt-02",
+    "candidate_sha256": "54fea63083b0a278ec94335b25dd258c30ea87f36797c8deb96825e60a8d2928",
+    "evaluation_version": "v2"
+  },
+  "cases": [
+    {
+      "name": "matching-receipt",
+      "receipt": {
+        "job_id": "alder-eval-run",
+        "attempt_id": "attempt-02",
+        "candidate_sha256": "54fea63083b0a278ec94335b25dd258c30ea87f36797c8deb96825e60a8d2928",
+        "evaluation_version": "v2",
+        "result": "pass"
+      },
+      "expected": {
+        "status": "accepted"
+      }
+    },
+    {
+      "name": "other-attempt",
+      "receipt": {
+        "job_id": "alder-eval-run",
+        "attempt_id": "attempt-01",
+        "candidate_sha256": "54fea63083b0a278ec94335b25dd258c30ea87f36797c8deb96825e60a8d2928",
+        "evaluation_version": "v2",
+        "result": "pass"
+      },
+      "expected": {
+        "status": "rejected",
+        "reason": "ATTEMPT_ID_MISMATCH"
+      }
+    },
+    {
+      "name": "stale-evaluation-version",
+      "receipt": {
+        "job_id": "alder-eval-run",
+        "attempt_id": "attempt-02",
+        "candidate_sha256": "54fea63083b0a278ec94335b25dd258c30ea87f36797c8deb96825e60a8d2928",
+        "evaluation_version": "v1",
+        "result": "pass"
+      },
+      "expected": {
+        "status": "rejected",
+        "reason": "EVALUATION_VERSION_MISMATCH"
+      }
+    }
+  ]
+}
