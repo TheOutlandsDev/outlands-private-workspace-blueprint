@@ -178,6 +178,11 @@ Use the [Coding Queue Cancellation replay](../examples/coding-queue-cancellation
 to stop fictional task reservations and require matching settlement evidence
 before a reviewed follow-on can carry the unstarted task.
 
+Run the [Coding Queue Lifecycle replay](../examples/coding-queue-lifecycle/README.md)
+to verify the whole fictional sequence in one disposable ledger. It checks
+input pins before admission and carries the original request cap and deadline
+across cancellation, settlement, and reviewed recovery.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)

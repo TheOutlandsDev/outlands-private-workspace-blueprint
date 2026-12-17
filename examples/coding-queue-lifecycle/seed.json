@@ -1,0 +1,155 @@
+{
+  "source_text": "Fictional Alder worksheet\nList the title before the totals.\n",
+  "manifest_text": "{\"lesson_pack_sha256\":\"e69b3c4ef89917f2b60248ac854a85b79409581cd09af0d64e0084ef380a2585\",\"queue_id\":\"alder-lifecycle-demo\",\"request_limit\":2,\"source_sha256\":\"131d4170136a3f2897aa7c0ba14cfd5fc3def919fa193b434cdfea10d6d47cb3\",\"task_ids\":[\"alder-draft\",\"birch-summary\"],\"wall_seconds\":60}",
+  "approval": {
+    "decision": "approve",
+    "manifest_sha256": "7ae123c839a971275e025e32fcac363463dddb21d002b7714959817de2e7c867"
+  },
+  "settlement": {
+    "queue_id": "alder-lifecycle-demo",
+    "task_id": "alder-draft",
+    "reservation_id": "original-task",
+    "outcome": "stopped"
+  },
+  "follow_on_manifest": {
+    "queue_id": "birch-lifecycle-recovery",
+    "source_queue_id": "alder-lifecycle-demo",
+    "task_ids": ["birch-summary"]
+  },
+  "follow_on_approval": {
+    "decision": "approve",
+    "manifest_sha256": "e65f902b2726a7c5ed31bafa88dda7662b703873671e36d597a6a7cadb358df4"
+  },
+  "cases": [
+    {
+      "name": "approved-limit",
+      "source_suffix": "",
+      "recover": false,
+      "requests": [
+        ["first-request", 10],
+        ["second-request", 11],
+        ["over-cap", 12]
+      ],
+      "expected": {
+        "admission": "ADMITTED",
+        "first_task": "TASK_RESERVED",
+        "requests": [
+          "RESERVED",
+          "RESERVED",
+          "QUEUE_BUDGET_EXHAUSTED"
+        ],
+        "ledger": {
+          "queues": [
+            {
+              "queue_id": "alder-lifecycle-demo",
+              "source_queue_id": null,
+              "manifest_sha256": "7ae123c839a971275e025e32fcac363463dddb21d002b7714959817de2e7c867",
+              "state": "reserved",
+              "tasks": [
+                ["alder-draft", "reserved"],
+                ["birch-summary", "unstarted"]
+              ]
+            }
+          ],
+          "task_count": 2,
+          "task_reservations": [
+            {
+              "reservation_id": "original-task",
+              "task_id": "alder-draft",
+              "stop_confirmed": false
+            }
+          ],
+          "request_reservations": [
+            ["alder-lifecycle-demo", "alder-draft", "first-request", 10],
+            ["alder-lifecycle-demo", "alder-draft", "second-request", 11]
+          ]
+        }
+      }
+    },
+    {
+      "name": "cancel-and-recover",
+      "source_suffix": "",
+      "recover": true,
+      "requests": [
+        ["first-request", 10],
+        ["second-request", 11],
+        ["over-cap", 12],
+        ["at-deadline", 60]
+      ],
+      "expected": {
+        "admission": "ADMITTED",
+        "first_task": "TASK_RESERVED",
+        "recovery": {
+          "cancelled": "CANCEL_RECORDED",
+          "new_task_after_cancel": "QUEUE_HELD",
+          "recovery_before_settlement": "SOURCE_HAS_UNRECONCILED_TASKS",
+          "settlement": "STOP_CONFIRMED",
+          "recovery_with_original_approval": "RECOVERY_APPROVAL_MISMATCH",
+          "follow_on": "RECOVERY_RESERVED"
+        },
+        "follow_on_task": "TASK_RESERVED",
+        "requests": [
+          "RESERVED",
+          "RESERVED",
+          "QUEUE_BUDGET_EXHAUSTED",
+          "DEADLINE_REACHED"
+        ],
+        "ledger": {
+          "queues": [
+            {
+              "queue_id": "alder-lifecycle-demo",
+              "source_queue_id": null,
+              "manifest_sha256": "7ae123c839a971275e025e32fcac363463dddb21d002b7714959817de2e7c867",
+              "state": "held",
+              "tasks": [
+                ["alder-draft", "uncertain"],
+                ["birch-summary", "unstarted"]
+              ]
+            },
+            {
+              "queue_id": "birch-lifecycle-recovery",
+              "source_queue_id": "alder-lifecycle-demo",
+              "manifest_sha256": "e65f902b2726a7c5ed31bafa88dda7662b703873671e36d597a6a7cadb358df4",
+              "state": "reserved",
+              "tasks": [
+                ["birch-summary", "reserved"]
+              ]
+            }
+          ],
+          "task_count": 3,
+          "task_reservations": [
+            {
+              "reservation_id": "follow-on-task",
+              "task_id": "birch-summary",
+              "stop_confirmed": false
+            },
+            {
+              "reservation_id": "original-task",
+              "task_id": "alder-draft",
+              "stop_confirmed": true
+            }
+          ],
+          "request_reservations": [
+            ["alder-lifecycle-demo", "alder-draft", "first-request", 10],
+            ["birch-lifecycle-recovery", "birch-summary", "second-request", 11]
+          ]
+        }
+      }
+    },
+    {
+      "name": "changed-source",
+      "source_suffix": "Display a revised fictional heading.\n",
+      "recover": false,
+      "requests": [],
+      "expected": {
+        "admission": "SOURCE_DIGEST_MISMATCH",
+        "ledger": {
+          "queues": [],
+          "task_count": 0,
+          "task_reservations": [],
+          "request_reservations": []
+        }
+      }
+    }
+  ]
+}

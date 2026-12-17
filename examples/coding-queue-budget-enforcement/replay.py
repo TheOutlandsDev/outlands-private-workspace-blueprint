@@ -44,6 +44,17 @@ def counts(database, queue_id, task_id):
     return {"queue": queue_used, "task": task_used}
 
 
+def request_refusal(limits, used, clock_tick):
+    queue_limit, task_limit, deadline = limits
+    if clock_tick >= deadline:
+        return "DEADLINE_REACHED"
+    if used["queue"] >= queue_limit:
+        return "QUEUE_BUDGET_EXHAUSTED"
+    if task_limit is not None and used["task"] >= task_limit:
+        return "TASK_BUDGET_EXHAUSTED"
+    return None
+
+
 def reserve_request(database, queue_id, task_id, request_id, clock_tick):
     if type(clock_tick) is not int or clock_tick < 0:
         raise ValueError("INVALID_CLOCK_TICK")
@@ -62,14 +73,9 @@ def reserve_request(database, queue_id, task_id, request_id, clock_tick):
         if existing is not None:
             return "ALREADY_RESERVED" if existing[0] == task_id else "REQUEST_ID_CONFLICT"
 
-        queue_limit, task_limit, deadline = limits
-        used = counts(database, queue_id, task_id)
-        if clock_tick >= deadline:
-            return "DEADLINE_REACHED"
-        if used["queue"] >= queue_limit:
-            return "QUEUE_BUDGET_EXHAUSTED"
-        if used["task"] >= task_limit:
-            return "TASK_BUDGET_EXHAUSTED"
+        refusal = request_refusal(limits, counts(database, queue_id, task_id), clock_tick)
+        if refusal:
+            return refusal
         database.execute("""
             INSERT INTO reservations (queue_id, request_id, task_id, clock_tick)
             VALUES (?, ?, ?, ?)
