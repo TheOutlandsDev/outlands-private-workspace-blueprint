@@ -1,0 +1,105 @@
+{
+  "pack_id": "alder-card-pack",
+  "cases": [
+    {
+      "name": "approved-pack",
+      "lessons": [
+        {
+          "lesson_id": "birch-summary",
+          "text": "Fictional display rule: preserve the order of summary rows.\n",
+          "review": {
+            "lesson_id": "birch-summary",
+            "state": "approved",
+            "lesson_sha256": "e3202167bc09e5bacb8f709fdb2aef5035ecf2630c3b80ddc327d08524157348"
+          }
+        },
+        {
+          "lesson_id": "alder-title",
+          "text": "Fictional display rule: keep the report title first.\n",
+          "review": {
+            "lesson_id": "alder-title",
+            "state": "approved",
+            "lesson_sha256": "2af52e43505e40d1daa1b700b298c4634fc57931d75c96362f61699cd87d1dee"
+          }
+        }
+      ],
+      "expected": {
+        "status": "assembled",
+        "manifest": {
+          "schema_version": 1,
+          "pack_id": "alder-card-pack",
+          "lessons": [
+            {
+              "lesson_id": "alder-title",
+              "bytes": 53,
+              "sha256": "2af52e43505e40d1daa1b700b298c4634fc57931d75c96362f61699cd87d1dee"
+            },
+            {
+              "lesson_id": "birch-summary",
+              "bytes": 60,
+              "sha256": "e3202167bc09e5bacb8f709fdb2aef5035ecf2630c3b80ddc327d08524157348"
+            }
+          ]
+        },
+        "pack_sha256": "e69b3c4ef89917f2b60248ac854a85b79409581cd09af0d64e0084ef380a2585",
+        "reverse_bytes_match": true
+      }
+    },
+    {
+      "name": "pending-review",
+      "lessons": [
+        {
+          "lesson_id": "alder-title",
+          "text": "Fictional display rule: keep the report title first.\n",
+          "review": {
+            "lesson_id": "alder-title",
+            "state": "approved",
+            "lesson_sha256": "2af52e43505e40d1daa1b700b298c4634fc57931d75c96362f61699cd87d1dee"
+          }
+        },
+        {
+          "lesson_id": "birch-summary",
+          "text": "Fictional display rule: preserve the order of summary rows.\n",
+          "review": {
+            "lesson_id": "birch-summary",
+            "state": "pending_review",
+            "lesson_sha256": "e3202167bc09e5bacb8f709fdb2aef5035ecf2630c3b80ddc327d08524157348"
+          }
+        }
+      ],
+      "expected": {
+        "status": "rejected",
+        "reason": "LESSON_NOT_APPROVED",
+        "output_entries": 0
+      }
+    },
+    {
+      "name": "changed-after-approval",
+      "lessons": [
+        {
+          "lesson_id": "alder-title",
+          "text": "Fictional display rule: keep the report title first.\n",
+          "review": {
+            "lesson_id": "alder-title",
+            "state": "approved",
+            "lesson_sha256": "2af52e43505e40d1daa1b700b298c4634fc57931d75c96362f61699cd87d1dee"
+          }
+        },
+        {
+          "lesson_id": "birch-summary",
+          "text": "Fictional display rule: reverse the order of summary rows.\n",
+          "review": {
+            "lesson_id": "birch-summary",
+            "state": "approved",
+            "lesson_sha256": "e3202167bc09e5bacb8f709fdb2aef5035ecf2630c3b80ddc327d08524157348"
+          }
+        }
+      ],
+      "expected": {
+        "status": "rejected",
+        "reason": "LESSON_DIGEST_MISMATCH",
+        "output_entries": 0
+      }
+    }
+  ]
+}
