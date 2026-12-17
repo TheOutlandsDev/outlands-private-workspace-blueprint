@@ -154,6 +154,10 @@ Use the [Lesson Candidate Review replay](../examples/lesson-candidate-review/REA
 to stage a passing fictional lesson for review, hold a regression, and reject an
 approval tied to an earlier lesson digest.
 
+Use the [Reviewed Lesson Pack Assembly replay](../examples/reviewed-lesson-pack-assembly/README.md)
+to assemble a deterministic pack from approved fictional lessons and reject
+pending or changed revisions before creating an output file.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
