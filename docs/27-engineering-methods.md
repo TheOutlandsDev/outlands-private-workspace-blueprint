@@ -138,6 +138,10 @@ This walkthrough uses their fixed fictional inputs and exercises local
 retrieval and scoring. Live ingestion, deployed access controls and model
 quality remain separate checks.
 
+Before evaluation, use the [Evaluation Fixture Split Validation replay](../examples/evaluation-fixture-split-validation/README.md)
+to verify frozen fictional fixtures and catch exact duplicates across the
+development and held-out splits, including copies saved under a new name.
+
 Use the [Model Evaluation Receipt Binding replay](../examples/model-evaluation-receipt-binding/README.md)
 to verify that a fictional passing result belongs to the expected job, attempt,
 candidate, and evaluation version before recording acceptance.
