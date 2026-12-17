@@ -1,0 +1,98 @@
+{
+  "queue": {
+    "queue_id": "alder-queue-budget-demo",
+    "request_limit": 5,
+    "deadline_tick": 60
+  },
+  "task_limits": {
+    "alder-title": 3,
+    "birch-summary": 5
+  },
+  "request": {
+    "task_id": "alder-title",
+    "request_id": "alder-next"
+  },
+  "reservation_history": [
+    [
+      "seed-01",
+      "alder-title",
+      10
+    ],
+    [
+      "seed-02",
+      "birch-summary",
+      11
+    ],
+    [
+      "seed-03",
+      "birch-summary",
+      12
+    ],
+    [
+      "seed-04",
+      "birch-summary",
+      13
+    ],
+    [
+      "seed-05",
+      "birch-summary",
+      14
+    ]
+  ],
+  "cases": [
+    {
+      "name": "last-allowed-request",
+      "history_size": 4,
+      "clock_tick": 59,
+      "expected": {
+        "decision": "RESERVED",
+        "clock_tick": 59,
+        "before": {
+          "queue": 4,
+          "task": 1
+        },
+        "after": {
+          "queue": 5,
+          "task": 2
+        },
+        "reservation_written": true
+      }
+    },
+    {
+      "name": "queue-budget-exhausted",
+      "history_size": 5,
+      "clock_tick": 59,
+      "expected": {
+        "decision": "QUEUE_BUDGET_EXHAUSTED",
+        "clock_tick": 59,
+        "before": {
+          "queue": 5,
+          "task": 1
+        },
+        "after": {
+          "queue": 5,
+          "task": 1
+        },
+        "reservation_written": false
+      }
+    },
+    {
+      "name": "deadline-reached",
+      "history_size": 4,
+      "clock_tick": 60,
+      "expected": {
+        "decision": "DEADLINE_REACHED",
+        "clock_tick": 60,
+        "before": {
+          "queue": 4,
+          "task": 1
+        },
+        "after": {
+          "queue": 4,
+          "task": 1
+        },
+        "reservation_written": false
+      }
+    }
+  ]
+}
