@@ -1,0 +1,72 @@
+{
+  "job_id": "finch-activation-recovery",
+  "cases": [
+    {
+      "name": "stopped-before-activation",
+      "stop_after_activation": false,
+      "expected": {
+        "active_release": "baseline",
+        "completion_before_recovery": 0,
+        "decision_rows_before_recovery": 0,
+        "ledger_after_recovery": {
+          "intents": 1,
+          "decisions": [
+            {
+              "job_id": "finch-activation-recovery",
+              "outcome": "INTERRUPTED_BEFORE_ACTIVATION",
+              "manifest_sha256": "9793edf2aa0cc8d9e02d5324535fe84a6d81c1ec04c4aafb4b3ace873cae92bd"
+            }
+          ],
+          "completion_receipts": 0
+        },
+        "retry_unchanged": true,
+        "release_unchanged": true
+      }
+    },
+    {
+      "name": "stopped-after-activation",
+      "stop_after_activation": true,
+      "expected": {
+        "active_release": "candidate",
+        "completion_before_recovery": 0,
+        "decision_rows_before_recovery": 0,
+        "ledger_after_recovery": {
+          "intents": 1,
+          "decisions": [
+            {
+              "job_id": "finch-activation-recovery",
+              "outcome": "RECOVERED_COMPLETION",
+              "manifest_sha256": "c190c60fced16f167674471295d2a8457228e62475c2cbf469b68c5415c237f0"
+            }
+          ],
+          "completion_receipts": 1
+        },
+        "retry_unchanged": true,
+        "release_unchanged": true
+      }
+    },
+    {
+      "name": "conflicting-evidence",
+      "stop_after_activation": true,
+      "edit": "mode=manualrun\n",
+      "expected": {
+        "active_release": "candidate",
+        "completion_before_recovery": 0,
+        "decision_rows_before_recovery": 0,
+        "ledger_after_recovery": {
+          "intents": 1,
+          "decisions": [
+            {
+              "job_id": "finch-activation-recovery",
+              "outcome": "HELD_CONFLICT",
+              "manifest_sha256": null
+            }
+          ],
+          "completion_receipts": 0
+        },
+        "retry_unchanged": true,
+        "release_unchanged": true
+      }
+    }
+  ]
+}
