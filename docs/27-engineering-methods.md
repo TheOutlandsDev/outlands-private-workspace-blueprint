@@ -188,6 +188,11 @@ to switch two fictional file changes into service together. The replay checks
 that interrupted staging preserves the baseline and that rollback refuses to
 overwrite an edit made after activation.
 
+Use the [Coding Jobs Activation Recovery replay](../examples/coding-jobs-activation-recovery/README.md)
+to reconcile a pending install after the installer exits. A fresh process
+checks the active release and records an interruption, a single completion
+receipt, or a hold.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
