@@ -203,6 +203,11 @@ to match a fictional worker response to the dispatched job and its lease.
 The replay records acceptance once, holds the reservation on timeout, and
 rejects a response that points to a different job, worker, or lease.
 
+Use the [Compute Fabric Completion and Lease Release replay](../examples/compute-fabric-completion-release/README.md)
+to verify a fictional result before releasing the worker's lease. The replay
+checks that the worker can take the next job and that an old completion
+receipt leaves the new lease intact.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
