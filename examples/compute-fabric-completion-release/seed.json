@@ -1,0 +1,199 @@
+{
+  "next_job": "birch-dispatch-job",
+  "ack_timeout": 5,
+  "clock": {
+    "accept": 12,
+    "first_attempt": 13,
+    "next_attempt": 16,
+    "retry": 17
+  },
+  "result": {
+    "text": "Fictional dispatch result: 42 items checked.\n",
+    "sha256": "ab50733b94357b9fdd0bb2000034bb45c605144060bbb105e244fb436a03c240"
+  },
+  "cases": [
+    {
+      "name": "verified-completion",
+      "completion_attempts": [
+        {
+          "tick": 14,
+          "receipt_overrides": {}
+        }
+      ],
+      "retry": false,
+      "expected": {
+        "next_before_completion": "worker_lease_held",
+        "completion_decisions": [
+          "completion_recorded"
+        ],
+        "next_after_completion": "dispatch_recorded",
+        "ledger": {
+          "jobs": [
+            [
+              "alder-dispatch-job",
+              "completed"
+            ],
+            [
+              "birch-dispatch-job",
+              "dispatched"
+            ]
+          ],
+          "completions": [
+            [
+              "alder-dispatch-job",
+              "ab50733b94357b9fdd0bb2000034bb45c605144060bbb105e244fb436a03c240",
+              14
+            ]
+          ],
+          "held_leases": [
+            [
+              "birch-dispatch-job",
+              "lease-birch-dispatch-job"
+            ]
+          ],
+          "reservation_history": [
+            [
+              "alder-dispatch-job",
+              "lease-alder-dispatch-job"
+            ],
+            [
+              "birch-dispatch-job",
+              "lease-birch-dispatch-job"
+            ]
+          ],
+          "dispatches": [
+            [
+              "alder-dispatch-job",
+              11
+            ],
+            [
+              "birch-dispatch-job",
+              16
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "duplicate-receipt",
+      "completion_attempts": [
+        {
+          "tick": 14,
+          "receipt_overrides": {}
+        }
+      ],
+      "retry": true,
+      "expected": {
+        "next_before_completion": "worker_lease_held",
+        "completion_decisions": [
+          "completion_recorded"
+        ],
+        "next_after_completion": "dispatch_recorded",
+        "ledger": {
+          "jobs": [
+            [
+              "alder-dispatch-job",
+              "completed"
+            ],
+            [
+              "birch-dispatch-job",
+              "dispatched"
+            ]
+          ],
+          "completions": [
+            [
+              "alder-dispatch-job",
+              "ab50733b94357b9fdd0bb2000034bb45c605144060bbb105e244fb436a03c240",
+              14
+            ]
+          ],
+          "held_leases": [
+            [
+              "birch-dispatch-job",
+              "lease-birch-dispatch-job"
+            ]
+          ],
+          "reservation_history": [
+            [
+              "alder-dispatch-job",
+              "lease-alder-dispatch-job"
+            ],
+            [
+              "birch-dispatch-job",
+              "lease-birch-dispatch-job"
+            ]
+          ],
+          "dispatches": [
+            [
+              "alder-dispatch-job",
+              11
+            ],
+            [
+              "birch-dispatch-job",
+              16
+            ]
+          ]
+        },
+        "retry": "already_completed",
+        "retry_unchanged": true
+      }
+    },
+    {
+      "name": "conflicting-evidence",
+      "completion_attempts": [
+        {
+          "tick": 14,
+          "receipt_overrides": {
+            "lease_id": "lease-birch-dispatch-job"
+          }
+        },
+        {
+          "tick": 15,
+          "receipt_overrides": {
+            "result_text": "Fictional dispatch result: 41 items checked.\n"
+          }
+        }
+      ],
+      "retry": false,
+      "expected": {
+        "next_before_completion": "worker_lease_held",
+        "completion_decisions": [
+          "lease_mismatch",
+          "result_hash_mismatch"
+        ],
+        "next_after_completion": "worker_lease_held",
+        "ledger": {
+          "jobs": [
+            [
+              "alder-dispatch-job",
+              "dispatched"
+            ],
+            [
+              "birch-dispatch-job",
+              "queued"
+            ]
+          ],
+          "completions": [],
+          "held_leases": [
+            [
+              "alder-dispatch-job",
+              "lease-alder-dispatch-job"
+            ]
+          ],
+          "reservation_history": [
+            [
+              "alder-dispatch-job",
+              "lease-alder-dispatch-job"
+            ]
+          ],
+          "dispatches": [
+            [
+              "alder-dispatch-job",
+              11
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}
