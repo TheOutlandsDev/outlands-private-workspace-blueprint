@@ -193,6 +193,11 @@ to reconcile a pending install after the installer exits. A fresh process
 checks the active release and records an interruption, a single completion
 receipt, or a hold.
 
+Use the [Compute Fabric Dispatch Handoff replay](../examples/compute-fabric-dispatch-handoff/README.md)
+to recheck a fictional worker at handoff time. The replay records one
+reservation and simulated dispatch for an eligible job. It keeps the job
+queued if the worker starts draining or its target volume lacks a reading.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
