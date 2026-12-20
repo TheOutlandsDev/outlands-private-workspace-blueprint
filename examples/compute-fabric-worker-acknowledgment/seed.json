@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "name": "matching-acknowledgment",
+      "timeout": 5,
+      "events": [
+        {
+          "tick": 12,
+          "acknowledgment": {
+            "job_id": "alder-dispatch-job",
+            "worker": "Clover Press",
+            "lease_id": "lease-alder-dispatch-job"
+          }
+        },
+        {
+          "tick": 13,
+          "acknowledgment": {
+            "job_id": "alder-dispatch-job",
+            "worker": "Clover Press",
+            "lease_id": "lease-alder-dispatch-job"
+          }
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "acceptance_recorded",
+          "already_accepted"
+        ],
+        "acceptance_rows": [
+          {
+            "job_id": "alder-dispatch-job",
+            "outcome": "accepted",
+            "recorded_tick": 12
+          }
+        ],
+        "dispatches": [
+          [
+            "alder-dispatch-job",
+            11
+          ]
+        ],
+        "leases": [
+          [
+            "lease-alder-dispatch-job",
+            "alder-dispatch-job",
+            "Clover Press",
+            "clover-work"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "missing-acknowledgment",
+      "timeout": 5,
+      "events": [
+        {
+          "tick": 15,
+          "acknowledgment": null
+        },
+        {
+          "tick": 16,
+          "acknowledgment": null
+        },
+        {
+          "tick": 17,
+          "acknowledgment": {
+            "job_id": "alder-dispatch-job",
+            "worker": "Clover Press",
+            "lease_id": "lease-alder-dispatch-job"
+          }
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "waiting_for_acknowledgment",
+          "timeout_held",
+          "acceptance_unknown"
+        ],
+        "acceptance_rows": [
+          {
+            "job_id": "alder-dispatch-job",
+            "outcome": "unknown",
+            "recorded_tick": 16
+          }
+        ],
+        "dispatches": [
+          [
+            "alder-dispatch-job",
+            11
+          ]
+        ],
+        "leases": [
+          [
+            "lease-alder-dispatch-job",
+            "alder-dispatch-job",
+            "Clover Press",
+            "clover-work"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mismatched-acknowledgment",
+      "timeout": 5,
+      "events": [
+        {
+          "tick": 12,
+          "acknowledgment": {
+            "job_id": "birch-dispatch-job",
+            "worker": "Clover Press",
+            "lease_id": "lease-alder-dispatch-job"
+          }
+        },
+        {
+          "tick": 13,
+          "acknowledgment": {
+            "job_id": "alder-dispatch-job",
+            "worker": "Mallow Press",
+            "lease_id": "lease-alder-dispatch-job"
+          }
+        },
+        {
+          "tick": 14,
+          "acknowledgment": {
+            "job_id": "alder-dispatch-job",
+            "worker": "Clover Press",
+            "lease_id": "sample-lease-mallow"
+          }
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "acknowledgment_mismatch",
+          "acknowledgment_mismatch",
+          "acknowledgment_mismatch"
+        ],
+        "acceptance_rows": [],
+        "dispatches": [
+          [
+            "alder-dispatch-job",
+            11
+          ]
+        ],
+        "leases": [
+          [
+            "lease-alder-dispatch-job",
+            "alder-dispatch-job",
+            "Clover Press",
+            "clover-work"
+          ]
+        ]
+      }
+    }
+  ]
+}

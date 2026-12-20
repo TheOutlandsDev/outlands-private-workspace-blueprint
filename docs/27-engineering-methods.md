@@ -198,6 +198,11 @@ to recheck a fictional worker at handoff time. The replay records one
 reservation and simulated dispatch for an eligible job. It keeps the job
 queued if the worker starts draining or its target volume lacks a reading.
 
+Use the [Compute Fabric Worker Acknowledgment replay](../examples/compute-fabric-worker-acknowledgment/README.md)
+to match a fictional worker response to the dispatched job and its lease.
+The replay records acceptance once, holds the reservation on timeout, and
+rejects a response that points to a different job, worker, or lease.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
