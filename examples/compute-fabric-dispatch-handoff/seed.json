@@ -1,0 +1,99 @@
+{
+  "job_id": "alder-dispatch-job",
+  "clock": {
+    "selection": 10,
+    "handoff": 11,
+    "retry": 12
+  },
+  "cases": [
+    {
+      "name": "ready-worker",
+      "capacity_case": "eligible_worker",
+      "selection_snapshot": {},
+      "retry": true,
+      "expected": {
+        "selection": "minimum_met",
+        "handoff": "dispatch_recorded",
+        "existing_leases_preserved": true,
+        "ledger": {
+          "job": {
+            "state": "dispatched",
+            "reason": "minimum_met",
+            "decision_tick": 11
+          },
+          "leases": [
+            [
+              "lease-alder-dispatch-job",
+              "alder-dispatch-job",
+              "Clover Press",
+              "clover-work"
+            ]
+          ],
+          "dispatches": [
+            [
+              "alder-dispatch-job",
+              11
+            ]
+          ]
+        },
+        "retry": "already_dispatched",
+        "retry_unchanged": true
+      }
+    },
+    {
+      "name": "worker-starts-draining",
+      "capacity_case": "draining_worker",
+      "selection_snapshot": {
+        "worker_state": "ready"
+      },
+      "retry": false,
+      "expected": {
+        "selection": "minimum_met",
+        "handoff": "held",
+        "existing_leases_preserved": true,
+        "ledger": {
+          "job": {
+            "state": "queued",
+            "reason": "worker_draining",
+            "decision_tick": 11
+          },
+          "leases": [
+            [
+              "sample-lease-mallow",
+              null,
+              "Mallow Press",
+              "mallow-work"
+            ]
+          ],
+          "dispatches": []
+        }
+      }
+    },
+    {
+      "name": "missing-target-evidence",
+      "capacity_case": "unverified_target",
+      "selection_snapshot": {
+        "reading": {
+          "filesystem_id": "sorrel-work",
+          "f_bavail": 6291456,
+          "f_frsize": 4096
+        }
+      },
+      "retry": false,
+      "expected": {
+        "selection": "minimum_met",
+        "handoff": "held",
+        "existing_leases_preserved": true,
+        "ledger": {
+          "job": {
+            "state": "queued",
+            "reason": "target_headroom_unverified",
+            "decision_tick": 11
+          },
+          "leases": [],
+          "dispatches": []
+        }
+      }
+    }
+  ]
+}
