@@ -218,6 +218,11 @@ to import fictional program work into a board. It verifies stable card IDs
 on a repeat import and preserves newer board state when an outdated revision
 arrives.
 
+Use the [Workload Engineering intake replay](../examples/workload-engineering-intake/README.md)
+to turn an approved fictional board card into a queued job. It reuses the
+original job on repeat submission and records a refusal when approval refers
+to an outdated board revision.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)

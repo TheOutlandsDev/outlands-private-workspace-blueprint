@@ -1,0 +1,125 @@
+{
+  "request": {
+    "program_id": "dune-field-study",
+    "item_id": "draft-guide",
+    "board_revision": 1,
+    "workload_kind": "document_check"
+  },
+  "approval": {
+    "decision": "approve",
+    "proposal_sha256": "ff7c7884b2fcff8bde36c1b5cde823005b454bbe876ba5fd4a5b13f5d7f282b8"
+  },
+  "cases": [
+    {
+      "name": "approved-revision",
+      "board_revision": 1,
+      "submissions": 1,
+      "expected": {
+        "submissions": [
+          {
+            "decision": "queued",
+            "job_id": 1
+          }
+        ],
+        "ledger": {
+          "jobs": [
+            [
+              1,
+              1,
+              1,
+              "document_check",
+              "ff7c7884b2fcff8bde36c1b5cde823005b454bbe876ba5fd4a5b13f5d7f282b8",
+              "queued"
+            ]
+          ],
+          "decisions": [
+            [
+              "dune-field-study",
+              "draft-guide",
+              1,
+              1,
+              "queued",
+              1
+            ]
+          ]
+        },
+        "board_unchanged": true
+      }
+    },
+    {
+      "name": "repeat-submission",
+      "board_revision": 1,
+      "submissions": 2,
+      "expected": {
+        "submissions": [
+          {
+            "decision": "queued",
+            "job_id": 1
+          },
+          {
+            "decision": "already_queued",
+            "job_id": 1
+          }
+        ],
+        "ledger": {
+          "jobs": [
+            [
+              1,
+              1,
+              1,
+              "document_check",
+              "ff7c7884b2fcff8bde36c1b5cde823005b454bbe876ba5fd4a5b13f5d7f282b8",
+              "queued"
+            ]
+          ],
+          "decisions": [
+            [
+              "dune-field-study",
+              "draft-guide",
+              1,
+              1,
+              "queued",
+              1
+            ],
+            [
+              "dune-field-study",
+              "draft-guide",
+              1,
+              1,
+              "already_queued",
+              1
+            ]
+          ]
+        },
+        "board_unchanged": true
+      }
+    },
+    {
+      "name": "stale-approval",
+      "board_revision": 2,
+      "submissions": 1,
+      "expected": {
+        "submissions": [
+          {
+            "decision": "stale_approval",
+            "job_id": null
+          }
+        ],
+        "ledger": {
+          "jobs": [],
+          "decisions": [
+            [
+              "dune-field-study",
+              "draft-guide",
+              1,
+              2,
+              "stale_approval",
+              null
+            ]
+          ]
+        },
+        "board_unchanged": true
+      }
+    }
+  ]
+}
