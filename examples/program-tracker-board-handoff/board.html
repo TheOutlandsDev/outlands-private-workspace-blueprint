@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Program Tracker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #2e3028;
+      background: #f7f5ee;
+      --green: #324f39;
+      --muted: #5b6153;
+      --line: #cbcfc0;
+    }
+    body { margin: 0; }
+    main { width: min(68rem, calc(100% - 2rem)); padding: clamp(2rem, 6vw, 4rem) 0; margin: auto; }
+    h1 { font-size: clamp(2rem, 6vw, 3.3rem); letter-spacing: -.045em; margin: 0; line-height: 1.1; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 1.1rem; }
+    header p { margin: .5rem 0 0; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.25rem 0; }
+    button {
+      font: inherit;
+      font-weight: 650;
+      color: var(--green);
+      background: #fffefa;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      padding: .5rem .8rem;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white; }
+    button:focus-visible { outline: 3px solid #8a4a24; outline-offset: 2px; }
+    .snapshot[hidden] { display: none; }
+    .program {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      padding: .8rem 1rem;
+      background: #e7ebdf;
+    }
+    .program h2, .program p { margin: 0; }
+    .program h2 { font-size: 1.4rem; }
+    .program p { color: var(--muted); }
+    .decision { color: var(--green); }
+    .decision.stale_revision { color: #843d18; }
+    .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: .85rem; }
+    .column { background: #eeeee4; border: 1px solid var(--line); border-radius: .5rem; padding: .8rem; }
+    .column h3 { margin: 0; font-size: 1rem; }
+    .column ul { margin: .65rem 0 0; padding: 0; list-style: none; }
+    .column li { background: #fffefa; border: 1px solid var(--line); border-radius: .35rem; padding: .7rem; overflow-wrap: anywhere; }
+    .column li + li { margin-top: .5rem; }
+    .column li.empty { color: var(--muted); border-style: dashed; background: transparent; }
+    @media (max-width: 45rem) { .columns { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header><h1>Program Tracker</h1><p>Compare three imports for one fictional program.</p></header>
+  <div class="controls" role="group" aria-label="Handoff outcomes">
+    <!-- handoff-controls -->
+  </div>
+  <!-- handoff-panels -->
+</main>
+<script>
+  const controls = [...document.querySelectorAll('.controls button')];
+  for (const control of controls) {
+    control.addEventListener('click', () => {
+      for (const button of controls) {
+        const selected = button === control;
+        button.setAttribute('aria-pressed', String(selected));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+      }
+    });
+  }
+</script>
+</body>
+</html>

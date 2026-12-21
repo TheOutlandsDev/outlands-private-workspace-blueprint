@@ -213,6 +213,11 @@ to inspect fictional active leases, queued jobs, and completion history in a
 browser. The snapshots show a pending acknowledgment, a timeout that preserves
 the lease, and a verified completion followed by reassignment.
 
+Use the [Program Tracker board handoff replay](../examples/program-tracker-board-handoff/README.md)
+to import fictional program work into a board. It verifies stable card IDs
+on a repeat import and preserves newer board state when an outdated revision
+arrives.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)

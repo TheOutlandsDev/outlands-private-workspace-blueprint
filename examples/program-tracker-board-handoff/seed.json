@@ -1,0 +1,109 @@
+{
+  "revisions": [
+    {
+      "program_id": "dune-field-study",
+      "title": "Dune Field Study",
+      "revision": 1,
+      "items": [
+        {
+          "item_id": "draft-guide",
+          "title": "Draft field guide",
+          "stage": "planned"
+        },
+        {
+          "item_id": "review-roster",
+          "title": "Review sample roster",
+          "stage": "in_progress"
+        }
+      ]
+    },
+    {
+      "program_id": "dune-field-study",
+      "title": "Dune Field Study",
+      "revision": 2,
+      "items": [
+        {
+          "item_id": "draft-guide",
+          "title": "Draft field guide",
+          "stage": "done"
+        },
+        {
+          "item_id": "review-roster",
+          "title": "Review sample roster",
+          "stage": "in_progress"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "first": {
+      "incoming_revision": 1,
+      "outcome": "imported",
+      "board": {
+        "program_id": "dune-field-study",
+        "title": "Dune Field Study",
+        "revision": 1,
+        "cards": [
+          {
+            "card_id": 1,
+            "item_id": "draft-guide",
+            "title": "Draft field guide",
+            "stage": "planned"
+          },
+          {
+            "card_id": 2,
+            "item_id": "review-roster",
+            "title": "Review sample roster",
+            "stage": "in_progress"
+          }
+        ]
+      }
+    },
+    "repeat": {
+      "incoming_revision": 1,
+      "outcome": "already_imported",
+      "board": {
+        "program_id": "dune-field-study",
+        "title": "Dune Field Study",
+        "revision": 1,
+        "cards": [
+          {
+            "card_id": 1,
+            "item_id": "draft-guide",
+            "title": "Draft field guide",
+            "stage": "planned"
+          },
+          {
+            "card_id": 2,
+            "item_id": "review-roster",
+            "title": "Review sample roster",
+            "stage": "in_progress"
+          }
+        ]
+      }
+    },
+    "outdated": {
+      "incoming_revision": 1,
+      "outcome": "stale_revision",
+      "board": {
+        "program_id": "dune-field-study",
+        "title": "Dune Field Study",
+        "revision": 2,
+        "cards": [
+          {
+            "card_id": 1,
+            "item_id": "draft-guide",
+            "title": "Draft field guide",
+            "stage": "done"
+          },
+          {
+            "card_id": 2,
+            "item_id": "review-roster",
+            "title": "Review sample roster",
+            "stage": "in_progress"
+          }
+        ]
+      }
+    }
+  }
+}
