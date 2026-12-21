@@ -1,0 +1,55 @@
+{
+  "timeout_tick": 16,
+  "completion_tick": 14,
+  "reassignment_tick": 16,
+  "expected": {
+    "pending": {
+      "worker": "Clover Press",
+      "available_slots": 0,
+      "active": [
+        {
+          "job": "alder-dispatch-job",
+          "lease": "lease-alder-dispatch-job",
+          "acceptance": "pending"
+        }
+      ],
+      "queued": [
+        "birch-dispatch-job"
+      ],
+      "completed": []
+    },
+    "timeout": {
+      "worker": "Clover Press",
+      "available_slots": 0,
+      "active": [
+        {
+          "job": "alder-dispatch-job",
+          "lease": "lease-alder-dispatch-job",
+          "acceptance": "unknown"
+        }
+      ],
+      "queued": [
+        "birch-dispatch-job"
+      ],
+      "completed": []
+    },
+    "reassigned": {
+      "worker": "Clover Press",
+      "available_slots": 0,
+      "active": [
+        {
+          "job": "birch-dispatch-job",
+          "lease": "lease-birch-dispatch-job",
+          "acceptance": "pending"
+        }
+      ],
+      "queued": [],
+      "completed": [
+        {
+          "job": "alder-dispatch-job",
+          "tick": 14
+        }
+      ]
+    }
+  }
+}

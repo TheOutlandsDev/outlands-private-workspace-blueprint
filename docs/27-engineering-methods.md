@@ -208,6 +208,11 @@ to verify a fictional result before releasing the worker's lease. The replay
 checks that the worker can take the next job and that an old completion
 receipt leaves the new lease intact.
 
+Use the [Compute Pool dashboard replay](../examples/compute-pool-dashboard-replay/README.md)
+to inspect fictional active leases, queued jobs, and completion history in a
+browser. The snapshots show a pending acknowledgment, a timeout that preserves
+the lease, and a verified completion followed by reassignment.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
