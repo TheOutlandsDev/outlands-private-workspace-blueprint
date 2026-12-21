@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Compute Pool</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.55 system-ui, sans-serif;
+      color: #172633;
+      background: #f0f4f5;
+      --muted: #465e6e;
+      --line: #bacbd3;
+      --accent: #155466;
+    }
+    body { margin: 0; }
+    main { width: min(69rem, calc(100% - 2rem)); margin: auto; padding: 3rem 0; }
+    header { border-left: .28rem solid var(--accent); padding-left: 1.1rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.12; letter-spacing: -.045em; }
+    header p { margin: .5rem 0 0; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.8rem 0 1.3rem; }
+    button {
+      font: inherit;
+      font-weight: 650;
+      color: var(--accent);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      padding: .6rem .8rem;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white; }
+    button:focus-visible { outline: 3px solid #b05216; outline-offset: 3px; }
+    .snapshot[hidden] { display: none; }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+      background: #dfe9ed;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      padding: .8rem 1.1rem;
+    }
+    .summary h2, .summary p { margin: 0; }
+    .summary h2 { font-size: 1.3rem; }
+    .summary p { color: var(--muted); }
+    .available { color: #132f3c; font-size: 1.45rem; margin-right: .2rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: .85rem; }
+    .card { background: white; border: 1px solid var(--line); border-radius: .55rem; padding: .9rem 1.05rem; }
+    .card h3 { margin: 0; font-size: 1rem; }
+    .card ul { margin: .45rem 0 0; padding: 0; list-style: none; }
+    .card li { border-top: 1px solid #d8e2e7; padding-top: .65rem; margin-top: .55rem; overflow-wrap: anywhere; }
+    .card li > * { display: block; }
+    .lease { color: var(--muted); font-size: .85rem; }
+    .ack { color: #155466; font-weight: 700; margin-top: .45rem; }
+    .ack.unknown { color: #8b470f; }
+    .empty { color: var(--muted); }
+    @media (max-width: 48rem) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Compute Pool</h1>
+    <p>Compare three independent snapshots for one fictional worker.</p>
+  </header>
+  <div class="controls" role="group" aria-label="Pool snapshots">
+    <!-- snapshots-controls -->
+  </div>
+  <!-- snapshots-content -->
+</main>
+<script>
+  const controls = [...document.querySelectorAll('.controls button')];
+  for (const control of controls) {
+    control.addEventListener('click', () => {
+      for (const button of controls) {
+        const selected = button === control;
+        button.setAttribute('aria-pressed', String(selected));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+      }
+    });
+  }
+</script>
+</body>
+</html>
