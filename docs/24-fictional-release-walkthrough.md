@@ -26,6 +26,9 @@ The [Source Inventory and Diff replay](../examples/source-inventory-diff-replay/
 shows how to capture candidate paths in a fictional directory and compare two
 saved reports before choosing an allowlist.
 
+The [Package Layout Checker replay](../examples/package-layout-replay/README.md)
+checks required paths, Python syntax, and a fictional draft marker.
+
 Choose a fresh output directory. The creator refuses an existing output file and
 keeps the generated manifest outside the export:
 
