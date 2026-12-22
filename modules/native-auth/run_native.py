@@ -57,7 +57,7 @@ def loopback_socket():
 
 
 @asynccontextmanager
-async def tls_fixture():
+async def tls_fixture(*, account_portal=False):
     with tempfile.TemporaryDirectory(prefix='invented-oidc-') as temporary:
         root = Path(temporary)
         cert, key, context = certificates(root)
@@ -71,7 +71,7 @@ async def tls_fixture():
                 pass
             workspace = workspace_persistent(root / 'state')
             issuer = FakeIssuer(config)
-            adapter = Adapter(config, workspace, verify=context)
+            adapter = Adapter(config, workspace, verify=context, account_portal=account_portal)
             for app, sock in zip([adapter.app(), issuer.app()], sockets):
                 server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', workers=1,
                     ssl_certfile=str(cert), ssl_keyfile=str(key), proxy_headers=False,
@@ -92,12 +92,14 @@ async def tls_fixture():
         finally:
             for server in servers:
                 server.should_exit = True
-            if tasks:
-                await asyncio.wait_for(asyncio.gather(*tasks), 5)
-            for sock in sockets:
-                sock.close()
-            if workspace:
-                workspace.close()
+            try:
+                if tasks:
+                    await asyncio.wait_for(asyncio.gather(*tasks), 5)
+            finally:
+                for sock in sockets:
+                    sock.close()
+                if workspace:
+                    workspace.close()
 
 
 async def login(browser, config):

@@ -20,6 +20,10 @@ Open `http://127.0.0.1:8766/portals.html`. Stop the server with Ctrl+C when fini
 
 ## 2. Set up a separate staging copy
 
+Use the [Account Portal browser replay](../examples/account-portal-replay/README.md)
+to exercise owner sign-in, reader denial and logout against a disposable fictional
+identity provider.
+
 Build the static fixture first, then decide which functions require a real backend. A client demo can stay static; a customer portal with tickets, billing or account records needs its own authenticated application and authorization model. This repository supplies a clean-room page, not the private implementation of any service portal.
 
 Write a small content contract before coding. It can contain a customer label, links and help text. This example is tutorial data, not an application configuration schema:

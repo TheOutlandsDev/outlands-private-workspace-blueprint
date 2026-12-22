@@ -23,12 +23,22 @@ from starlette.routing import Route
 
 REFERENCE = Path(__file__).resolve().parents[1] / 'reference-systems'
 sys.path.insert(0, str(REFERENCE))
-from workspace import page, home_page, search_page, advisory_page
+from workspace import page, home_page, search_page, advisory_page, denied_page
 from state_store import StateError
 
 SESSION = '__Host-outlands-native'
 FLOW = '__Host-outlands-flow'
 CLIENT = 'invented-workspace'
+
+
+def account_page(record):
+    if record is None:
+        return HTMLResponse(page('Account Portal', '<section class="intro"><h1>Sign in</h1>'
+                                 '<a href="/auth/login">Sign in with the fixture issuer</a></section>'))
+    if record['role'] != 'owner':
+        return HTMLResponse(denied_page(record), status_code=403)
+    return HTMLResponse(page('Account Portal', '<section class="intro"><h1>Account Portal</h1>'
+                             '<p>Paper Finch owner account</p></section>', record))
 
 
 class LimitedStream(httpx.AsyncByteStream):
@@ -116,10 +126,11 @@ def equal(a, b):
 
 class Adapter:
     def __init__(self, config, workspace, transport=None, verify=True,
-                 clock=time.monotonic, wall=time.time):
+                 clock=time.monotonic, wall=time.time, *, account_portal=False):
         if verify is False:
             raise ValueError('TLS verification required')
         self.config, self.workspace = config, workspace
+        self.account_portal = account_portal
         self.transport, self.verify = transport, verify
         self.clock, self.wall = clock, wall
         self.flows, self.sessions = {}, {}
@@ -266,6 +277,8 @@ class Adapter:
                 return await self.begin()
             if path == '/workspace.css' and not request.url.query:
                 return Response(self.css, media_type='text/css')
+            if self.account_portal and path == '/account' and not request.url.query:
+                return account_page(record)
             if path == '/' and not record:
                 return HTMLResponse(page('Synthetic OIDC', '<section class="intro"><h1>Synthetic OIDC workspace</h1>'
                                          '<p>Invented issuer and users. No real identity integration.</p>'
