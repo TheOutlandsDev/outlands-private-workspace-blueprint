@@ -1,0 +1,10 @@
+{
+  "actor": "fictional-owner",
+  "subject": "fictional-observer",
+  "grant_id": "paper-finch-grant",
+  "application": "print-queue",
+  "other_application": "maintenance",
+  "issued_tick": 20,
+  "expires_tick": 30,
+  "revoke_tick": 24
+}
