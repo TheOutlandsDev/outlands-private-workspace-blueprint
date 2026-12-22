@@ -1,0 +1,45 @@
+{
+  "format": "outlands-dataset-partition-v1",
+  "taxonomy": {
+    "id": "fictional-airflow",
+    "revision": 1,
+    "labels": [
+      "normal",
+      "restricted-flow"
+    ]
+  },
+  "records": [
+    {
+      "id": "sample-a",
+      "revision": 1,
+      "content_sha256": "336024c8ee7cdf8c7dbfcc800667b4fc4b653fcccebe255cfec2cadb397d3fc9",
+      "group": "bench-cedar",
+      "partition": "train",
+      "label": "normal"
+    },
+    {
+      "id": "sample-b",
+      "revision": 1,
+      "content_sha256": "44340fb2183dfc1fb73561c8640c78ee863bffbd50add10fefadc7c692a4ab01",
+      "group": "bench-cedar",
+      "partition": "train",
+      "label": "restricted-flow"
+    },
+    {
+      "id": "sample-c",
+      "revision": 1,
+      "content_sha256": "68f5e6ba313f36dfb7c45336c2419f758c350abcc91e8463ffc3fc4dba916e9d",
+      "group": "bench-maple",
+      "partition": "validation",
+      "label": "normal"
+    },
+    {
+      "id": "sample-d",
+      "revision": 1,
+      "content_sha256": "9a512ecab4c5bf972b34d73f44a3c4899602c1ae7e804c0f7386a1e7061fceb7",
+      "group": "bench-willow",
+      "partition": "test",
+      "label": "restricted-flow"
+    }
+  ]
+}
