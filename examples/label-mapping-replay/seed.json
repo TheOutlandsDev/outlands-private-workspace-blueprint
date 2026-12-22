@@ -1,0 +1,53 @@
+{
+  "before": {"id": "cedar-routing", "revision": 1, "labels": ["park", "inspect"]},
+  "cases": {
+    "complete_rename": {
+      "after": {"id": "cedar-routing", "revision": 2, "labels": ["inspect", "hold"]},
+      "mappings": [
+        {"id": "map-park", "source": "park", "targets": ["hold"]},
+        {"id": "map-inspect", "source": "inspect", "targets": ["inspect"]}
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "assessment": {
+        "mappings": [
+          {"id": "map-inspect", "source": "inspect", "targets": ["inspect"], "kind": "one_to_one"},
+          {"id": "map-park", "source": "park", "targets": ["hold"], "kind": "one_to_one"}
+        ],
+        "merges": [],
+        "introduced_labels": [],
+        "record_level_rule_required": false
+      },
+      "issues": []
+    },
+    "ambiguous_split": {
+      "after": {"id": "cedar-routing", "revision": 2, "labels": ["inspect-now", "park", "inspect-later"]},
+      "mappings": [
+        {"id": "map-park", "source": "park", "targets": ["park"]},
+        {"id": "map-inspect", "source": "inspect", "targets": ["inspect-now", "inspect-later"]}
+      ],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "assessment": {
+        "mappings": [
+          {"id": "map-inspect", "source": "inspect", "targets": ["inspect-later", "inspect-now"], "kind": "split"},
+          {"id": "map-park", "source": "park", "targets": ["park"], "kind": "one_to_one"}
+        ],
+        "merges": [],
+        "introduced_labels": [],
+        "record_level_rule_required": true
+      },
+      "issues": [{"side": "mappings", "row": 2, "code": "RECORD_LEVEL_SPLIT_RULE_REQUIRED"}]
+    },
+    "missing_mapping": {
+      "after": {"id": "cedar-routing", "revision": 2, "labels": ["inspect", "hold"]},
+      "mappings": [
+        {"id": "map-inspect", "source": "inspect", "targets": ["inspect"]}
+      ],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "assessment": null,
+      "issues": [{"side": "mappings", "row": 0, "code": "SOURCE_MAPPING_MISSING"}]
+    }
+  }
+}
