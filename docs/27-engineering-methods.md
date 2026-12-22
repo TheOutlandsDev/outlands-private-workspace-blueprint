@@ -228,6 +228,11 @@ to follow the same fictional work item from board approval through dispatch,
 worker acknowledgment, and result verification. The drill also checks that
 an unacknowledged dispatch or a conflicting result keeps the lease held.
 
+Use the [Hosted Systems dashboard replay](../examples/hosted-systems-dashboard-replay/README.md)
+to check how a scoped runtime capture affects a fictional service and its
+dependencies. Disposable Grafana and Chromium show Ready, Blocked, and
+Unknown, including the dependency behind each hold.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)
