@@ -1,0 +1,90 @@
+{
+  "registry": {
+    "project": "paper-finch",
+    "expected_services": ["archive-store", "index-worker", "operator-view"]
+  },
+  "baseline": {
+    "generation": 40,
+    "sources": {
+      "runtime": {
+        "scope": "paper-finch",
+        "complete": true,
+        "running_services": [
+          {"project": "paper-finch", "service_id": "archive-store"},
+          {"project": "paper-finch", "service_id": "operator-view"}
+        ]
+      },
+      "dependencies": {
+        "archive-store": [],
+        "index-worker": ["archive-store"],
+        "operator-view": ["archive-store"]
+      }
+    }
+  },
+  "cases": {
+    "complete": {
+      "generation": 42,
+      "sources": {
+        "runtime": {
+          "scope": "paper-finch",
+          "complete": true,
+          "running_services": [
+            {"project": "paper-finch", "service_id": "archive-store"},
+            {"project": "paper-finch", "service_id": "index-worker"},
+            {"project": "paper-finch", "service_id": "operator-view"}
+          ]
+        },
+        "dependencies": {
+          "archive-store": [],
+          "index-worker": ["archive-store"],
+          "operator-view": ["index-worker"]
+        }
+      }
+    },
+    "partial": {
+      "generation": 43,
+      "sources": {
+        "runtime": {
+          "scope": "paper-finch",
+          "complete": true,
+          "running_services": [
+            {"project": "paper-finch", "service_id": "archive-store"}
+          ]
+        }
+      }
+    },
+    "late": {
+      "generation": 41,
+      "sources": {
+        "runtime": {
+          "scope": "paper-finch",
+          "complete": true,
+          "running_services": [
+            {"project": "paper-finch", "service_id": "archive-store"}
+          ]
+        },
+        "dependencies": {
+          "archive-store": [],
+          "index-worker": ["archive-store"],
+          "operator-view": ["archive-store"]
+        }
+      }
+    }
+  },
+  "expected_snapshot": {
+    "project": "paper-finch",
+    "generation": 42,
+    "services": {
+      "archive-store": "RUNNING",
+      "index-worker": "RUNNING",
+      "operator-view": "RUNNING"
+    },
+    "unregistered_running": [],
+    "dependencies": {
+      "archive-store": [],
+      "index-worker": ["archive-store"],
+      "operator-view": ["index-worker"]
+    },
+    "startup_order": ["archive-store", "index-worker", "operator-view"]
+  }
+}

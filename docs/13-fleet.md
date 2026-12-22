@@ -36,6 +36,9 @@ This is a tutorial data contract, not Tailscale output:
 
 Later, run a separate restricted collector that reads inventory metadata and Prometheus measurements, projects this schema, then atomically replaces the public JSON. Use a non-overlapping timer with a bounded timeout and retain the last good file on failure. Put collector credentials outside the web root. Choose a refresh interval appropriate to the data source; a 30-second UI refresh does not make five-minute-old data current.
 
+The [System Atlas snapshot refresh replay](../examples/system-atlas-refresh/README.md)
+shows how complete, partial, and late fictional captures affect a published inventory file.
+
 ## 3. Match the OUTLANDS design
 
 Keep node names short and rows responsive. Show the last observation and stale threshold beside health. Use text and shape along with color: Online, Offline, Not connected, Unavailable and Stale need distinct explanations. Keep the backup disk Unavailable until a genuine observation exists. The fixture is static; it does not claim to implement collectors or automatic refresh.
