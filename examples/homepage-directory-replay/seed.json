@@ -1,0 +1,25 @@
+{
+  "project": "paper-finch",
+  "clock_tick": 120,
+  "max_health_age": 10,
+  "services": {
+    "press-console": "Press Console",
+    "label-station": "Label Station",
+    "proof-desk": "Proof Desk"
+  },
+  "capture": {
+    "scope": "paper-finch",
+    "complete": true,
+    "running_services": [
+      {"project": "paper-finch", "service_id": "press-console"},
+      {"project": "paper-finch", "service_id": "label-station"},
+      {"project": "paper-finch", "service_id": "proof-desk"}
+    ]
+  },
+  "health": {
+    "press-console": {"tick": 117, "healthy": true},
+    "label-station": {"tick": 100, "healthy": true},
+    "proof-desk": {"tick": 119, "healthy": true}
+  },
+  "verified_routes": ["press-console", "label-station"]
+}
