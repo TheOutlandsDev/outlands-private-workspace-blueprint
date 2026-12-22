@@ -1,0 +1,18 @@
+{
+  "format": "outlands-annotation-agreement-v1",
+  "taxonomy": {"id": "fictional-airflow", "revision": 1, "labels": ["normal", "restricted-flow"]},
+  "items": [
+    {"id": "bench-a", "revision": 1},
+    {"id": "bench-b", "revision": 1},
+    {"id": "bench-c", "revision": 2}
+  ],
+  "reviewers": ["reviewer-lark", "reviewer-wren"],
+  "reviews": [
+    {"id": "review-a-lark", "item": "bench-a", "item_revision": 1, "reviewer": "reviewer-lark", "label": "normal"},
+    {"id": "review-a-wren", "item": "bench-a", "item_revision": 1, "reviewer": "reviewer-wren", "label": "normal"},
+    {"id": "review-b-lark", "item": "bench-b", "item_revision": 1, "reviewer": "reviewer-lark", "label": "restricted-flow"},
+    {"id": "review-b-wren", "item": "bench-b", "item_revision": 1, "reviewer": "reviewer-wren", "label": "restricted-flow"},
+    {"id": "review-c-lark", "item": "bench-c", "item_revision": 2, "reviewer": "reviewer-lark", "label": "normal"},
+    {"id": "review-c-wren", "item": "bench-c", "item_revision": 2, "reviewer": "reviewer-wren", "label": "normal"}
+  ]
+}
