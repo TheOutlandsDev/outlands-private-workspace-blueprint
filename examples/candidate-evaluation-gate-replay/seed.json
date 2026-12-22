@@ -1,0 +1,54 @@
+{
+  "model_id": "cedar-router",
+  "labels": {"id": "cedar-routing", "revision": 1, "labels": ["park", "inspect"]},
+  "cohort": [
+    {"id": "cedar-d", "expected_label": "inspect"},
+    {"id": "cedar-b", "expected_label": "park"},
+    {"id": "cedar-a", "expected_label": "inspect"},
+    {"id": "cedar-c", "expected_label": "park"}
+  ],
+  "prompt_declarations": {
+    "baseline": "Fictional Cedar routing prompt revision 1.",
+    "candidate": "Fictional Cedar routing prompt revision 2."
+  },
+  "decision_policy_declaration": "Fictional Cedar routing score policy revision 1.",
+  "gate_policy": {
+    "minimum_accuracy": "0.75",
+    "maximum_regression": "0",
+    "maximum_abstention_increase": "0"
+  },
+  "baseline_predictions": {"cedar-a": "inspect", "cedar-b": "park", "cedar-c": "inspect", "cedar-d": null},
+  "baseline_expected_counts": {"correct": 2, "incorrect": 1, "abstained": 1},
+  "candidate_predictions": {
+    "passing": {"cedar-a": "inspect", "cedar-b": "park", "cedar-c": "park", "cedar-d": null},
+    "below_threshold": {"cedar-a": "inspect", "cedar-b": "park", "cedar-c": null, "cedar-d": null}
+  },
+  "cases": {
+    "meets_gate": {
+      "candidate_prompt": "candidate",
+      "candidate_predictions": "passing",
+      "exit_code": 0,
+      "status": "PASS",
+      "expected_counts": {"correct": 3, "incorrect": 0, "abstained": 1},
+      "failed_criteria": [],
+      "issues": []
+    },
+    "misses_gate": {
+      "candidate_prompt": "candidate",
+      "candidate_predictions": "below_threshold",
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "expected_counts": {"correct": 2, "incorrect": 0, "abstained": 2},
+      "failed_criteria": ["MINIMUM_ACCURACY_NOT_MET", "ABSTENTION_INCREASE_EXCEEDED"],
+      "issues": [{"side": "evaluation", "row": 0, "code": "CANDIDATE_REQUIRES_REVIEW"}]
+    },
+    "wrong_prompt_pin": {
+      "candidate_prompt": "baseline",
+      "candidate_predictions": "passing",
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "expected_counts": null,
+      "issues": [{"side": "candidate", "row": 0, "code": "CANDIDATE_PROMPT_PIN_MISMATCH"}]
+    }
+  }
+}
