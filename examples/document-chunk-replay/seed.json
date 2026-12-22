@@ -1,0 +1,53 @@
+{
+  "exact_overlap": {
+    "policy": {"max_chars": 5, "overlap_chars": 2},
+    "documents": [
+      {
+        "id": "cedar-strip",
+        "revision": 3,
+        "text": "ABCDEFGHIJK",
+        "sha256": "62ee2337525d8cf6e6529cf8579d51191555cb32c033c903bedb8ca295e03f81"
+      }
+    ],
+    "exit_code": 0,
+    "status": "PASS",
+    "expected_windows": [[0, 5, 5], [3, 8, 5], [6, 11, 5]],
+    "issues": []
+  },
+  "unicode_offsets": {
+    "policy": {"max_chars": 3, "overlap_chars": 1},
+    "documents": [
+      {
+        "id": "cedar-glyphs",
+        "revision": 1,
+        "text": "Aé🙂BC",
+        "sha256": "d11a30081bf0a7e8a59019103661c0d26fd3e064bea766582bf77fefa5edb48a"
+      }
+    ],
+    "exit_code": 0,
+    "status": "PASS",
+    "expected_windows": [[0, 3, 7], [2, 5, 6]],
+    "issues": []
+  },
+  "changed_source": {
+    "policy": {"max_chars": 5, "overlap_chars": 2},
+    "documents": [
+      {
+        "id": "cedar-note",
+        "revision": 2,
+        "text": "Cedar note.",
+        "sha256": "bd7d214647ab4fb52a492a2c7fb269402ed74c769d01e46d628e69e4bed4281c"
+      },
+      {
+        "id": "delta-note",
+        "revision": 4,
+        "text": "Delta flap.",
+        "sha256": "3df6a144b314063296d9f679dd3487df6c827f1723b403a5dbfc902db65bef63"
+      }
+    ],
+    "exit_code": 1,
+    "status": "REVIEW_REQUIRED",
+    "expected_windows": null,
+    "issues": [{"side": "documents", "row": 2, "code": "DOCUMENT_PIN_MISMATCH"}]
+  }
+}
