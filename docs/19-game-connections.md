@@ -18,6 +18,10 @@ python3 -I -B examples/app-tour/serve_demo.py --port 8766
 
 Open `http://127.0.0.1:8766/game-connections.html`. Stop the server with Ctrl+C when finished. It serves only the fixed demo files on loopback. It has no app APIs, identity sessions, collector, automatic refresh or Docker connection. See the [demo README](../examples/app-tour/README.md).
 
+The [Game Server Operations replay](../examples/game-server-recovery/README.md)
+checks whether a disposable loopback service loaded the expected fictional save,
+then restores the seeded snapshot and verifies readiness after restart.
+
 ## 2. Set up a separate staging copy
 
 Create an instruction page before adding server controls. State the game/client version, approved network path and how the owner privately supplies connection details. Do not publish join passwords, player identities, real server addresses or admin endpoints. Product-specific server licensing and client setup remain the reader's responsibility.

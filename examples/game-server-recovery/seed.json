@@ -1,0 +1,20 @@
+{
+  "expected": {
+    "world": "paper-finch-realm",
+    "checkpoint": 42,
+    "sha256": "734ebe12654e6a657def36e9aed42e5783daf9efec5c10091b76199561c1a97c"
+  },
+  "snapshot": {
+    "world": "paper-finch-realm",
+    "checkpoint": 42,
+    "tick": 8400,
+    "stores": {"wood": 18, "grain": 24}
+  },
+  "older_save": {
+    "world": "paper-finch-realm",
+    "checkpoint": 37,
+    "tick": 7400,
+    "stores": {"wood": 11, "grain": 24}
+  },
+  "older_sha256": "182c3d171f6b0ce66e9db3f8689a2cf8903604d825f3fc020d9f09a59ceb65f6"
+}
