@@ -20,6 +20,10 @@ Open `http://127.0.0.1:8766/local-tools.html`. Stop the server with Ctrl+C when 
 
 ## 2. Set up a separate staging copy
 
+For an offline data-processing example, run the
+[XML Recipe Inspector replay](../examples/xml-recipe-replay/README.md)
+against three authored fictional recipes.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:
