@@ -1,0 +1,39 @@
+{
+  "recipe": {
+    "calibration": "0.25",
+    "module_id": "fictional-press",
+    "image_id": "fixture-grid",
+    "location": "fictional-bench",
+    "origin": [6, 11],
+    "measurement_id": "parallel-lines",
+    "orientation": "X",
+    "nominal": "0.5",
+    "lines": [[[2, 1], [6, 1]], [[5, 5], [9, 5]]]
+  },
+  "expected": {
+    "module": {
+      "module_id": "fictional-press",
+      "image_id": "fixture-grid",
+      "location": "fictional-bench",
+      "origin_x": 6.0,
+      "origin_y": 11.0,
+      "pixel_size_x_um": null,
+      "pixel_size_y_um": null
+    },
+    "overlay": {
+      "id": "parallel-lines",
+      "image_id": "fixture-grid",
+      "orientation": "X",
+      "nominal_value_um": 0.5,
+      "pp1_mid_x": 4.0,
+      "pp1_mid_y": 1.0,
+      "pp2_mid_x": 7.0,
+      "pp2_mid_y": 5.0,
+      "delta_mid_x_px": 3.0,
+      "delta_mid_y_px": 4.0,
+      "delta_mid_x_um": 0.75,
+      "delta_mid_y_um": 1.0
+    }
+  },
+  "invalid_calibration": "Infinity"
+}
