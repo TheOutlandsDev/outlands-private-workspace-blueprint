@@ -38,6 +38,8 @@ The [Score & Abstention Policy Checker replay](../examples/score-abstention-repl
 checks fictional recorded decisions against exact score, margin, and tie rules.
 The [Label Mapping Contract Checker replay](../examples/label-mapping-replay/README.md)
 checks fictional taxonomy changes and reports when a split needs a record-level rule.
+The [Prompt Contract Diff replay](../examples/prompt-contract-replay/README.md)
+checks fictional revisions and reports when a changed output field needs review.
 
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
