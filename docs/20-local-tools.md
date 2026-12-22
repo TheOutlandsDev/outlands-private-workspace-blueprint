@@ -46,6 +46,8 @@ The [Offline Evaluation Metrics Calculator replay](../examples/offline-evaluatio
 verifies exact classification metrics, undefined precision, and empty-input rejection with fictional counts.
 The [Evaluation Slice Coverage Checker replay](../examples/evaluation-slice-coverage-replay/README.md)
 checks whether fictional evaluation groups meet their declared minimums and count overlapping cases correctly.
+The [Annotation Agreement Reporter replay](../examples/annotation-agreement-replay/README.md)
+checks label agreement, missing reviews, and stale item references with fictional annotations.
 
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
