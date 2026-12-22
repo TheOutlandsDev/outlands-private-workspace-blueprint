@@ -223,6 +223,11 @@ to turn an approved fictional board card into a queued job. It reuses the
 original job on repeat submission and records a refusal when approval refers
 to an outdated board revision.
 
+Use the [Workload Engineering lifecycle drill](../examples/workload-engineering-lifecycle/README.md)
+to follow the same fictional work item from board approval through dispatch,
+worker acknowledgment, and result verification. The drill also checks that
+an unacknowledged dispatch or a conflicting result keeps the lease held.
+
 ### Replay counts-only retrieval telemetry
 
 Follow the [fictional retrieval and telemetry replay](../examples/retrieval-telemetry/README.md)

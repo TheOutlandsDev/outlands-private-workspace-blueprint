@@ -1,0 +1,246 @@
+{
+  "clock": {
+    "select": 10,
+    "dispatch": 11,
+    "blocked": 12,
+    "acknowledge": 13,
+    "complete": 14,
+    "timeout": 16,
+    "retry": 17,
+    "next": 18
+  },
+  "successor": {
+    "request": {
+      "program_id": "dune-field-study",
+      "item_id": "review-roster",
+      "board_revision": 1,
+      "workload_kind": "document_check"
+    },
+    "approval": {
+      "decision": "approve",
+      "proposal_sha256": "2bf4a2d61b2c4005091dfa41041863f364d28407ac02248136d729f5a2add1f2"
+    }
+  },
+  "cases": [
+    {
+      "name": "completed-handoff",
+      "receipt": "matching",
+      "expected": {
+        "initial_dispatch": "dispatch_recorded",
+        "next_before_resolution": "worker_lease_held",
+        "acknowledgment": "acceptance_recorded",
+        "completion": "completion_recorded",
+        "held_before_next": [],
+        "next_after_resolution": "dispatch_recorded",
+        "links": [
+          [
+            "draft-guide",
+            1,
+            "fabric-intake-1"
+          ],
+          [
+            "review-roster",
+            2,
+            "fabric-intake-2"
+          ]
+        ],
+        "intake_job_count": 2,
+        "ledger": {
+          "jobs": [
+            [
+              "fabric-intake-1",
+              "completed"
+            ],
+            [
+              "fabric-intake-2",
+              "dispatched"
+            ]
+          ],
+          "completions": [
+            [
+              "fabric-intake-1",
+              "ab50733b94357b9fdd0bb2000034bb45c605144060bbb105e244fb436a03c240",
+              14
+            ]
+          ],
+          "held_leases": [
+            [
+              "fabric-intake-2",
+              "lease-fabric-intake-2"
+            ]
+          ],
+          "reservation_history": [
+            [
+              "fabric-intake-1",
+              "lease-fabric-intake-1"
+            ],
+            [
+              "fabric-intake-2",
+              "lease-fabric-intake-2"
+            ]
+          ],
+          "dispatches": [
+            [
+              "fabric-intake-1",
+              11
+            ],
+            [
+              "fabric-intake-2",
+              18
+            ]
+          ]
+        },
+        "acceptances": [
+          {
+            "job_id": "fabric-intake-1",
+            "outcome": "accepted",
+            "recorded_tick": 13
+          }
+        ]
+      }
+    },
+    {
+      "name": "lost-acknowledgment",
+      "receipt": "missing",
+      "expected": {
+        "initial_dispatch": "dispatch_recorded",
+        "next_before_resolution": "worker_lease_held",
+        "acknowledgment": "timeout_held",
+        "completion": null,
+        "intake_retry": {
+          "decision": "already_queued",
+          "job_id": 1
+        },
+        "linked_retry_job": "fabric-intake-1",
+        "dispatch_retry": "already_dispatched",
+        "held_before_next": [
+          [
+            "fabric-intake-1",
+            "lease-fabric-intake-1"
+          ]
+        ],
+        "next_after_resolution": "worker_lease_held",
+        "links": [
+          [
+            "draft-guide",
+            1,
+            "fabric-intake-1"
+          ],
+          [
+            "review-roster",
+            2,
+            "fabric-intake-2"
+          ]
+        ],
+        "intake_job_count": 2,
+        "ledger": {
+          "jobs": [
+            [
+              "fabric-intake-1",
+              "dispatched"
+            ],
+            [
+              "fabric-intake-2",
+              "queued"
+            ]
+          ],
+          "completions": [],
+          "held_leases": [
+            [
+              "fabric-intake-1",
+              "lease-fabric-intake-1"
+            ]
+          ],
+          "reservation_history": [
+            [
+              "fabric-intake-1",
+              "lease-fabric-intake-1"
+            ]
+          ],
+          "dispatches": [
+            [
+              "fabric-intake-1",
+              11
+            ]
+          ]
+        },
+        "acceptances": [
+          {
+            "job_id": "fabric-intake-1",
+            "outcome": "unknown",
+            "recorded_tick": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "conflicting-result",
+      "receipt": "conflicting",
+      "result_override": "Fictional dispatch result: 41 items checked.\n",
+      "expected": {
+        "initial_dispatch": "dispatch_recorded",
+        "next_before_resolution": "worker_lease_held",
+        "acknowledgment": "acceptance_recorded",
+        "completion": "result_hash_mismatch",
+        "held_before_next": [
+          [
+            "fabric-intake-1",
+            "lease-fabric-intake-1"
+          ]
+        ],
+        "next_after_resolution": "worker_lease_held",
+        "links": [
+          [
+            "draft-guide",
+            1,
+            "fabric-intake-1"
+          ],
+          [
+            "review-roster",
+            2,
+            "fabric-intake-2"
+          ]
+        ],
+        "intake_job_count": 2,
+        "ledger": {
+          "jobs": [
+            [
+              "fabric-intake-1",
+              "dispatched"
+            ],
+            [
+              "fabric-intake-2",
+              "queued"
+            ]
+          ],
+          "completions": [],
+          "held_leases": [
+            [
+              "fabric-intake-1",
+              "lease-fabric-intake-1"
+            ]
+          ],
+          "reservation_history": [
+            [
+              "fabric-intake-1",
+              "lease-fabric-intake-1"
+            ]
+          ],
+          "dispatches": [
+            [
+              "fabric-intake-1",
+              11
+            ]
+          ]
+        },
+        "acceptances": [
+          {
+            "job_id": "fabric-intake-1",
+            "outcome": "accepted",
+            "recorded_tick": 13
+          }
+        ]
+      }
+    }
+  ]
+}
