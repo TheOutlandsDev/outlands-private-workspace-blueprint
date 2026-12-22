@@ -1,0 +1,64 @@
+{
+  "before": {
+    "id": "cedar-prompt",
+    "revision": 1,
+    "messages": [
+      {"id": "instruction", "role": "system", "template": "Route an invented Cedar shelf card."},
+      {"id": "request", "role": "user", "template": "Review card {{card}} from shelf {{shelf}}."}
+    ],
+    "variables": ["shelf", "card"],
+    "output_contract": {
+      "taxonomy": {"id": "cedar-routing", "revision": 1, "labels": ["park", "inspect"]},
+      "fields": [
+        {"id": "route", "type": "label", "required": true},
+        {"id": "priority", "type": "integer", "required": false}
+      ]
+    }
+  },
+  "cases": {
+    "revision_only": {
+      "after_revision": 2,
+      "added_output_fields": [],
+      "exit_code": 0,
+      "status": "PASS",
+      "changes": {
+        "messages_changed": false,
+        "message_order_changed": false,
+        "variables_added": [],
+        "variables_removed": [],
+        "fields_added": [],
+        "fields_removed": [],
+        "fields_changed": [],
+        "taxonomy_changed": false,
+        "version_only": true
+      },
+      "issues": []
+    },
+    "versioned_output_change": {
+      "after_revision": 2,
+      "added_output_fields": [{"id": "reason", "type": "text", "required": false}],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "changes": {
+        "messages_changed": false,
+        "message_order_changed": false,
+        "variables_added": [],
+        "variables_removed": [],
+        "fields_added": ["reason"],
+        "fields_removed": [],
+        "fields_changed": [],
+        "taxonomy_changed": false,
+        "version_only": false
+      },
+      "issues": [{"side": "contracts", "row": 0, "code": "PROMPT_CONTRACT_CHANGED"}]
+    },
+    "unversioned_output_change": {
+      "after_revision": 1,
+      "added_output_fields": [{"id": "reason", "type": "text", "required": false}],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "changes": null,
+      "issues": [{"side": "contracts", "row": 0, "code": "PROMPT_CHANGE_NEEDS_REVISION"}]
+    }
+  }
+}
