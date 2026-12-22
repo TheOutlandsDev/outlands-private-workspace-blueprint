@@ -26,6 +26,8 @@ against three authored fictional recipes.
 The [Document Intake Checker replay](../examples/document-intake-replay/README.md)
 uses generated DOCX tables to show how duplicates, conflicts, and invalid values
 affect a batch's readiness for review.
+The [Document Chunk Planner replay](../examples/document-chunk-replay/README.md)
+uses invented text to verify overlapping retrieval windows and their source pins.
 
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
