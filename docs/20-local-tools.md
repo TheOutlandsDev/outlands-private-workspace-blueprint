@@ -30,6 +30,8 @@ The [Document Chunk Planner replay](../examples/document-chunk-replay/README.md)
 uses invented text to verify overlapping retrieval windows and their source pins.
 The [Answer Evidence Checker replay](../examples/answer-evidence-replay/README.md)
 checks whether fictional citations quote the expected span from the selected revision.
+The [Context Manifest Checker replay](../examples/context-manifest-replay/README.md)
+checks fictional document revisions and the order of their prerequisites.
 
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 

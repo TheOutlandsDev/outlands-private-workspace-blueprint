@@ -1,0 +1,54 @@
+{
+  "documents": [
+    {
+      "id": "cedar-guide",
+      "revision": 1,
+      "text": "Draft a cedar guide.",
+      "sha256": "7286e95dbe06b55a18adf47a917099dc4c3c5b6e8b708be2ef96e73e4a40723a"
+    },
+    {
+      "id": "cedar-rules",
+      "revision": 1,
+      "text": "Cedar règle.",
+      "sha256": "1a795bddb7ee42bfd9710d839f880c01f008649ab50c8d308b958a97fd36b201"
+    },
+    {
+      "id": "cedar-base",
+      "revision": 2,
+      "text": "Cedar seed card.",
+      "sha256": "1f78f8c370ffb7467c8ef050b16f54ea075cbe2f555507e1f5ab52f2c4234cf2"
+    }
+  ],
+  "cases": {
+    "valid_chain": {
+      "relationships": [
+        {"dependent": "cedar-rules", "prerequisite": "cedar-base"},
+        {"dependent": "cedar-guide", "prerequisite": "cedar-rules"}
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "dependency_order": ["cedar-base", "cedar-rules", "cedar-guide"],
+      "issues": []
+    },
+    "stale_prerequisite": {
+      "relationships": [
+        {"dependent": "cedar-rules", "prerequisite": "cedar-base", "prerequisite_revision": 1},
+        {"dependent": "cedar-guide", "prerequisite": "cedar-rules"}
+      ],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "dependency_order": null,
+      "issues": [{"side": "relationships", "row": 1, "code": "REFERENCE_REVISION_MISMATCH"}]
+    },
+    "dependency_cycle": {
+      "relationships": [
+        {"dependent": "cedar-rules", "prerequisite": "cedar-guide"},
+        {"dependent": "cedar-guide", "prerequisite": "cedar-rules"}
+      ],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "dependency_order": null,
+      "issues": [{"side": "relationships", "row": 0, "code": "DEPENDENCY_CYCLE"}]
+    }
+  }
+}
