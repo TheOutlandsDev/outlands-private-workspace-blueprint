@@ -22,6 +22,10 @@ or legally yours to publish.
 
 ## 2. Create, then verify
 
+The [Source Inventory and Diff replay](../examples/source-inventory-diff-replay/README.md)
+shows how to capture candidate paths in a fictional directory and compare two
+saved reports before choosing an allowlist.
+
 Choose a fresh output directory. The creator refuses an existing output file and
 keeps the generated manifest outside the export:
 

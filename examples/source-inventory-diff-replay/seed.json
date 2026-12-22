@@ -1,0 +1,33 @@
+{
+  "files": {
+    "README.md": {
+      "text": "Fictional Paper Birch tools.\n",
+      "bytes": 29,
+      "sha256": "624a71200d6a03b664817212210507b1eb1feb97805c52915568bd287a3efcb1"
+    },
+    "docs/bench.txt": {
+      "text": "Fixture bench: amber.\n",
+      "bytes": 22,
+      "sha256": "7c364cf12909a675d0b0ffd0d2ec95e89d5dd14fadeeac1cadaede3138bbe375"
+    },
+    "src/plan.py": {
+      "text": "BATCH_COUNT = 3\n",
+      "bytes": 16,
+      "sha256": "8756d37130b7915f2184682fd94a8e67b9cb401b2244a7353784083d47039ccd"
+    }
+  },
+  "scope": {
+    "excluded_dir": "local-drafts",
+    "excluded_file": "draft-only.txt",
+    "excluded_text": "Fictional draft outside the selected inventory.\n",
+    "link": "foreign-note.txt",
+    "target_file": "sibling-only.txt",
+    "target_text": "Fictional bytes beyond the selected directory.\n"
+  },
+  "edit": {
+    "path": "docs/bench.txt",
+    "text": "Fixture bench: ivory.\n",
+    "bytes": 22,
+    "sha256": "83d8c3461d4cab35c0f2a7d7d587c67490e4d83ec37e401d429adc150410924c"
+  }
+}
