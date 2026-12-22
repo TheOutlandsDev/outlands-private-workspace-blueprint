@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "classes": ["class_a", "class_b"],
+  "counts": [[2, 0], [1, 0]]
+}
