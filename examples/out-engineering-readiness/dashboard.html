@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>OUT Engineering · Release readiness</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #101718;
+      color: #edf4f3;
+    }
+    body { margin: 0; }
+    main { max-width: 67rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+    h1 { margin-block: 0.4rem 1.5rem; font-size: clamp(1.9rem, 5vw, 3rem); }
+    h2 { margin-block: 0 0.8rem; }
+    .project { color: #b0c6c4; margin: 0; }
+    dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 0; }
+    dt, caption { color: #b0c6c4; font-weight: 600; }
+    dd { margin: 0.3rem 0 0; }
+    code { overflow-wrap: anywhere; }
+    .switcher { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-block: 2rem 1rem; }
+    button {
+      background: #1c2829; border: 1px solid #526967; border-radius: 0.45rem;
+      color: inherit; cursor: pointer; font: inherit; padding: 0.6rem 0.85rem;
+    }
+    button[aria-pressed="true"] { color: #10221f; background: #a2e3d1; border-color: #a2e3d1; }
+    button:focus-visible { outline: 2px solid #e7b786; outline-offset: 3px; }
+    .snapshot {
+      background: #172123; border: 1px solid #3c504e; border-inline-start: 4px solid #e7b786;
+      border-radius: 0.55rem; padding: clamp(0.85rem, 4vw, 1.75rem);
+    }
+    .snapshot[data-held="false"] { border-inline-start-color: #a2e3d1; }
+    .holds, .summary { margin-block: 0 1.6rem; }
+    .holds { padding-inline-start: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+    caption { text-align: left; padding-block-end: 0.45rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.5rem; border-block-end: 1px solid #3c504e; }
+    @media (max-width: 36rem) {
+      th, td { padding: 0.5rem 0.25rem; font-size: 0.8rem; overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="project">{{PROJECT}} · Fictional release</p>
+    <h1>Release readiness</h1>
+    <dl>
+      <div><dt>Candidate revision</dt><dd><code id="candidate-revision">{{REVISION}}</code></dd></div>
+      <div><dt>Release manifest</dt><dd id="manifest-result">{{MANIFEST}}</dd></div>
+    </dl>
+    <div class="switcher" role="group" aria-label="Evidence scenarios">{{BUTTONS}}</div>
+    {{PANELS}}
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('.switcher button');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const option of buttons) {
+          const active = option === button;
+          option.setAttribute('aria-pressed', String(active));
+          document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -26,6 +26,9 @@ Before changing a running service, record the current version, state location, b
 
 Run the repository's source checks for changes to this guide. Record actual commands, scope, date, and result for an installation in a private evidence store. Keep `NOT RUN` and `BLOCKED` visible. The [fictional evidence ledger](../examples/evidence-ledger/README.md) demonstrates a small, offline way to keep these states distinct; its validator checks structure, not the truth of a claim.
 
+Open the [release-readiness dashboard replay](../examples/out-engineering-readiness/README.md)
+to compare current checks with a prior-revision pass and an unrun restore check.
+
 ## 4. Verify the user interface and recovery
 
 Check the native interface on desktop, portrait, and landscape. Use a physical phone when the claim concerns a phone. Confirm that the intended user can complete a real task and that signed-out and unassigned users cannot reach protected data through a direct route. Inspect the response body as well as a status code. Use documented read endpoints for denial checks.
