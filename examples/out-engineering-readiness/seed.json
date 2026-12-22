@@ -1,0 +1,23 @@
+{
+  "project": "Paper Finch",
+  "candidate_revision": "b13a642b13a642b13a642b13a642b13a642b13a6",
+  "previous_revision": "a827d39a827d39a827d39a827d39a827d39a827d",
+  "manifest_sha256": "d3b7cd76d47362a754b5ceb13fb356bd84abfa21f958cb504d4cfcc397987c17",
+  "cases": {
+    "ready": {
+      "source-check": "candidate",
+      "browser-check": "candidate",
+      "restore-check": "candidate"
+    },
+    "stale": {
+      "source-check": "candidate",
+      "browser-check": "previous",
+      "restore-check": "candidate"
+    },
+    "incomplete": {
+      "source-check": "candidate",
+      "browser-check": "candidate",
+      "restore-check": "not-run"
+    }
+  }
+}
