@@ -1,0 +1,77 @@
+{
+  "header": ["Item", "Count", "Review date", "Track"],
+  "mapping": {
+    "format": "outlands-table-map-v1",
+    "identity": ["item_id"],
+    "unknown_columns": "reject",
+    "fields": [
+      {"source": "Item", "target": "item_id", "type": "text", "required": true},
+      {"source": "Count", "target": "count", "type": "integer", "required": true},
+      {"source": "Review date", "target": "review_date", "type": "date", "required": true},
+      {"source": "Track", "target": "track", "type": "boolean", "required": true}
+    ]
+  },
+  "cases": {
+    "identical_duplicate": {
+      "rows": [
+        ["cedar-card", "12", "2034-01-10", "true"],
+        ["cedar-tag", "7", "2034-01-11", "false"],
+        ["cedar-card", "12", "2034-01-10", "true"]
+      ],
+      "exit_code": 0,
+      "expected": {
+        "status": "PASS",
+        "ready_for_explicit_review": true,
+        "counts": {
+          "input_rows": 3, "accepted_records": 2, "duplicate_rows": 1, "rejected_rows": 0, "conflict_rows": 0
+        },
+        "accepted": [
+          {"record": {"item_id": "cedar-card", "count": 12, "review_date": "2034-01-10", "track": true}, "source_rows": [2, 4]},
+          {"record": {"item_id": "cedar-tag", "count": 7, "review_date": "2034-01-11", "track": false}, "source_rows": [3]}
+        ],
+        "issues": []
+      }
+    },
+    "conflicts_and_invalid_value": {
+      "rows": [
+        ["cedar-chip", "9", "2034-01-10", "true"],
+        ["cedar-chip", "10", "2034-01-10", "true"],
+        ["cedar-label", "two", "2034-01-12", "false"]
+      ],
+      "exit_code": 1,
+      "expected": {
+        "status": "REVIEW_REQUIRED",
+        "ready_for_explicit_review": false,
+        "counts": {
+          "input_rows": 3, "accepted_records": 0, "duplicate_rows": 0, "rejected_rows": 1, "conflict_rows": 2
+        },
+        "accepted": [],
+        "issues": [
+          {"row": 2, "code": "IDENTITY_CONFLICT"},
+          {"row": 3, "code": "IDENTITY_CONFLICT"},
+          {"row": 4, "code": "VALUE_INTEGER_INVALID"}
+        ]
+      }
+    },
+    "mixed_validity": {
+      "rows": [
+        ["cedar-sheet", "0", "2034-01-10", "false"],
+        ["cedar-strip", "unknown", "2034-01-12", "true"]
+      ],
+      "exit_code": 1,
+      "expected": {
+        "status": "REVIEW_REQUIRED",
+        "ready_for_explicit_review": false,
+        "counts": {
+          "input_rows": 2, "accepted_records": 1, "duplicate_rows": 0, "rejected_rows": 1, "conflict_rows": 0
+        },
+        "accepted": [
+          {"record": {"item_id": "cedar-sheet", "count": 0, "review_date": "2034-01-10", "track": false}, "source_rows": [2]}
+        ],
+        "issues": [
+          {"row": 3, "code": "VALUE_INTEGER_INVALID"}
+        ]
+      }
+    }
+  }
+}
