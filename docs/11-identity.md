@@ -37,6 +37,10 @@ The following is an explanatory policy contract, not an Authentik blueprint or a
 
 Use the supported UI/API for your exact release to create objects in a test namespace. Model and serializer names change between releases; do not run database repair scripts from another installation. Treat any identity or route change as a separate approved deployment.
 
+The [Identity Administration access-grant replay](../examples/identity-grant-replay/README.md)
+checks a narrower fictional policy in Chromium. It demonstrates app scope,
+expiry, and revocation while the browser stays signed in.
+
 ## 3. Match the OUTLANDS design
 
 Apply supported Authentik branding settings and original local assets. Keep the product identity and clear sign-in instructions. Use an unmistakable owner-access denial page with a safe return link. Match the palette without hiding account selection, error messages or MFA controls. A Browser QA gate is a restricted test entrance; shared native app sign-in remains a future project.
