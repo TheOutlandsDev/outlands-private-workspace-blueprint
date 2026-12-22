@@ -1,0 +1,22 @@
+{
+  "format": "outlands-evaluation-slice-v1",
+  "taxonomy": {"id": "fictional-airflow", "revision": 1, "labels": ["normal", "restricted-flow"]},
+  "cohort": [
+    {"id": "bench-a", "expected_label": "normal"},
+    {"id": "bench-b", "expected_label": "restricted-flow"},
+    {"id": "bench-c", "expected_label": "restricted-flow"},
+    {"id": "bench-d", "expected_label": "normal"}
+  ],
+  "slices": [
+    {"id": "return-air", "minimum_cases": 2},
+    {"id": "supply-air", "minimum_cases": 2}
+  ],
+  "memberships": [
+    {"id": "member-a-supply", "case": "bench-a", "slice": "supply-air"},
+    {"id": "member-b-supply", "case": "bench-b", "slice": "supply-air"},
+    {"id": "member-c-supply", "case": "bench-c", "slice": "supply-air"},
+    {"id": "member-c-return", "case": "bench-c", "slice": "return-air"},
+    {"id": "member-c-return-repeat", "case": "bench-c", "slice": "return-air"}
+  ],
+  "policy": {"membership_mode": "overlap", "require_all_cases_assigned": true, "minimum_covered_fraction": "1"}
+}
