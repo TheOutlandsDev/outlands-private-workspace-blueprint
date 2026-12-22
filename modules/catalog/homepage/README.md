@@ -4,6 +4,9 @@ This optional module runs **only Homepage** as a local entry page for a `server-
 
 The [host assembly guide](../../../hosts/server-01/ASSEMBLY.md) and [module contract](../../README.md) explain the broader sequence. The original [local Homepage starter](../../../examples/homepage/README.md) remains a separate visual example; this module gives the host role its own configurable catalog project. Homepage's current [Docker installation](https://gethomepage.dev/installation/docker/) and [service-card configuration](https://gethomepage.dev/configs/services/) are the upstream references for the chosen image release.
 
+The [Homepage service directory replay](../../../examples/homepage-directory-replay/README.md)
+checks how native Homepage displays seeded health evidence and verified loopback links.
+
 ## Inputs and boundaries
 
 | Input | Public example | Private operator choice |
