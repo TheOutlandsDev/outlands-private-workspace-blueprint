@@ -1,0 +1,68 @@
+{
+  "k": 3,
+  "documents": [
+    {
+      "id": "cedar-alpha",
+      "revision": 1,
+      "text": "Cedar lantern guide.",
+      "sha256": "0a27f97bde124cc1d44ad55faeebcdad39940f5c1edcb37558628a9727604711"
+    },
+    {
+      "id": "cedar-beta",
+      "revision": 1,
+      "text": "Cedar label colors.",
+      "sha256": "a98ebeabd76be8ccfb798ce14636f6761d1935aeebcc4e97882b9eef193ab04c"
+    },
+    {
+      "id": "cedar-gamma",
+      "revision": 1,
+      "text": "Cedar lantern checklist.",
+      "sha256": "c739a4d7aa9169446ba3bd9f8f01cdece8f26b908bf677df86b006f935cecd66"
+    },
+    {
+      "id": "cedar-delta",
+      "revision": 2,
+      "text": "Cedar shelf map.",
+      "sha256": "76af6a54c36adc889faa9bb24486b06381387b90bf27b7e530d4bb38dbad25f2"
+    }
+  ],
+  "queries": {
+    "cedar-short": {
+      "ranked": ["cedar-beta", "cedar-alpha"],
+      "relevant": ["cedar-alpha", "cedar-gamma"]
+    },
+    "cedar-empty": {
+      "ranked": [],
+      "relevant": ["cedar-alpha"]
+    },
+    "cedar-stale": {
+      "ranked": ["cedar-alpha", "cedar-beta", "cedar-gamma", "cedar-delta"],
+      "relevant": ["cedar-alpha"],
+      "ranked_revision_overrides": {"cedar-delta": 1}
+    }
+  },
+  "cases": {
+    "short_ranking": {
+      "query_ids": ["cedar-short"],
+      "exit_code": 0,
+      "status": "PASS",
+      "ranking_counts": {"returned": 2, "evaluated": 2, "relevant": 2, "hits": 1},
+      "scores": {"precision_at_k": "1/3", "recall_at_k": "1/2", "reciprocal_rank_at_k": "1/2"},
+      "issues": []
+    },
+    "empty_ranking": {
+      "query_ids": ["cedar-empty"],
+      "exit_code": 0,
+      "status": "PASS",
+      "ranking_counts": {"returned": 0, "evaluated": 0, "relevant": 1, "hits": 0},
+      "scores": {"precision_at_k": "0/1", "recall_at_k": "0/1", "reciprocal_rank_at_k": "0/1"},
+      "issues": []
+    },
+    "stale_reference_below_cutoff": {
+      "query_ids": ["cedar-short", "cedar-stale"],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "issues": [{"side": "queries", "row": 2, "code": "REFERENCE_REVISION_MISMATCH"}]
+    }
+  }
+}
