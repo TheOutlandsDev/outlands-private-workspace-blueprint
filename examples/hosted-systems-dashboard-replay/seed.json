@@ -1,0 +1,109 @@
+{
+  "registry": {
+    "project": "paper-finch",
+    "expected_services": [
+      "catalog-store",
+      "indexer",
+      "print-queue"
+    ]
+  },
+  "graph": {
+    "catalog-store": [],
+    "indexer": [
+      "catalog-store"
+    ],
+    "print-queue": [
+      "indexer"
+    ]
+  },
+  "target": "print-queue",
+  "cases": {
+    "ready": {
+      "capture": {
+        "scope": "paper-finch",
+        "complete": true,
+        "running_services": [
+          {
+            "project": "paper-finch",
+            "service_id": "catalog-store"
+          },
+          {
+            "project": "paper-finch",
+            "service_id": "indexer"
+          },
+          {
+            "project": "paper-finch",
+            "service_id": "print-queue"
+          }
+        ]
+      },
+      "expected": {
+        "state": "Ready",
+        "affected": [],
+        "evidence": {
+          "catalog-store": "RUNNING",
+          "indexer": "RUNNING",
+          "print-queue": "RUNNING"
+        }
+      }
+    },
+    "blocked": {
+      "capture": {
+        "scope": "paper-finch",
+        "complete": true,
+        "running_services": [
+          {
+            "project": "paper-finch",
+            "service_id": "indexer"
+          },
+          {
+            "project": "paper-finch",
+            "service_id": "print-queue"
+          }
+        ]
+      },
+      "expected": {
+        "state": "Blocked",
+        "affected": [
+          "catalog-store"
+        ],
+        "evidence": {
+          "catalog-store": "MISSING",
+          "indexer": "RUNNING",
+          "print-queue": "RUNNING"
+        }
+      }
+    },
+    "unknown": {
+      "capture": {
+        "scope": "paper-finch",
+        "complete": false,
+        "running_services": [
+          {
+            "project": "paper-finch",
+            "service_id": "indexer"
+          },
+          {
+            "project": "paper-finch",
+            "service_id": "print-queue"
+          },
+          {
+            "project": "paper-finch-preview",
+            "service_id": "catalog-store"
+          }
+        ]
+      },
+      "expected": {
+        "state": "Unknown",
+        "affected": [
+          "catalog-store"
+        ],
+        "evidence": {
+          "catalog-store": "UNKNOWN",
+          "indexer": "RUNNING",
+          "print-queue": "RUNNING"
+        }
+      }
+    }
+  }
+}
