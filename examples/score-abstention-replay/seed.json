@@ -1,0 +1,70 @@
+{
+  "policy": {
+    "id": "cedar-routing",
+    "revision": 1,
+    "labels": ["park", "inspect"],
+    "minimum_score": "0.75",
+    "minimum_margin": "0.10",
+    "tie_policy": "abstain"
+  },
+  "policy_sha256": "5e8e5a61066351db1f61f8dcbe5d0d48359abf5529e2143ea09b76281d43c7fc",
+  "cases": {
+    "exact_thresholds": {
+      "input": {
+        "id": "cedar-thresholds",
+        "scores": [{"label": "park", "value": "0.65"}, {"label": "inspect", "value": "0.75"}],
+        "declared_label": "inspect"
+      },
+      "exit_code": 0,
+      "status": "PASS",
+      "decision": {
+        "computed_label": "inspect",
+        "agrees_with_policy": true,
+        "highest_scoring_labels": ["inspect"],
+        "top_score": "0.75",
+        "margin": "0.1",
+        "tie_observed": false,
+        "abstention_reasons": []
+      },
+      "issues": []
+    },
+    "tied_scores": {
+      "input": {
+        "id": "cedar-tie",
+        "scores": [{"label": "park", "value": "0.80"}, {"label": "inspect", "value": "0.80"}],
+        "declared_label": null
+      },
+      "exit_code": 0,
+      "status": "PASS",
+      "decision": {
+        "computed_label": null,
+        "agrees_with_policy": true,
+        "highest_scoring_labels": ["inspect", "park"],
+        "top_score": "0.8",
+        "margin": "0",
+        "tie_observed": true,
+        "abstention_reasons": ["MARGIN_BELOW_MINIMUM", "TOP_SCORE_TIE"]
+      },
+      "issues": []
+    },
+    "incorrect_winner": {
+      "input": {
+        "id": "cedar-mismatch",
+        "scores": [{"label": "park", "value": "0.66"}, {"label": "inspect", "value": "0.75"}],
+        "declared_label": "inspect"
+      },
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "decision": {
+        "computed_label": null,
+        "agrees_with_policy": false,
+        "highest_scoring_labels": ["inspect"],
+        "top_score": "0.75",
+        "margin": "0.09",
+        "tie_observed": false,
+        "abstention_reasons": ["MARGIN_BELOW_MINIMUM"]
+      },
+      "issues": [{"side": "cases", "row": 1, "code": "DECISION_DECLARATION_MISMATCH"}]
+    }
+  }
+}
