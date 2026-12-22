@@ -1,0 +1,34 @@
+{
+  "document": {
+    "id": "cedar-glyphs",
+    "revision": 2,
+    "text": "Aé🙂BC",
+    "sha256": "d11a30081bf0a7e8a59019103661c0d26fd3e064bea766582bf77fefa5edb48a"
+  },
+  "answer_text": "The selected pair is in the fictional fixture.",
+  "citations": {
+    "cedar-exact": {"revision": 2, "start": 2, "end": 4, "quote": "🙂B"},
+    "cedar-wrong": {"revision": 2, "start": 2, "end": 4, "quote": "🙂C"},
+    "cedar-stale": {"revision": 1, "start": 2, "end": 4, "quote": "🙂B"}
+  },
+  "cases": {
+    "exact_quote": {
+      "answer_ids": ["cedar-exact"],
+      "exit_code": 0,
+      "status": "PASS",
+      "issues": []
+    },
+    "wrong_quote": {
+      "answer_ids": ["cedar-wrong"],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "issues": [{"side": "answers", "row": 1, "code": "QUOTE_MISMATCH"}]
+    },
+    "stale_revision": {
+      "answer_ids": ["cedar-exact", "cedar-stale"],
+      "exit_code": 1,
+      "status": "REVIEW_REQUIRED",
+      "issues": [{"side": "answers", "row": 2, "code": "REFERENCE_REVISION_MISMATCH"}]
+    }
+  }
+}
