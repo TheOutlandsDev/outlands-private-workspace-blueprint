@@ -1,0 +1,31 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "files": [
+      {"path": "README.md"},
+      {"path": "src/demo.py", "python_syntax": true, "forbidden_literals": ["FICTIONAL_DO_NOT_SHIP"]}
+    ]
+  },
+  "readme": "# Paper Finch sample\n\nFictional package for the layout replay.\n",
+  "python": "raise RuntimeError('FIXTURE_MODULE_WAS_EXECUTED')\n",
+  "cases": {
+    "valid_package": {
+      "include_readme": true,
+      "python_suffix": "",
+      "exit_code": 0,
+      "codes": {"README.md": [], "src/demo.py": []}
+    },
+    "missing_readme": {
+      "include_readme": false,
+      "python_suffix": "",
+      "exit_code": 1,
+      "codes": {"README.md": ["MISSING"], "src/demo.py": []}
+    },
+    "draft_marker": {
+      "include_readme": true,
+      "python_suffix": "# Fictional_Do_Not_Ship\n",
+      "exit_code": 1,
+      "codes": {"README.md": [], "src/demo.py": ["FORBIDDEN_LITERAL"]}
+    }
+  }
+}
