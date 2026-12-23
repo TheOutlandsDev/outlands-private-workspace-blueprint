@@ -1,0 +1,97 @@
+{
+  "format": "outlands-binary-probability-error-v1",
+  "contract": {
+    "id": "fictional-fault-contract",
+    "revision": 1,
+    "model": "fictional-fault-model",
+    "model_revision": 1,
+    "positive_label": "fault",
+    "negative_label": "normal"
+  },
+  "cohort": [
+    {
+      "id": "bench-a",
+      "revision": 1
+    },
+    {
+      "id": "bench-b",
+      "revision": 1
+    },
+    {
+      "id": "bench-c",
+      "revision": 1
+    },
+    {
+      "id": "bench-d",
+      "revision": 1
+    }
+  ],
+  "predictions": [
+    {
+      "id": "prediction-a",
+      "case": "bench-a",
+      "case_revision": 1,
+      "case_sha256": "31db52a53b03eca587080c3755025a177770abeb3e7a50c785af6590a1a876f2",
+      "model": "fictional-fault-model",
+      "model_revision": 1,
+      "probability": "0.75"
+    },
+    {
+      "id": "prediction-b",
+      "case": "bench-b",
+      "case_revision": 1,
+      "case_sha256": "a568caea303f2a6e1b57cddcfe019590200427939e97bf3897067582aff1c405",
+      "model": "fictional-fault-model",
+      "model_revision": 1,
+      "probability": "0.25"
+    },
+    {
+      "id": "prediction-c",
+      "case": "bench-c",
+      "case_revision": 1,
+      "case_sha256": "24956afe34374071bf25f52bce08434b2d975a17f88ee5896082bae4f4dc98a9",
+      "model": "fictional-fault-model",
+      "model_revision": 1,
+      "probability": "0.5"
+    },
+    {
+      "id": "prediction-d",
+      "case": "bench-d",
+      "case_revision": 1,
+      "case_sha256": "a215dbbbeec9efa0db5264afc25b6f64b3aa5d6a9344c3fadfd00ecd28532eb7",
+      "model": "fictional-fault-model",
+      "model_revision": 1,
+      "probability": "0"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "outcome-a",
+      "case": "bench-a",
+      "case_revision": 1,
+      "case_sha256": "31db52a53b03eca587080c3755025a177770abeb3e7a50c785af6590a1a876f2",
+      "label": "fault"
+    },
+    {
+      "id": "outcome-b",
+      "case": "bench-b",
+      "case_revision": 1,
+      "case_sha256": "a568caea303f2a6e1b57cddcfe019590200427939e97bf3897067582aff1c405",
+      "label": "normal"
+    },
+    {
+      "id": "outcome-c",
+      "case": "bench-c",
+      "case_revision": 1,
+      "case_sha256": "24956afe34374071bf25f52bce08434b2d975a17f88ee5896082bae4f4dc98a9",
+      "label": "fault"
+    },
+    {
+      "id": "outcome-d",
+      "case": "bench-d",
+      "case_revision": 1,
+      "case_sha256": "a215dbbbeec9efa0db5264afc25b6f64b3aa5d6a9344c3fadfd00ecd28532eb7",
+      "label": "normal"
+    }
+  ]
+}
