@@ -1,0 +1,14 @@
+{
+  "candidate": {
+    "bin/duct-check.py": "raise RuntimeError('Fictional duct checker revision 2 must stay inert')\n",
+    "data/readings.csv": "point,pressure_pa\nreed,12\nfinch,18\n",
+    "docs/notes.txt": "Fictional duct-pressure release\n"
+  },
+  "current": {
+    "bin/duct-check.py": "raise RuntimeError('Fictional duct checker revision 1 must stay inert')\n",
+    "docs/notes.txt": "Fictional duct-pressure release\n",
+    "logs/previous.txt": "Fictional previous reading\n"
+  },
+  "changed_file": "bin/duct-check.py",
+  "changed_bytes": "raise RuntimeError('Fictional duct checker revision 9 must stay inert')\n"
+}

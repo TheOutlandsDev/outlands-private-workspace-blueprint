@@ -1,0 +1,38 @@
+{
+  "launcher": {
+    "arguments": [
+      "--fictional"
+    ],
+    "executable": "bin/duct-check.py",
+    "schema_version": 1,
+    "working_directory": "."
+  },
+  "manifest": {
+    "inventory": [
+      {
+        "path": "bin/duct-check.py",
+        "sha256": "88b5f915634dd44e217a9abacccdb21f79bf1cfd40bb89d0c6dc1387e8edadd6",
+        "size": 72
+      },
+      {
+        "path": "data/readings.csv",
+        "sha256": "66bb1dd0a015f7543befdf7a175b21e77dda3a1cda7250adc54635f57818feaa",
+        "size": 35
+      },
+      {
+        "path": "docs/notes.txt",
+        "sha256": "07cffc121147e0aba97bb800f313017709a98d48ce5d9326bd68ea1c9fe79914",
+        "size": 32
+      }
+    ],
+    "schema_version": 1
+  },
+  "unlisted-launcher": {
+    "arguments": [
+      "--fictional"
+    ],
+    "executable": "bin/not-listed.py",
+    "schema_version": 1,
+    "working_directory": "."
+  }
+}
