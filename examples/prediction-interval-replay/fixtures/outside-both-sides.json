@@ -1,0 +1,36 @@
+{
+  "format": "outlands-interval-coverage-v1",
+  "nominal_coverage": "0.8",
+  "intervals": [
+    {
+      "id": "interval-four",
+      "revision": 1,
+      "series": "fictional-duct-pressure",
+      "origin": 3,
+      "target": 4,
+      "lower": "10",
+      "upper": "14"
+    },
+    {
+      "id": "interval-ten",
+      "revision": 1,
+      "series": "fictional-duct-pressure",
+      "origin": 7,
+      "target": 10,
+      "lower": "10",
+      "upper": "14"
+    }
+  ],
+  "outcomes": [
+    {
+      "series": "fictional-duct-pressure",
+      "period": 4,
+      "value": "8"
+    },
+    {
+      "series": "fictional-duct-pressure",
+      "period": 10,
+      "value": "17"
+    }
+  ]
+}
