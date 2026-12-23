@@ -1,0 +1,57 @@
+{
+  "format": "outlands-training-selection-v1",
+  "taxonomy": {
+    "id": "fictional-airflow",
+    "revision": 1,
+    "labels": [
+      "normal",
+      "restricted-flow"
+    ]
+  },
+  "records": [
+    {
+      "id": "sample-a",
+      "revision": 2,
+      "content_sha256": "336024c8ee7cdf8c7dbfcc800667b4fc4b653fcccebe255cfec2cadb397d3fc9",
+      "group": "bench-cedar",
+      "partition": "train",
+      "label": "normal"
+    },
+    {
+      "id": "sample-d",
+      "revision": 1,
+      "content_sha256": "9a512ecab4c5bf972b34d73f44a3c4899602c1ae7e804c0f7386a1e7061fceb7",
+      "group": "bench-willow",
+      "partition": "test",
+      "label": "restricted-flow"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "approval-a",
+      "record": "sample-a",
+      "record_revision": 1,
+      "record_sha256": "feb326012eab8839277c128a9260504e65ca153f72a0a5c7edb8a308543507c5",
+      "policy_sha256": "0cc895f03d90537e150fe08e752b6a62a43e839f3c52aa81a8ab42bedad4d497",
+      "taxonomy_sha256": "719ccfea677b1146d2f8a6ec83da430941d3ee18ef087a05fb5cf07c0352afcf",
+      "decision": "approve"
+    }
+  ],
+  "exclusions": [],
+  "selections": [
+    {
+      "id": "selection-a",
+      "record": "sample-a",
+      "record_revision": 2,
+      "record_sha256": "c80421b381417f197523a492e6b52af4715d56995adf810f33c84e7743830e05",
+      "policy_sha256": "0cc895f03d90537e150fe08e752b6a62a43e839f3c52aa81a8ab42bedad4d497"
+    }
+  ],
+  "policy": {
+    "id": "fictional-training-policy",
+    "revision": 1,
+    "allowed_labels": [
+      "normal"
+    ]
+  }
+}
