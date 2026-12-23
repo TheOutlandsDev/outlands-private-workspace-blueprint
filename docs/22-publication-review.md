@@ -25,6 +25,8 @@ This repository's original material is [MIT licensed](../LICENSE). That license 
 
 The [Public Release Audit](https://github.com/TheOutlandsDev/outlands-public-tools/tree/main/tools/public-release-audit) is another offline text-export screening aid. Its report can contain sensitive filenames and belongs in private review storage. Neither tool checks every possible secret, source right, or Git history.
 
+Run the [Public Release Audit replay](../examples/public-release-audit-replay/README.md) offline to see a clean fictional export, a private-marker finding, and drift against a reviewed manifest.
+
 ## Report what was proved
 
 State the exact published paths and commit. Separate syntax checks, fictional demo behavior, native deployment, access denial, physical-device use, and restore acceptance. If a check was blocked or not run, leave it that way. A useful public example can be honest about those limits.
