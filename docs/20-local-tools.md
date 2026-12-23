@@ -107,6 +107,9 @@ checks fictional review coverage at an exact revocation point and rejects a gran
 The [Run Artifact Manifest Builder replay](../examples/run-artifact-manifest-replay/README.md)
 builds and checks a fictional run manifest, verifies stable ordering, and refuses a missing artifact binding.
 
+The [Review Queue Contract Checker replay](../examples/review-queue-contract-replay/README.md)
+checks whether a fictional release is ready for manual review, and verifies blocker and competing-entry reports.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:

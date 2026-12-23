@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "blockers": [
+        "pending-fixture-signoff"
+      ],
+      "covered_roles": [
+        "quality",
+        "release"
+      ],
+      "id": "queue-duct-release",
+      "item": "fictional-duct-release",
+      "item_revision": 2,
+      "item_sha256": "446f60d2168fdc48a0e946b9db7cd67594cad1c3fc97cffc3195f9dbf4e89b6b",
+      "stage": "awaiting-review"
+    }
+  ],
+  "format": "outlands-review-queue-v1",
+  "items": [
+    {
+      "artifact_sha256": "706261693316335b0bfddd783f2a8da850a202c8eb82d2819a65f90429ba61bb",
+      "id": "fictional-duct-release",
+      "revision": 2
+    }
+  ],
+  "policy": {
+    "id": "fictional-release-policy",
+    "required_roles": [
+      "quality",
+      "release"
+    ],
+    "revision": 1
+  }
+}
