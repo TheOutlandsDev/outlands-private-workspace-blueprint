@@ -1,0 +1,63 @@
+{
+  "format": "outlands-calibration-map-v1",
+  "before": {
+    "id": "fictional-fault-map",
+    "revision": 1,
+    "model": "fictional-fault-model",
+    "model_revision": 1,
+    "positive_label": "fault",
+    "negative_label": "normal",
+    "points": [
+      {
+        "id": "low",
+        "input_probability": "0",
+        "output_probability": "0"
+      },
+      {
+        "id": "midpoint",
+        "input_probability": "0.5",
+        "output_probability": "0.5"
+      },
+      {
+        "id": "upper",
+        "input_probability": "0.75",
+        "output_probability": "0.75"
+      },
+      {
+        "id": "high",
+        "input_probability": "1",
+        "output_probability": "1"
+      }
+    ]
+  },
+  "after": {
+    "id": "fictional-fault-map",
+    "revision": 1,
+    "model": "fictional-fault-model",
+    "model_revision": 1,
+    "positive_label": "fault",
+    "negative_label": "normal",
+    "points": [
+      {
+        "id": "high",
+        "input_probability": "1",
+        "output_probability": "1"
+      },
+      {
+        "id": "midpoint",
+        "input_probability": "0.50",
+        "output_probability": "0.50"
+      },
+      {
+        "id": "low",
+        "input_probability": "0",
+        "output_probability": "0"
+      },
+      {
+        "id": "upper",
+        "input_probability": "0.75",
+        "output_probability": "0.75"
+      }
+    ]
+  }
+}
