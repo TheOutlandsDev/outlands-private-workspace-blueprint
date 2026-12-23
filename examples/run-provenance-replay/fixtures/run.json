@@ -1,0 +1,108 @@
+{
+  "contract": {
+    "format": "outlands-run-provenance-v1",
+    "manifest_sha256": "7de0d74e9d4e2661ac6b71f1245602b60227202fdb46d91690c93279a66cde57",
+    "run_id": "fictional-duct-run",
+    "snapshot_bindings": [
+      {
+        "artifact": "duct-readings",
+        "id": "readings"
+      }
+    ],
+    "snapshot_policy_sha256": "eeaa11d57581940342f3134be50871aacda1d30bbd223d2940c95fe1cce09ed6",
+    "snapshot_sha256": "1e27bac98ec96057f12f18ba6ec7e652c3d6227d415ac1845506102e9378c294",
+    "steps": [
+      {
+        "code_version": "fictional-v1",
+        "id": "normalize",
+        "produces": [
+          "normalized"
+        ],
+        "uses": [
+          "normalizer",
+          "duct-readings"
+        ]
+      },
+      {
+        "code_version": "fictional-v1",
+        "id": "summarize",
+        "produces": [
+          "result"
+        ],
+        "uses": [
+          "summarizer",
+          "normalized"
+        ]
+      }
+    ]
+  },
+  "manifest": {
+    "artifacts": [
+      {
+        "bytes": 35,
+        "id": "duct-readings",
+        "role": "input",
+        "sha256": "66bb1dd0a015f7543befdf7a175b21e77dda3a1cda7250adc54635f57818feaa"
+      },
+      {
+        "bytes": 6,
+        "id": "normalized",
+        "role": "result",
+        "sha256": "4efab70d9fb27a0399034379a5fc079d071a18d3c7a023225d98145e96eefb78"
+      },
+      {
+        "bytes": 55,
+        "id": "normalizer",
+        "role": "code",
+        "sha256": "07eefdbb95a16d0ade14f96c8ac06dc537b3813360b6445317e66a7daf751073"
+      },
+      {
+        "bytes": 20,
+        "id": "result",
+        "role": "result",
+        "sha256": "068f8397d804eb73ea48ff28373d430a58af4e7babfb91191cd9154e0446deb6"
+      },
+      {
+        "bytes": 53,
+        "id": "summarizer",
+        "role": "code",
+        "sha256": "960d08d02058192e9a121abb1be9187a929530ddc7cc730c9a799da439f22f9b"
+      }
+    ],
+    "format": "outlands-run-artifact-manifest-v1",
+    "run_id": "fictional-duct-run"
+  },
+  "policy": {
+    "as_of": "2031-01-15T09:10:00Z",
+    "expected_items": [
+      {
+        "id": "readings",
+        "records": 2
+      }
+    ],
+    "expected_version": "v1",
+    "format": "outlands-snapshot-policy-v1",
+    "manifest_sha256": "1e27bac98ec96057f12f18ba6ec7e652c3d6227d415ac1845506102e9378c294",
+    "max_age_seconds": 900
+  },
+  "snapshot": {
+    "captured_at": "2031-01-15T09:00:00Z",
+    "format": "outlands-snapshot-v1",
+    "items": [
+      {
+        "bytes": 35,
+        "id": "readings",
+        "records": 2,
+        "sha256": "66bb1dd0a015f7543befdf7a175b21e77dda3a1cda7250adc54635f57818feaa"
+      }
+    ],
+    "reconciliation": {
+      "accepted_records": 2,
+      "duplicate_records": 0,
+      "input_records": 2,
+      "rejected_records": 0
+    },
+    "snapshot_id": "fictional-duct-capture",
+    "version": "v1"
+  }
+}
