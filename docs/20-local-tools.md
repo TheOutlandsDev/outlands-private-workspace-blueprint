@@ -84,7 +84,7 @@ matches fictional forecasts to observations, checks overall and per-horizon scor
 and withholds both when an observation is pending or conflicts.
 
 The [Prediction Interval Coverage Checker replay](../examples/prediction-interval-replay/README.md)
-checks inclusive interval endpoints, distances for misses on both sides, and withholding for reversed bounds.
+checks inclusive interval endpoints, distances for misses on both sides, and score withholding for a pending observation.
 
 The [Distribution Comparison Reporter replay](../examples/distribution-comparison-replay/README.md)
 checks fixed-bin counts, exact share differences, and withholding when a reading ID conflicts.

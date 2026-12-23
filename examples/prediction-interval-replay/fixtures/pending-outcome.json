@@ -8,8 +8,8 @@
       "series": "fictional-duct-pressure",
       "origin": 3,
       "target": 4,
-      "lower": "14",
-      "upper": "10"
+      "lower": "10",
+      "upper": "14"
     },
     {
       "id": "interval-ten",
@@ -30,7 +30,7 @@
     {
       "series": "fictional-duct-pressure",
       "period": 10,
-      "value": "14"
+      "value": null
     }
   ]
 }

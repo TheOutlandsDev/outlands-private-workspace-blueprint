@@ -9,7 +9,7 @@ covered outcome.
 | --- | --- |
 | Inclusive endpoints | Exit 0 and `PASS`. Observations of 10 and 14 both fall in [10, 14]. Both outcomes are covered, mean width is 4, and mean outside distance is 0. |
 | Misses on both sides | Exit 0 and `PASS`. Observations of 8 and 17 yield one below and one above, zero covered outcomes, and mean outside distance of 5/2. The one-period and three-period groups report outside distances of 2 and 3, respectively. |
-| Reversed bounds | Exit 1 and `REVIEW_REQUIRED`. The interval [14, 10] produces `INTERVAL_ORDER_INVALID` and leaves its observation with `UNUSED_OUTCOME`. Overall and per-horizon metrics are withheld. |
+| Pending outcome | Exit 1 and `REVIEW_REQUIRED` with `PENDING_OUTCOME`. The three-period observation is pending and one match resolves. Overall and per-horizon metrics are withheld. |
 
 A passing report describes a complete cohort. Even zero observed coverage can
 produce a passing report when both misses are fully accounted for.
