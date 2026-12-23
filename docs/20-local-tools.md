@@ -79,6 +79,10 @@ compares expanding and capped training windows and checks that a short grid prod
 The [Offline Forecast Baseline Evaluator replay](../examples/forecast-baseline-replay/README.md)
 compares three one-step baselines on invented readings and withholds scores for a gap or conflict.
 
+The [Forecast Error Analyzer replay](../examples/forecast-error-replay/README.md)
+matches fictional forecasts to observations, checks overall and per-horizon scores,
+and withholds both when an observation is pending or conflicts.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:
