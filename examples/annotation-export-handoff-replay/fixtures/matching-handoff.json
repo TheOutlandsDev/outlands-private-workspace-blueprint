@@ -1,0 +1,100 @@
+{
+  "format": "outlands-annotation-export-handoff-v1",
+  "taxonomy": {
+    "id": "fictional-panel-labels",
+    "revision": 1,
+    "labels": [
+      "filter",
+      "vent"
+    ]
+  },
+  "images": [
+    {
+      "id": "panel-a",
+      "revision": 1,
+      "width": 128,
+      "height": 96,
+      "content_sha256": "04096e76e78a9f8767c0cb6f4bc995363439d862bc626ddee2cd6cd523f12d09"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "box-filter",
+      "revision": 1,
+      "image": "panel-a",
+      "image_revision": 1,
+      "image_snapshot_sha256": "1a4bc5f96ba59289f41685c4189306a021fe97ed8916606c6f3d3e80035f6c82",
+      "label": "filter",
+      "taxonomy_sha256": "0b02b496f871a4164be9ceaf3a32386decfb30346f4022f4876cdf00b4b2754d",
+      "kind": "box",
+      "geometry": {
+        "left": 10,
+        "top": 10,
+        "right": 30,
+        "bottom": 30
+      }
+    },
+    {
+      "id": "box-vent",
+      "revision": 1,
+      "image": "panel-a",
+      "image_revision": 1,
+      "image_snapshot_sha256": "1a4bc5f96ba59289f41685c4189306a021fe97ed8916606c6f3d3e80035f6c82",
+      "label": "vent",
+      "taxonomy_sha256": "0b02b496f871a4164be9ceaf3a32386decfb30346f4022f4876cdf00b4b2754d",
+      "kind": "box",
+      "geometry": {
+        "left": 64,
+        "top": 10,
+        "right": 84,
+        "bottom": 30
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "category-filter",
+      "label": "filter",
+      "index": 3
+    },
+    {
+      "id": "category-vent",
+      "label": "vent",
+      "index": 7
+    }
+  ],
+  "approvals": [
+    {
+      "id": "approval-filter",
+      "annotation": "box-filter",
+      "annotation_revision": 1,
+      "annotation_sha256": "b0e53290ccc3deaba1436abb80e124b34db404086e6a377ac233c58aeed131f1",
+      "decision": "approve"
+    },
+    {
+      "id": "approval-vent",
+      "annotation": "box-vent",
+      "annotation_revision": 1,
+      "annotation_sha256": "bf5cb8029f0973ea2eb41510b58c2ae63978a211379c0e327d9d541e8e78acc2",
+      "decision": "approve"
+    }
+  ],
+  "handoff": {
+    "id": "fictional-handoff",
+    "revision": 1,
+    "images_sha256": "1f4a56e5a6e750b88b9e91400eb7410b1012882f700ccca3582f61f0382810ca",
+    "annotations_sha256": "ed61491e363ded6523dea8e7561711306d0f8d23a606675402d954e3136ca14f",
+    "taxonomy_sha256": "0b02b496f871a4164be9ceaf3a32386decfb30346f4022f4876cdf00b4b2754d",
+    "categories_sha256": "4c9e2f38dce8515cfc64d41904d13ee7428d1c4afaa16ec0dd308255e7c772bb",
+    "selected_annotations": [
+      "box-filter",
+      "box-vent"
+    ],
+    "expected_images": 1,
+    "expected_annotations": 2,
+    "expected_label_counts": {
+      "filter": 1,
+      "vent": 1
+    }
+  }
+}
