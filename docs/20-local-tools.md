@@ -86,6 +86,9 @@ and withholds both when an observation is pending or conflicts.
 The [Prediction Interval Coverage Checker replay](../examples/prediction-interval-replay/README.md)
 checks inclusive interval endpoints, distances for misses on both sides, and withholding for reversed bounds.
 
+The [Distribution Comparison Reporter replay](../examples/distribution-comparison-replay/README.md)
+checks fixed-bin counts, exact share differences, and withholding when a reading ID conflicts.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:
