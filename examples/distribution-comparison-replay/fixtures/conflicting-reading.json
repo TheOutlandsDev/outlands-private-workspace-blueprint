@@ -1,0 +1,72 @@
+{
+  "format": "outlands-distribution-comparison-v1",
+  "fields": [
+    {
+      "name": "fictional-duct-pressure",
+      "kind": "numeric",
+      "boundaries": [
+        "0",
+        "10",
+        "20"
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "reference-1",
+      "values": {
+        "fictional-duct-pressure": "0"
+      }
+    },
+    {
+      "id": "reference-2",
+      "values": {
+        "fictional-duct-pressure": "5"
+      }
+    },
+    {
+      "id": "reference-3",
+      "values": {
+        "fictional-duct-pressure": "10"
+      }
+    },
+    {
+      "id": "reference-4",
+      "values": {
+        "fictional-duct-pressure": "20"
+      }
+    }
+  ],
+  "current": [
+    {
+      "id": "current-1",
+      "values": {
+        "fictional-duct-pressure": "0"
+      }
+    },
+    {
+      "id": "current-2",
+      "values": {
+        "fictional-duct-pressure": "5"
+      }
+    },
+    {
+      "id": "current-3",
+      "values": {
+        "fictional-duct-pressure": "10"
+      }
+    },
+    {
+      "id": "current-4",
+      "values": {
+        "fictional-duct-pressure": "20"
+      }
+    },
+    {
+      "id": "current-2",
+      "values": {
+        "fictional-duct-pressure": "12"
+      }
+    }
+  ]
+}
