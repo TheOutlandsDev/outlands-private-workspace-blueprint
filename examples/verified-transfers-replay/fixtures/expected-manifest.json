@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "format": "opaque-data-handoff-v1",
+  "inventory": [
+    {
+      "path": "bin/duct-check.py",
+      "size": 72,
+      "sha256": "20c9bba56400a10feb408b92a1c8f2348c7e1d07bd55c3ce2adece4a0c4caf23"
+    },
+    {
+      "path": "docs/notes.txt",
+      "size": 32,
+      "sha256": "07cffc121147e0aba97bb800f313017709a98d48ce5d9326bd68ea1c9fe79914"
+    },
+    {
+      "path": "logs/previous.txt",
+      "size": 27,
+      "sha256": "382fb9476825e5d2575fffb6cc85a0e2642c8bdb6c0ef5d3071a486cf34661da"
+    }
+  ]
+}
