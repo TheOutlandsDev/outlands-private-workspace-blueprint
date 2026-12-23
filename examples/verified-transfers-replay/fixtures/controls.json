@@ -1,0 +1,6 @@
+{
+  "tampered_path": "logs/previous.txt",
+  "tampered_bytes": "Fictional previous Reading\n",
+  "occupied_path": "keep.txt",
+  "occupied_bytes": "Fictional existing file. Preserve this byte for byte.\n"
+}

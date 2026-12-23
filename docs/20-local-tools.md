@@ -113,6 +113,9 @@ checks whether a fictional release is ready for manual review, and verifies bloc
 The [Release Preflight replay](../examples/release-preflight-replay/README.md)
 plans a fictional update and checks launcher metadata, a changed candidate, and an unlisted launcher target.
 
+The [Verified Transfers backup and restore replay](../examples/verified-transfers-replay/README.md)
+restores fictional release files from a pinned backup and checks corrupted bundles and occupied destinations.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:
