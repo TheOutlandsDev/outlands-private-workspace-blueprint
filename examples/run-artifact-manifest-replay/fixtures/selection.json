@@ -1,0 +1,11 @@
+{
+  "format": "outlands-run-artifact-selection-v1",
+  "run_id": "fictional-duct-run",
+  "artifacts": [
+    {"id": "duct-readings", "role": "input"},
+    {"id": "normalizer", "role": "code"},
+    {"id": "normalized", "role": "result"},
+    {"id": "summarizer", "role": "code"},
+    {"id": "result", "role": "result"}
+  ]
+}
