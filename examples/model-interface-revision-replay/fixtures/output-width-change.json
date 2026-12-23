@@ -1,0 +1,84 @@
+{
+  "format": "outlands-model-interface-revision-v1",
+  "baseline": {
+    "id": "fictional-fault-model",
+    "revision": 1,
+    "artifact_sha256": "af52015624087f45c9eaf7543a39a8542fcec7552aecaa097661ce21b14de3dd",
+    "preprocessing_sha256": "d2348023bbeb646230a1a9527b846cfe83f7833db3b400699439a6074debd877",
+    "symbols": [
+      {
+        "id": "batch",
+        "minimum": 1,
+        "maximum": 8
+      }
+    ],
+    "inputs": [
+      {
+        "id": "features",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          3
+        ],
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "id": "probabilities",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          3
+        ],
+        "required": true
+      }
+    ]
+  },
+  "candidate": {
+    "id": "fictional-fault-model",
+    "revision": 2,
+    "artifact_sha256": "a87e933f23d2dff51829731434a39d99e067622b60021ce08fa021e3180fb987",
+    "preprocessing_sha256": "d2348023bbeb646230a1a9527b846cfe83f7833db3b400699439a6074debd877",
+    "symbols": [
+      {
+        "id": "batch",
+        "minimum": 1,
+        "maximum": 8
+      }
+    ],
+    "inputs": [
+      {
+        "id": "diagnostics",
+        "dtype": "boolean",
+        "shape": [
+          "batch",
+          1
+        ],
+        "required": false
+      },
+      {
+        "id": "features",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          3
+        ],
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "id": "probabilities",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          4
+        ],
+        "required": true
+      }
+    ]
+  },
+  "baseline_sha256": "2f40104696c57df394e3806bf696da67609e5a1989b4857cf064ce0774ec28c1",
+  "candidate_sha256": "45eacd78845db0d8c8edfa4c191d7b00bdf91d6088ea1d83f00d1f269f62dc2b"
+}

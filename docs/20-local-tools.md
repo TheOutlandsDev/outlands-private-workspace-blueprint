@@ -63,6 +63,10 @@ checks whether fictional map declarations are equivalent, changed, or invalid be
 The [Probability Vector Contract Checker replay](../examples/probability-vector-contract-replay/README.md)
 checks exact sums and class coverage for fictional HVAC probability vectors.
 
+The [Model Interface Revision Checker replay](../examples/model-interface-revision-replay/README.md)
+compares fictional model declarations for an optional input and an output shape change,
+and checks that a stale revision pin is rejected before comparison.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:
