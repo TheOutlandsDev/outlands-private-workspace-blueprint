@@ -1,0 +1,53 @@
+{
+  "format": "outlands-feature-window-lineage-v1",
+  "observations": [
+    {
+      "id": "period-one-original",
+      "series": "fictional-duct-pressure",
+      "period": 1,
+      "revision": 1,
+      "available_at": 1,
+      "value": "12.5",
+      "sha256": "c0d2f06f32e2e1b2e2eebc24cea57855f3b9c722ea4ebfd7306a63cb4008ecef"
+    },
+    {
+      "id": "period-one-corrected",
+      "series": "fictional-duct-pressure",
+      "period": 1,
+      "revision": 2,
+      "available_at": 3,
+      "value": "12.75",
+      "sha256": "4e420ed4d228e7f542daf41be55463f85916f8d63a338dc5f8989bca1d7bcf4a"
+    },
+    {
+      "id": "period-two",
+      "series": "fictional-duct-pressure",
+      "period": 2,
+      "revision": 1,
+      "available_at": 2,
+      "value": "13.25",
+      "sha256": "4817eb4a686b21d2905f61d9de8ec6caee819de3d90f42740c2547e80f1fc7a7"
+    }
+  ],
+  "features": [
+    {
+      "id": "fictional-pressure-window",
+      "series": "fictional-duct-pressure",
+      "origin": 3,
+      "target": 4,
+      "step": 1,
+      "lag_points": 1,
+      "window_points": 2,
+      "contributors": [
+        {
+          "id": "period-one-original",
+          "sha256": "c0d2f06f32e2e1b2e2eebc24cea57855f3b9c722ea4ebfd7306a63cb4008ecef"
+        },
+        {
+          "id": "period-two",
+          "sha256": "4817eb4a686b21d2905f61d9de8ec6caee819de3d90f42740c2547e80f1fc7a7"
+        }
+      ]
+    }
+  ]
+}
