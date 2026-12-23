@@ -60,6 +60,8 @@ The [Fixed-Bin Reliability Reporter replay](../examples/fixed-bin-reliability-re
 checks exact per-bin gaps, a gap between bins, and an incomplete outcome record using the same fictional cohort.
 The [Calibration Map Contract Checker replay](../examples/calibration-map-contract-replay/README.md)
 checks whether fictional map declarations are equivalent, changed, or invalid before any application.
+The [Probability Vector Contract Checker replay](../examples/probability-vector-contract-replay/README.md)
+checks exact sums and class coverage for fictional HVAC probability vectors.
 
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
