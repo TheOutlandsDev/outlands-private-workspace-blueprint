@@ -92,6 +92,9 @@ checks fixed-bin counts, exact share differences, and withholding when a reading
 The [Regression Comparison Reporter replay](../examples/regression-comparison-replay/README.md)
 compares fictional test results with the same case contract and flags output regressions or contract changes.
 
+The [Evidence Completeness Checker replay](../examples/evidence-completeness-replay/README.md)
+checks required evidence roles and result bindings for a fictional test whose output mismatched its expectation.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:
