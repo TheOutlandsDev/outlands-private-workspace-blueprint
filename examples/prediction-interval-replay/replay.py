@@ -21,7 +21,7 @@ PINNED_FILES = {
     "LICENSE": (1071, "59e2d0804192a0babd2b1ea9b00162bf12a8400f940717c0ecbbc186d6511614"),
     "ORIGINS.md": (1914, "841a4905148952c1031f77605870c906b78823a92f57d3b7d275adbe827373e2"),
 }
-CASES = ("inclusive-endpoints", "outside-both-sides", "reversed-bounds")
+CASES = ("inclusive-endpoints", "outside-both-sides", "pending-outcome")
 
 
 def require(condition, message):
@@ -62,9 +62,9 @@ def stage_runtime(source, runtime):
         (runtime / name).write_bytes(data)
 
 
-def row_counts(accepted, rejected=0):
-    return dict(input_rows=accepted + rejected, accepted_records=accepted,
-                duplicate_rows=0, conflict_rows=0, rejected_rows=rejected)
+def row_counts(accepted):
+    return dict(input_rows=accepted, accepted_records=accepted,
+                duplicate_rows=0, conflict_rows=0, rejected_rows=0)
 
 
 def ratio(value):
@@ -82,7 +82,7 @@ def metrics(covered, below, above, mean_outside_distance):
 
 
 def expected_report(case, raw):
-    invalid = case == "reversed-bounds"
+    pending = case == "pending-outcome"
     issues = []
     totals = None
     horizons = []
@@ -96,21 +96,18 @@ def expected_report(case, raw):
             dict(horizon=3, metrics=metrics(0, 0, 1, 3)),
         ]
     else:
-        issues = [
-            dict(side="forecasts", row=1, code="INTERVAL_ORDER_INVALID"),
-            dict(side="outcomes", row=1, code="UNUSED_OUTCOME"),
-        ]
+        issues = [dict(side="forecasts", row=2, code="PENDING_OUTCOME")]
     return dict(
         format="outlands-interval-coverage-review-v1",
-        status="REVIEW_REQUIRED" if invalid else "PASS",
+        status="REVIEW_REQUIRED" if pending else "PASS",
         input_sha256=digest(raw),
-        counts=dict(forecasts=row_counts(1, rejected=1) if invalid else row_counts(2),
-                    outcomes=row_counts(2), resolved_pairs=1 if invalid else 2,
-                    missing_forecasts=0, pending_forecasts=0, unused_outcomes=int(invalid)),
+        counts=dict(forecasts=row_counts(2), outcomes=row_counts(2),
+                    resolved_pairs=1 if pending else 2, missing_forecasts=0,
+                    pending_forecasts=int(pending), unused_outcomes=0),
         issues=issues,
         metrics=totals,
         by_horizon=horizons,
-        cohort_complete=not invalid,
+        cohort_complete=not pending,
         calibration_verified=False,
         independent_coverage_guarantee=False,
         source_authority_verified=False,
