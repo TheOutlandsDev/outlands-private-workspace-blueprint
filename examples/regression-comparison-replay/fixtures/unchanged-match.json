@@ -1,0 +1,93 @@
+{
+  "format": "outlands-regression-comparison-v1",
+  "baseline": {
+    "cases": [
+      {
+        "id": "fictional-pressure-check",
+        "revision": 1,
+        "definition_sha256": "fdf9bb22ab1c2cb8c3d24e6876d406f3d90e70f82f163ceebd8f3c78b0bcbedb",
+        "input_sha256": "7e2804ff0a96bac0226542e067edf8ccdf9fb8861f22d4d5d2145bb094dc3702",
+        "expectation_sha256": "48f13ad0a15b62b65ad98971a114cf119dc67fb173caa7bf7f3381d3dae2beef"
+      }
+    ],
+    "expectations": [
+      {
+        "id": "pressure-expectation",
+        "case": "fictional-pressure-check",
+        "case_revision": 1,
+        "case_sha256": "6983bf3ec1c08c6b5100e465699ea8bf8f30dd60c2738cd146c47ca19b0c3da6",
+        "expected_exit": 0,
+        "stdout_sha256": "e94113abb9573e21950788497c4d0e6723f9163f84f17ebd0bf7009d0acc92b1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "run": {
+      "id": "baseline-run",
+      "revision": 1,
+      "subject_sha256": "acf4cf268258aa4fd01fbaffdf3b02f4f5546cf1065b342b35e479d202177be4",
+      "cases_sha256": "c8e908666688115af704f0befc3e0aadd4f897a9d5b8e56826a3ec78051ba7b7",
+      "expectations_sha256": "d1c37f732c551f420d315b010de016ca77b4a7ebef919ba086625b41266176b1"
+    },
+    "results": [
+      {
+        "id": "baseline-result",
+        "run": "baseline-run",
+        "run_revision": 1,
+        "run_sha256": "83b197c824162a7613e01287a4176bd58d57da30fbc0e48f6b46e8b4b314c99c",
+        "case": "fictional-pressure-check",
+        "case_revision": 1,
+        "case_sha256": "6983bf3ec1c08c6b5100e465699ea8bf8f30dd60c2738cd146c47ca19b0c3da6",
+        "state": "completed",
+        "observed_exit": 0,
+        "stdout_sha256": "e94113abb9573e21950788497c4d0e6723f9163f84f17ebd0bf7009d0acc92b1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_complete": true
+      }
+    ]
+  },
+  "candidate": {
+    "cases": [
+      {
+        "id": "fictional-pressure-check",
+        "revision": 1,
+        "definition_sha256": "fdf9bb22ab1c2cb8c3d24e6876d406f3d90e70f82f163ceebd8f3c78b0bcbedb",
+        "input_sha256": "7e2804ff0a96bac0226542e067edf8ccdf9fb8861f22d4d5d2145bb094dc3702",
+        "expectation_sha256": "48f13ad0a15b62b65ad98971a114cf119dc67fb173caa7bf7f3381d3dae2beef"
+      }
+    ],
+    "expectations": [
+      {
+        "id": "pressure-expectation",
+        "case": "fictional-pressure-check",
+        "case_revision": 1,
+        "case_sha256": "6983bf3ec1c08c6b5100e465699ea8bf8f30dd60c2738cd146c47ca19b0c3da6",
+        "expected_exit": 0,
+        "stdout_sha256": "e94113abb9573e21950788497c4d0e6723f9163f84f17ebd0bf7009d0acc92b1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "run": {
+      "id": "candidate-run",
+      "revision": 1,
+      "subject_sha256": "d93f56a58c0ab9f021556d3979aeb2c368b6c942036e9dc2dfd6a996bb26be80",
+      "cases_sha256": "c8e908666688115af704f0befc3e0aadd4f897a9d5b8e56826a3ec78051ba7b7",
+      "expectations_sha256": "d1c37f732c551f420d315b010de016ca77b4a7ebef919ba086625b41266176b1"
+    },
+    "results": [
+      {
+        "id": "candidate-result",
+        "run": "candidate-run",
+        "run_revision": 1,
+        "run_sha256": "3f681e3bb3efef26a0f1736a31206550c7854d2d41781bc39a37f55d448937d3",
+        "case": "fictional-pressure-check",
+        "case_revision": 1,
+        "case_sha256": "6983bf3ec1c08c6b5100e465699ea8bf8f30dd60c2738cd146c47ca19b0c3da6",
+        "state": "completed",
+        "observed_exit": 0,
+        "stdout_sha256": "e94113abb9573e21950788497c4d0e6723f9163f84f17ebd0bf7009d0acc92b1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_complete": true
+      }
+    ]
+  }
+}
