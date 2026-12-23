@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "duct-readings": "point,pressure_pa\nreed,12\nfinch,18\n",
+    "normalized": "12\n18\n",
+    "normalizer": "Fictional recipe marker: keep the readings in pascals.\n",
+    "result": "mean_pressure_pa=15\n",
+    "summarizer": "Fictional recipe marker: report the mean in pascals.\n"
+  },
+  "changed_result": "mean_pressure_pa=16\n"
+}
