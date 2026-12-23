@@ -50,6 +50,8 @@ The [Annotation Agreement Reporter replay](../examples/annotation-agreement-repl
 checks label agreement, missing reviews, and stale item references with fictional annotations.
 The [Dataset Partition Integrity Checker replay](../examples/dataset-partition-integrity-replay/README.md)
 checks fictional equipment groups across splits and reports repeated declared hashes with conflicting labels.
+The [Training Selection Contract Checker replay](../examples/training-selection-replay/README.md)
+checks a fictional training selection against a current approval, an explicit exclusion, and a stale approval.
 
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
