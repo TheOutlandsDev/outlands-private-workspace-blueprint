@@ -27,6 +27,8 @@ The [Public Release Audit](https://github.com/TheOutlandsDev/outlands-public-too
 
 Run the [Public Release Audit replay](../examples/public-release-audit-replay/README.md) offline to see a clean fictional export, a private-marker finding, and drift against a reviewed manifest.
 
+The [Hash Journal replay](../examples/hash-journal-replay/README.md) shows how separately retained heads and counts detect edits and missing records in a fictional review journal.
+
 ## Report what was proved
 
 State the exact published paths and commit. Separate syntax checks, fictional demo behavior, native deployment, access denial, physical-device use, and restore acceptance. If a check was blocked or not run, leave it that way. A useful public example can be honest about those limits.
