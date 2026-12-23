@@ -101,6 +101,9 @@ checks planned, completed, and matched counts for a fictional run with missing o
 The [Run Provenance Checker replay](../examples/run-provenance-replay/README.md)
 checks fictional run artifact hashes and producer order with a changed result and a forward reference.
 
+The [Approval Scope Checker replay](../examples/approval-scope-replay/README.md)
+checks fictional review coverage at an exact revocation point and rejects a grant for a prior artifact revision.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:

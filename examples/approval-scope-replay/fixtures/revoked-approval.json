@@ -1,0 +1,57 @@
+{
+  "as_of": 30,
+  "events": [
+    {
+      "action": "approve",
+      "at": 10,
+      "grant": null,
+      "id": "grant-quality",
+      "item": "fictional-duct-release",
+      "item_revision": 2,
+      "item_sha256": "446f60d2168fdc48a0e946b9db7cd67594cad1c3fc97cffc3195f9dbf4e89b6b",
+      "policy_sha256": "d59d3cb246bcc788de7473545b9da39ec2b74e424aa0229302d519fd863ddec6",
+      "reviewer": "fictional-reviewer-one",
+      "role": "quality"
+    },
+    {
+      "action": "approve",
+      "at": 12,
+      "grant": null,
+      "id": "grant-release",
+      "item": "fictional-duct-release",
+      "item_revision": 2,
+      "item_sha256": "446f60d2168fdc48a0e946b9db7cd67594cad1c3fc97cffc3195f9dbf4e89b6b",
+      "policy_sha256": "d59d3cb246bcc788de7473545b9da39ec2b74e424aa0229302d519fd863ddec6",
+      "reviewer": "fictional-reviewer-two",
+      "role": "release"
+    },
+    {
+      "action": "revoke",
+      "at": 30,
+      "grant": "grant-release",
+      "id": "revoke-release",
+      "item": "fictional-duct-release",
+      "item_revision": 2,
+      "item_sha256": "446f60d2168fdc48a0e946b9db7cd67594cad1c3fc97cffc3195f9dbf4e89b6b",
+      "policy_sha256": "d59d3cb246bcc788de7473545b9da39ec2b74e424aa0229302d519fd863ddec6",
+      "reviewer": "fictional-reviewer-two",
+      "role": "release"
+    }
+  ],
+  "format": "outlands-approval-scope-v1",
+  "items": [
+    {
+      "artifact_sha256": "706261693316335b0bfddd783f2a8da850a202c8eb82d2819a65f90429ba61bb",
+      "id": "fictional-duct-release",
+      "revision": 2
+    }
+  ],
+  "policy": {
+    "id": "fictional-release-policy",
+    "required_roles": [
+      "quality",
+      "release"
+    ],
+    "revision": 1
+  }
+}
