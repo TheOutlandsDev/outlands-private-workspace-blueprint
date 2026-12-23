@@ -1,0 +1,11 @@
+{
+  "action": "restart",
+  "backup_verified": true,
+  "cooldown_remaining_seconds": 0,
+  "maximum_age_seconds": 300,
+  "observation_age_seconds": 300,
+  "players": 0,
+  "previous_attempt": "completed",
+  "state": "running",
+  "target_verified": true
+}
