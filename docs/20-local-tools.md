@@ -56,6 +56,8 @@ The [Annotation Export Handoff Checker replay](../examples/annotation-export-han
 checks fictional annotation approvals, expected label counts, and category mappings before manual export review.
 The [Binary Probability Error Calculator replay](../examples/binary-probability-error-replay/README.md)
 checks exact squared-probability error, incomplete outcomes, and a stale prediction using fictional HVAC cases.
+The [Fixed-Bin Reliability Reporter replay](../examples/fixed-bin-reliability-replay/README.md)
+checks exact per-bin gaps, a gap between bins, and an incomplete outcome record using the same fictional cohort.
 
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
