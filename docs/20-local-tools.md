@@ -67,6 +67,9 @@ The [Model Interface Revision Checker replay](../examples/model-interface-revisi
 compares fictional model declarations for an optional input and an output shape change,
 and checks that a stale revision pin is rejected before comparison.
 
+The [Inference Receipt Reconciler replay](../examples/inference-receipt-replay/README.md)
+checks a fictional fallback success, a missing fallback receipt, and a final output hash mismatch.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:

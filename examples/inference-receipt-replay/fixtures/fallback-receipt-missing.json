@@ -1,0 +1,118 @@
+{
+  "format": "outlands-inference-receipts-v1",
+  "models": [
+    {
+      "id": "fictional-hvac-primary",
+      "revision": 1,
+      "tasks": [
+        "classify-fault"
+      ],
+      "input_types": [
+        "sensor-summary"
+      ],
+      "output_types": [
+        "fault-label"
+      ],
+      "max_input_units": 320,
+      "max_output_units": 32,
+      "context_units": 400
+    },
+    {
+      "id": "fictional-hvac-reserve",
+      "revision": 2,
+      "tasks": [
+        "classify-fault"
+      ],
+      "input_types": [
+        "sensor-summary"
+      ],
+      "output_types": [
+        "fault-label"
+      ],
+      "max_input_units": 200,
+      "max_output_units": 20,
+      "context_units": 240
+    }
+  ],
+  "request": {
+    "id": "fictional-hvac-request",
+    "revision": 1,
+    "task": "classify-fault",
+    "input_type": "sensor-summary",
+    "output_type": "fault-label",
+    "input_sha256": "198c99336be8e408d31b46786bd410480e9a35d1f67a7cb8cd1fe40837113b1a",
+    "prompt_sha256": "9e38419f605062dfc1f521b659bee0ceea47101b0662a94d19c9480fa0ba069e",
+    "input_units": 72,
+    "output_budget": 12
+  },
+  "policy": {
+    "id": "fictional-hvac-policy",
+    "revision": 1,
+    "allowed_models": [
+      "fictional-hvac-primary",
+      "fictional-hvac-reserve"
+    ],
+    "allowed_tasks": [
+      "classify-fault"
+    ],
+    "allowed_input_types": [
+      "sensor-summary"
+    ],
+    "allowed_output_types": [
+      "fault-label"
+    ],
+    "max_input_units": 240,
+    "max_output_units": 16,
+    "max_total_units": 256
+  },
+  "chain": {
+    "id": "fictional-hvac-fallback",
+    "revision": 1,
+    "request_sha256": "4ca397545b21d49fe7a0bbd6e60db2d1d1be6875ba67d7909078951b7a504a2e",
+    "policy_sha256": "9514b96a7727697078b60b9b6fd312f64f465702b44a81a63f6e129f23821b72",
+    "start": "primary-step",
+    "maximum_attempts": 2,
+    "steps": [
+      {
+        "id": "primary-step",
+        "model": "fictional-hvac-primary",
+        "model_revision": 1,
+        "model_sha256": "67dafe7d0e2bd7ffc192723f6ff21be4faa7bbaf9d2fc4faf55fd3eba96c148b",
+        "next_step": "reserve-step",
+        "on_failures": [
+          "timeout"
+        ]
+      },
+      {
+        "id": "reserve-step",
+        "model": "fictional-hvac-reserve",
+        "model_revision": 2,
+        "model_sha256": "926b2dbe8fd52a3d7c040a4473017d75b724f9a54e78fb232ffd003ca87297c2",
+        "next_step": null,
+        "on_failures": []
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "id": "attempt-primary",
+      "ordinal": 1,
+      "step": "primary-step",
+      "model": "fictional-hvac-primary",
+      "model_revision": 1,
+      "model_sha256": "67dafe7d0e2bd7ffc192723f6ff21be4faa7bbaf9d2fc4faf55fd3eba96c148b",
+      "request_sha256": "4ca397545b21d49fe7a0bbd6e60db2d1d1be6875ba67d7909078951b7a504a2e",
+      "plan_sha256": "51d5b887b35e7ac53d2b5885183a7200b85d24a609156fe79b6f249896042023",
+      "status": "failed",
+      "failure_class": "timeout",
+      "output_sha256": null,
+      "output_units": null
+    }
+  ],
+  "result": {
+    "status": "unknown",
+    "attempts": 1,
+    "final_attempt": "attempt-primary",
+    "output_sha256": null
+  }
+}
