@@ -73,6 +73,9 @@ checks a fictional fallback success, a missing fallback receipt, and a final out
 The [Feature Window Lineage Checker replay](../examples/feature-window-lineage-replay/README.md)
 checks an on-time fictional observation window and withholds lineage for a late reading or a stale revision.
 
+The [Rolling-Origin Backtest Planner replay](../examples/rolling-origin-backtest-replay/README.md)
+compares expanding and capped training windows and checks that a short grid produces no partial fold.
+
 Start with the service's public schema and a static documentation page. A resource-pool API and a Python-service template can share a consistent navigation style without sharing credentials or execution privileges. Keep local-only tools labeled as local; a loopback URL on a phone targets the phone.
 
 This minimal OpenAPI example documents a read-only health response. It is an example contract, not a running server:

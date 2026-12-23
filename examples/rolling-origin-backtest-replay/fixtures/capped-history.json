@@ -1,0 +1,19 @@
+{
+  "format": "outlands-rolling-origin-plan-v1",
+  "series": "fictional-duct-pressure",
+  "grid": {
+    "start": 0,
+    "end": 10,
+    "step": 1
+  },
+  "training": {
+    "min_points": 3,
+    "max_points": 3,
+    "gap_points": 1
+  },
+  "horizons": [
+    3,
+    1
+  ],
+  "stride": 2
+}
