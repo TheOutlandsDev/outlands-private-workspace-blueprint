@@ -1,0 +1,8 @@
+{
+  "clean": {
+    "docs/overview.txt": "Fictional duct-pressure release example.\n",
+    "examples/reading.txt": "average_pa=15\n"
+  },
+  "marked_line": "Fictional-Release-Marker-Cedar\n",
+  "drifted_reading": "average_pa=16\n"
+}
