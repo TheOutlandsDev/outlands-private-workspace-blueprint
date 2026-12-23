@@ -1,0 +1,59 @@
+{
+  "format": "outlands-forecast-errors-v1",
+  "forecasts": [
+    {
+      "id": "forecast-four",
+      "revision": 1,
+      "series": "fictional-duct-pressure",
+      "origin": 3,
+      "target": 4,
+      "predicted": "14"
+    },
+    {
+      "id": "forecast-six",
+      "revision": 1,
+      "series": "fictional-duct-pressure",
+      "origin": 5,
+      "target": 6,
+      "predicted": "11"
+    },
+    {
+      "id": "forecast-ten",
+      "revision": 1,
+      "series": "fictional-duct-pressure",
+      "origin": 7,
+      "target": 10,
+      "predicted": "16"
+    },
+    {
+      "id": "forecast-four",
+      "revision": 1,
+      "series": "fictional-duct-pressure",
+      "origin": 3,
+      "target": 4,
+      "predicted": "14"
+    }
+  ],
+  "outcomes": [
+    {
+      "series": "fictional-duct-pressure",
+      "period": 4,
+      "value": "12"
+    },
+    {
+      "series": "fictional-duct-pressure",
+      "period": 6,
+      "value": "13"
+    },
+    {
+      "series": "fictional-duct-pressure",
+      "period": 10,
+      "value": "15"
+    },
+    {
+      "series": "fictional-duct-pressure",
+      "period": 6,
+      "value": "18"
+    }
+  ]
+}
