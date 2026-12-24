@@ -61,5 +61,6 @@ The [Windows Event Timeline Inspector replay](../examples/windows-event-timeline
 
 The [Service Reliability & Incident Workbench replay](../examples/service-reliability-incident-workbench-replay/README.md) checks availability accounting, recovery based on distinct observations, and revision-bound evidence export using fictional inputs and disposable SQLite.
 The [Offline Backup & Recovery Workbench replay](../examples/backup-recovery-workbench-replay/README.md) verifies snapshot hashes, restores a copy without the original index, and refuses an incorrect manifest hash using disposable SQLite.
+The [Offline Data Import & Migration Workbench replay](../examples/import-migration-workbench-replay/README.md) verifies normalized SQLite rows and source provenance, rejects exact repeats, and blocks imports with conflicting keys.
 
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
