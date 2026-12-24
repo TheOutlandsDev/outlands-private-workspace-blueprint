@@ -27,4 +27,6 @@ The [Recovery Readiness Planner replay](../examples/recovery-readiness-replay/RE
 
 The [Incident Timeline Checker replay](../examples/incident-timeline-replay/README.md) follows a fictional incident through resolution, a reopen at the cutoff, and an invalid transition.
 
+The [Alert Correlation Planner replay](../examples/alert-correlation-replay/README.md) checks fixed-window grouping, component and key isolation, and stale component bindings with fictional alerts.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
