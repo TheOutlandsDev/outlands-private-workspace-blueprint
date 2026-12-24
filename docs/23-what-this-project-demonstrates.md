@@ -57,4 +57,6 @@ The [Crash Telemetry Report replay](../examples/crash-telemetry-report-replay/RE
 
 The [Windows Hardware Event Payload Parser replay](../examples/windows-hardware-event-payload-parser-replay/README.md) checks event classification, input order, message cleanup, and malformed JSON handling on fictional saved records.
 
+The [Windows Event Timeline Inspector replay](../examples/windows-event-timeline-inspector-replay/README.md) checks chronological ordering at the exact gap threshold, same-export record identity findings, and privacy in verified JSON and HTML reports.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "events": [
+    {"provider": "Fictional.Sensor", "channel": "Fictional/System", "computer": "FictionalIdentityComputer", "event_id": 100, "record_id": 61, "time_created": "2042-07-01T12:00:00Z"},
+    {"provider": "Fictional.Sensor", "channel": "Fictional/System", "computer": "FictionalIdentityComputer", "event_id": 100, "record_id": 61, "time_created": "2042-07-01T12:00:00Z"},
+    {"provider": "Fictional.Sensor", "channel": "Fictional/System", "computer": "FictionalIdentityComputer", "event_id": 101, "record_id": 61, "time_created": "2042-07-01T12:00:00Z"}
+  ]
+}

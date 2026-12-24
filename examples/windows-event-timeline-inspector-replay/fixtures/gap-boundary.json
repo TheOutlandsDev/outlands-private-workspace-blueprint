@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "events": [
+    {"provider": "Fictional.Sensor", "channel": "Fictional/System", "event_id": 100, "record_id": 52, "level": 4, "time_created": "2042-07-01T12:05:00.1234567Z"},
+    {"provider": "Fictional.Sensor", "channel": "Fictional/System", "event_id": 100, "record_id": 51, "level": 4, "time_created": "2042-07-01T08:00:00.1234567-04:00"}
+  ]
+}

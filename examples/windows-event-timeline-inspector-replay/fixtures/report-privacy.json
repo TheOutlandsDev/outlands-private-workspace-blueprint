@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "provider": "Fictional.Provider<detail>",
+      "channel": "Fictional/Diagnostic",
+      "computer": "FictionalComputerCanary",
+      "event_id": 301,
+      "record_id": 24,
+      "time_created": "2042-07-01T12:00:00.0000001Z",
+      "message": "FictionalMessageCanary",
+      "event_data": {"value": "FictionalPayloadCanary"},
+      "security": {"value": "FictionalSecurityCanary"}
+    }
+  ]
+}
