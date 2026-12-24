@@ -1,0 +1,6 @@
+[
+  {"second": 0, "snapshot_age_seconds": 20, "package_celsius": 86},
+  {"second": 1, "snapshot_age_seconds": 20, "package_celsius": 87},
+  {"second": 2, "snapshot_age_seconds": 20, "package_celsius": 88},
+  {"second": 3, "snapshot_age_seconds": 20, "package_celsius": 46}
+]
