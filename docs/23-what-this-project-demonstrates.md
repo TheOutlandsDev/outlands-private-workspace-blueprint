@@ -21,4 +21,6 @@ The blueprint teaches how to build and explain a private application workspace. 
 
 Standalone public utilities live in [OUTLANDS Public Tools](https://github.com/TheOutlandsDev/outlands-public-tools). Relevant examples include the [Public Release Audit](https://github.com/TheOutlandsDev/outlands-public-tools/tree/main/tools/public-release-audit), [Hash Journal](https://github.com/TheOutlandsDev/outlands-public-tools/tree/main/tools/hash-journal), and [Server Maintenance Planner](https://github.com/TheOutlandsDev/outlands-public-tools/tree/main/tools/server-maintenance). Each has its own README and limits. Linking to a tool does not run it against a server or qualify it for a new environment.
 
+The [Server Maintenance Planner replay](../examples/server-maintenance-replay/README.md) checks a fictional restart plan at the observation age limit, one second beyond it, and with an unverified backup.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
