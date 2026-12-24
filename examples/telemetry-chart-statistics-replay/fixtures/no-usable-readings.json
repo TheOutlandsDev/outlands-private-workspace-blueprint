@@ -1,0 +1,10 @@
+{
+  "series": {
+    "unavailable": [
+      null,
+      "NaN",
+      "Infinity",
+      "-Infinity"
+    ]
+  }
+}
