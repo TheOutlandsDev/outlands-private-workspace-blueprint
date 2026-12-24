@@ -1,0 +1,28 @@
+{
+  "actor": "fictional_operator",
+  "reason": "Fictional availability replay",
+  "case": {
+    "case_id": "cedar_coverage",
+    "title": "Fictional Cedar availability",
+    "policy": {"maximum_age_seconds": 100, "maximum_gap_seconds": 100, "clean_samples": 2},
+    "services": [{"id": "cedar", "label": "Fictional Cedar", "expected_state": "online", "signals": ["runtime"]}],
+    "maintenance": [{
+      "id": "cedar_window", "service_id": "cedar", "start": "2042-07-01T12:00:55Z",
+      "end": "2042-07-01T12:01:15Z", "reason": "Fictional maintenance"
+    }]
+  },
+  "snapshots": [
+    {"id": "coverage_initial", "at": "2042-07-01T12:00:00Z", "services": [
+      {"service_id": "cedar", "signals": [
+        {"id": "runtime", "state": "healthy", "observed_at": "2042-07-01T12:00:00Z", "note": "Fictional healthy sample"}
+      ]}
+    ]},
+    {"id": "coverage_down", "at": "2042-07-01T12:00:30Z", "services": [
+      {"service_id": "cedar", "signals": [
+        {"id": "runtime", "state": "down", "observed_at": "2042-07-01T12:00:30Z", "note": "Fictional failure sample"}
+      ]}
+    ]},
+    {"id": "coverage_missing", "at": "2042-07-01T12:00:55Z", "services": []},
+    {"id": "coverage_end", "at": "2042-07-01T12:01:40Z", "services": []}
+  ]
+}

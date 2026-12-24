@@ -1,0 +1,9 @@
+{
+  "id": "recovery_distinct",
+  "at": "2042-07-01T12:00:03Z",
+  "services": [
+    {"service_id": "cedar", "signals": [
+      {"id": "runtime", "state": "healthy", "observed_at": "2042-07-01T12:00:03Z", "note": "Fictional distinct clean sample"}
+    ]}
+  ]
+}
