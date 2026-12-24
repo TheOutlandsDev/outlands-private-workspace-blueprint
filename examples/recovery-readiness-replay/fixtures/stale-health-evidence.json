@@ -1,0 +1,88 @@
+{
+  "as_of": 100,
+  "checks": [
+    {
+      "id": "check-component-health",
+      "incident": "fictional-restart-incident",
+      "incident_revision": 2,
+      "incident_sha256": "cea78999761a94fc25cfacdf645af9510de7234624fdd797082836f30029b7a7",
+      "revision": 1,
+      "role": "component-health"
+    },
+    {
+      "id": "check-incident-resolution",
+      "incident": "fictional-restart-incident",
+      "incident_revision": 2,
+      "incident_sha256": "cea78999761a94fc25cfacdf645af9510de7234624fdd797082836f30029b7a7",
+      "revision": 1,
+      "role": "incident-resolution"
+    },
+    {
+      "id": "check-restore-drill",
+      "incident": "fictional-restart-incident",
+      "incident_revision": 2,
+      "incident_sha256": "cea78999761a94fc25cfacdf645af9510de7234624fdd797082836f30029b7a7",
+      "revision": 1,
+      "role": "restore-drill"
+    }
+  ],
+  "components": [
+    {
+      "id": "fictional-game-service",
+      "maximum_age": 60,
+      "revision": 1
+    }
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "be5b8be8a27b513f2925e938d4bcbe6ed82d185c67bd82f1af7727bf8483466b",
+      "check": "check-component-health",
+      "check_revision": 1,
+      "check_sha256": "441e30a82bf5860113efe7f910bf56b9a70782775196d50af3a8b372fe0642fa",
+      "id": "evidence-component-health",
+      "observed_at": 39,
+      "outcome": "pass",
+      "policy_sha256": "ce7cff8a6f2184abba5bd57533a59f1967876b2de2c1f5e866d76d78d77d925c"
+    },
+    {
+      "artifact_sha256": "abdc4336d2d9b93a0290daba692722bb072e16918fcb96580089e458057b360a",
+      "check": "check-incident-resolution",
+      "check_revision": 1,
+      "check_sha256": "064e7ef8399c09059243229bbd8ed78602c7c7b2efd8fa6f8beafc57ba8a1725",
+      "id": "evidence-incident-resolution",
+      "observed_at": 88,
+      "outcome": "pass",
+      "policy_sha256": "ce7cff8a6f2184abba5bd57533a59f1967876b2de2c1f5e866d76d78d77d925c"
+    },
+    {
+      "artifact_sha256": "a5029dab305d2a5a035dd1909a2b82217ec9b71f98bd38a257c941701cd48f90",
+      "check": "check-restore-drill",
+      "check_revision": 1,
+      "check_sha256": "cc89a784bdca7b243583a08355613d622dc97bfc7e428dd66f7b61c043928216",
+      "id": "evidence-restore-drill",
+      "observed_at": 95,
+      "outcome": "pass",
+      "policy_sha256": "ce7cff8a6f2184abba5bd57533a59f1967876b2de2c1f5e866d76d78d77d925c"
+    }
+  ],
+  "format": "outlands-recovery-readiness-v1",
+  "incidents": [
+    {
+      "component": "fictional-game-service",
+      "component_revision": 1,
+      "component_sha256": "56fa9bb289817049158eb94be28945764275f04c0f491db4f1bfcbf339cecdd4",
+      "id": "fictional-restart-incident",
+      "revision": 2
+    }
+  ],
+  "policy": {
+    "id": "fictional-recovery-policy",
+    "maximum_evidence_age": 60,
+    "required_roles": [
+      "component-health",
+      "incident-resolution",
+      "restore-drill"
+    ],
+    "revision": 1
+  }
+}

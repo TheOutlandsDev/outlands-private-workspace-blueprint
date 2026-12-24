@@ -23,4 +23,6 @@ Standalone public utilities live in [OUTLANDS Public Tools](https://github.com/T
 
 The [Server Maintenance Planner replay](../examples/server-maintenance-replay/README.md) checks a fictional restart plan at the observation age limit, one second beyond it, and with an unverified backup.
 
+The [Recovery Readiness Planner replay](../examples/recovery-readiness-replay/README.md) checks whether a fictional incident has fresh evidence for manual recovery review. It shows separate outcomes for stale health evidence and missing restore evidence.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
