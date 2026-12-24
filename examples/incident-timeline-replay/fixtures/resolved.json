@@ -1,0 +1,49 @@
+{
+  "format": "outlands-incident-timeline-v1",
+  "components": [
+    {
+      "id": "fictional-lantern-service",
+      "revision": 1,
+      "maximum_age": 60
+    }
+  ],
+  "incidents": [
+    {
+      "id": "fictional-lantern-incident",
+      "revision": 2,
+      "component": "fictional-lantern-service",
+      "component_revision": 1,
+      "component_sha256": "244bd11f5c3037628143b9ab12e3f04c979d9b4ed4e3c9b140b6fe8b33788a59"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-1",
+      "incident": "fictional-lantern-incident",
+      "incident_revision": 2,
+      "incident_sha256": "15d7c25295c5373a0b4ed595a1532a317db9fc62f453d5fa66590b955d535453",
+      "ordinal": 1,
+      "at": 10,
+      "action": "open"
+    },
+    {
+      "id": "event-2",
+      "incident": "fictional-lantern-incident",
+      "incident_revision": 2,
+      "incident_sha256": "15d7c25295c5373a0b4ed595a1532a317db9fc62f453d5fa66590b955d535453",
+      "ordinal": 2,
+      "at": 15,
+      "action": "acknowledge"
+    },
+    {
+      "id": "event-3",
+      "incident": "fictional-lantern-incident",
+      "incident_revision": 2,
+      "incident_sha256": "15d7c25295c5373a0b4ed595a1532a317db9fc62f453d5fa66590b955d535453",
+      "ordinal": 3,
+      "at": 20,
+      "action": "resolve"
+    }
+  ],
+  "as_of": 25
+}
