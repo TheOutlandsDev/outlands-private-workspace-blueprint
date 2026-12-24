@@ -1,0 +1,16 @@
+[
+  {
+    "pcie_replays": 0,
+    "event": {
+      "channel": "Fictional System",
+      "record_id": 1,
+      "category": "WHEA PCIe",
+      "severity": "critical",
+      "provider": "Fictional WHEA provider",
+      "event_id": 17,
+      "message": "Fictional corrected PCIe event."
+    }
+  },
+  {"pcie_replays": 0},
+  {"pcie_replays": 0}
+]
