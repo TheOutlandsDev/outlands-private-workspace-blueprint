@@ -29,4 +29,6 @@ The [Incident Timeline Checker replay](../examples/incident-timeline-replay/READ
 
 The [Alert Correlation Planner replay](../examples/alert-correlation-replay/README.md) checks fixed-window grouping, component and key isolation, and stale component bindings with fictional alerts.
 
+The [Component Health Snapshot Checker replay](../examples/component-health-snapshot-replay/README.md) checks a fictional health observation at the freshness limit, after the cutoff, and in maintenance.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).

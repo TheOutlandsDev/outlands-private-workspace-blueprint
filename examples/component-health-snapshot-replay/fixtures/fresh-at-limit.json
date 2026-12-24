@@ -1,0 +1,21 @@
+{
+  "format": "outlands-component-health-v1",
+  "as_of": 100,
+  "components": [
+    {
+      "id": "fictional-lantern",
+      "revision": 2,
+      "maximum_age": 60
+    }
+  ],
+  "observations": [
+    {
+      "id": "fictional-observation",
+      "component": "fictional-lantern",
+      "component_revision": 2,
+      "component_sha256": "f9ec884d3d49fe850b96e3e2ba455413aab4eac8d7bc4f1e08a5c0705c33c8d4",
+      "observed_at": 40,
+      "state": "healthy"
+    }
+  ]
+}
