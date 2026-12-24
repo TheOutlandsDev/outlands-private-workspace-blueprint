@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "administrator": true,
+  "status": "active",
+  "generated": "2042-06-08T12:00:20Z",
+  "sensors": [
+    {
+      "identifier": "fictional-cpu-one",
+      "hardware": "Demo CPU",
+      "name": "Package",
+      "sensor_type": "Temperature",
+      "value": 42
+    },
+    {
+      "identifier": "fictional-cpu-two",
+      "hardware": "Demo CPU",
+      "name": "Core 1",
+      "sensor_type": "Temperature",
+      "value": 48
+    },
+    {
+      "identifier": "fictional-gpu",
+      "hardware": "Demo GPU",
+      "name": "Junction",
+      "sensor_type": "Temperature",
+      "value": 55
+    },
+    {
+      "identifier": "fictional-fan",
+      "hardware": "Demo Enclosure",
+      "name": "Fan",
+      "sensor_type": "Fan",
+      "value": 1200
+    }
+  ]
+}
