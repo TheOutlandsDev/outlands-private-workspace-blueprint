@@ -43,4 +43,6 @@ The [Telemetry Alert Evaluator replay](../examples/telemetry-alert-evaluator-rep
 
 The [SQLite Telemetry Store replay](../examples/sqlite-telemetry-store-replay/README.md) checks fictional snapshot persistence, unclean-session detection, and the exact retention cutoff in disposable databases.
 
+The [Telemetry Chart Statistics replay](../examples/telemetry-chart-statistics-replay/README.md) checks a fictional telemetry summary, an unavailable series, and chart axis headroom.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
