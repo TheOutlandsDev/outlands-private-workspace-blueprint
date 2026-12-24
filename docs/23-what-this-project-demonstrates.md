@@ -63,5 +63,6 @@ The [Service Reliability & Incident Workbench replay](../examples/service-reliab
 The [Offline Backup & Recovery Workbench replay](../examples/backup-recovery-workbench-replay/README.md) verifies snapshot hashes, restores a copy without the original index, and refuses an incorrect manifest hash using disposable SQLite.
 The [Offline Data Import & Migration Workbench replay](../examples/import-migration-workbench-replay/README.md) verifies normalized SQLite rows and source provenance, rejects exact repeats, and blocks imports with conflicting keys.
 The [Offline Release & Update Workbench replay](../examples/release-update-workbench-replay/README.md) checks blocked plans, revision-bound approvals, private handoff manifests, and export refusal after revocation.
+The [Offline Test & Evidence Workbench replay](../examples/test-evidence-workbench-replay/README.md) verifies matching and mismatched checks, exact output evidence in SQLite, and refusal of a stale run plan before execution.
 
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
