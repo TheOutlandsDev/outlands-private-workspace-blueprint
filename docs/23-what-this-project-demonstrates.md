@@ -25,4 +25,6 @@ The [Server Maintenance Planner replay](../examples/server-maintenance-replay/RE
 
 The [Recovery Readiness Planner replay](../examples/recovery-readiness-replay/README.md) checks whether a fictional incident has fresh evidence for manual recovery review. It shows separate outcomes for stale health evidence and missing restore evidence.
 
+The [Incident Timeline Checker replay](../examples/incident-timeline-replay/README.md) follows a fictional incident through resolution, a reopen at the cutoff, and an invalid transition.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
