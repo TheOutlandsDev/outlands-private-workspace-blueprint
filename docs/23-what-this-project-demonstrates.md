@@ -41,4 +41,6 @@ The [Scheduled Task Preview replay](../examples/scheduled-task-preview-replay/RE
 
 The [Telemetry Alert Evaluator replay](../examples/telemetry-alert-evaluator-replay/README.md) checks fictional CPU readings at the sustain threshold, the repeat boundary, and recovery.
 
+The [SQLite Telemetry Store replay](../examples/sqlite-telemetry-store-replay/README.md) checks fictional snapshot persistence, unclean-session detection, and the exact retention cutoff in disposable databases.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
