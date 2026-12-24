@@ -1,0 +1,4 @@
+Bus Id : 00000000:db:00.0
+Replays Since Reset : 0
+Bus Id : 00000000:DA:00.0
+Replays Since Reset : 7

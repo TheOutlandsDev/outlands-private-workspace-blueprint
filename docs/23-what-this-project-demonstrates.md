@@ -49,4 +49,6 @@ The [Hardware Sensor Snapshot Validator replay](../examples/hardware-sensor-snap
 
 The [Sentinel thermal monitoring drill](../examples/sentinel-thermal-monitoring-drill/README.md) connects fictional sensor validation, sustained thermal alerts, and durable history in disposable SQLite.
 
+The [NVIDIA Telemetry Output Parser replay](../examples/nvidia-telemetry-output-parser-replay/README.md) checks PCIe counter matching, missing measurements, and invalid encoding in fictional saved GPU output.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
