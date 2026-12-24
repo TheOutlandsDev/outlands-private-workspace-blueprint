@@ -45,4 +45,6 @@ The [SQLite Telemetry Store replay](../examples/sqlite-telemetry-store-replay/RE
 
 The [Telemetry Chart Statistics replay](../examples/telemetry-chart-statistics-replay/README.md) checks a fictional telemetry summary, an unavailable series, and chart axis headroom.
 
+The [Hardware Sensor Snapshot Validator replay](../examples/hardware-sensor-snapshot-replay/README.md) checks the freshness limit and minimum CPU readings in fictional temperature snapshots.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
