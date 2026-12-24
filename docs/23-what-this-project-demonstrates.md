@@ -35,4 +35,6 @@ The [Service Availability Incident Tracker replay](../examples/service-availabil
 
 The [Server Runtime Incident Classifier replay](../examples/server-runtime-incident-replay/README.md) checks a fictional outage, a scheduled maintenance warning, and a mismatch in the expected runtime state.
 
+The [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md) checks fictional service intervals at the usage and time thresholds and shows how stale meter evidence affects the result.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).

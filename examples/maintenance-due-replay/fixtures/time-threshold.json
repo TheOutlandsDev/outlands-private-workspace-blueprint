@@ -1,0 +1,28 @@
+{
+  "format": "outlands-maintenance-due-v1",
+  "as_of": 120,
+  "maximum_meter_age": 10,
+  "meters": [
+    {
+      "id": "fictional-blower-meter",
+      "unit": "hours",
+      "usage_origin": "fictional-meter-lifetime",
+      "observed_at": 89,
+      "total_usage": 150,
+      "source_sha256": "4bd5b7930e0acbb9dd7aa15227aefdc7385039b090b2d3fad4d65ec619e71491"
+    }
+  ],
+  "plans": [
+    {
+      "id": "fictional-blower-service",
+      "asset_id": "fictional-blower",
+      "last_service_at": 20,
+      "time_interval": 100,
+      "meter_id": "fictional-blower-meter",
+      "meter_unit": "hours",
+      "usage_origin": "fictional-meter-lifetime",
+      "last_service_usage": 100,
+      "usage_interval": 50
+    }
+  ]
+}
