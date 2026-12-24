@@ -1,0 +1,7 @@
+{
+  "status": "armed",
+  "updated_at": "2042-06-08T12:02:55Z",
+  "maximum_temperature_c": 52,
+  "consecutive_high_samples": 0,
+  "consecutive_sensor_failures": 0
+}

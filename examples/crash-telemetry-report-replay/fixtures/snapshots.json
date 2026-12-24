@@ -1,0 +1,16 @@
+[
+  {
+    "id": 19,
+    "captured_at": "2042-06-08T12:00:00Z",
+    "payload": {
+      "overall_status": "warning",
+      "server_summary": {"healthy": 2, "down": 1},
+      "system": {"cpu_percent": 22, "memory_percent": 38, "uptime_seconds": 420},
+      "gpus": [
+        {"index": 0, "uuid": "GPU-FICTIONAL-ALDER", "name": "Fictional GPU Alder", "temperature_c": 43, "pcie_replays_since_reset": 0},
+        {"index": 1, "uuid": "GPU-FICTIONAL-BIRCH", "name": "Fictional GPU Birch", "temperature_c": 39}
+      ]
+    }
+  },
+  {"id": 3, "captured_at": "2042-06-08T12:02:00Z", "payload": {"overall_status": "different-lower-id"}}
+]

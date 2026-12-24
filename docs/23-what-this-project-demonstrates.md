@@ -53,4 +53,6 @@ The [NVIDIA Telemetry Output Parser replay](../examples/nvidia-telemetry-output-
 
 The [Hardware Event Diagnostic Assessor replay](../examples/hardware-event-diagnostic-assessor-replay/README.md) checks how fictional counter increases, hardware events, and unavailable readings change a recovery assessment.
 
+The [Crash Telemetry Report replay](../examples/crash-telemetry-report-replay/README.md) checks the latest row by ID, the sample freshness cutoff, and refusal of a fictional SQLite export with a WAL sidecar.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
