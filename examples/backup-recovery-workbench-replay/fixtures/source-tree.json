@@ -1,0 +1,10 @@
+{
+  "directories": ["cache", "data", "empty-dir", "notes"],
+  "files": {
+    "cache/transient.txt": "Fictional cached report\n",
+    "data/cedar.csv": "item,count\ncedar,7\n",
+    "empty.txt": "",
+    "notes/restore.txt": "Fictional backup drill\n"
+  },
+  "exclusions": ["cache"]
+}
