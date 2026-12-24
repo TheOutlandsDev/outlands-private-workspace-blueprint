@@ -33,4 +33,6 @@ The [Component Health Snapshot Checker replay](../examples/component-health-snap
 
 The [Service Availability Incident Tracker replay](../examples/service-availability-incident-replay/README.md) resumes a fictional incident from saved state, measures its duration, and rejects a repeated observation.
 
+The [Server Runtime Incident Classifier replay](../examples/server-runtime-incident-replay/README.md) checks a fictional outage, a scheduled maintenance warning, and a mismatch in the expected runtime state.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).

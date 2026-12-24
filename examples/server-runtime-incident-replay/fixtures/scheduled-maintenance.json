@@ -1,0 +1,13 @@
+{
+  "servers": [
+    {
+      "id": "fictional-lantern",
+      "name": "Lantern Demo",
+      "status": "down",
+      "runtime_status": "maintenance",
+      "issues": [
+        "Fictional restart window"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "servers": [
+    {
+      "id": "fictional-archive",
+      "name": "Archive Demo",
+      "status": "down",
+      "issues": [
+        "Fictional listener check failed"
+      ]
+    }
+  ]
+}
