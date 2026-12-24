@@ -1,0 +1,33 @@
+[
+  {
+    "channel": "System",
+    "record_id": 72,
+    "timestamp": "2042-06-08T12:00:02Z",
+    "provider": "Microsoft-Windows-WHEA-Logger",
+    "event_id": 17,
+    "level": "Warning",
+    "message": "Fictional corrected PCIe event."
+  },
+  null,
+  {
+    "record_id": 31,
+    "timestamp": "invalid timestamp",
+    "provider": "Display",
+    "event_id": 4101
+  },
+  {
+    "record_id": 45,
+    "timestamp": "2042-06-08T12:00:01Z",
+    "provider": "Display",
+    "event_id": 1e400
+  },
+  {
+    "channel": "System",
+    "record_id": 11,
+    "timestamp": "2042-06-08T12:00:00Z",
+    "provider": "nvlddmkm",
+    "event_id": 14,
+    "level": "Error",
+    "message": "Fictional graphics driver event."
+  }
+]

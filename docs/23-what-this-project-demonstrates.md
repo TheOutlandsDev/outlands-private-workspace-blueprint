@@ -55,4 +55,6 @@ The [Hardware Event Diagnostic Assessor replay](../examples/hardware-event-diagn
 
 The [Crash Telemetry Report replay](../examples/crash-telemetry-report-replay/README.md) checks the latest row by ID, the sample freshness cutoff, and refusal of a fictional SQLite export with a WAL sidecar.
 
+The [Windows Hardware Event Payload Parser replay](../examples/windows-hardware-event-payload-parser-replay/README.md) checks event classification, input order, message cleanup, and malformed JSON handling on fictional saved records.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
