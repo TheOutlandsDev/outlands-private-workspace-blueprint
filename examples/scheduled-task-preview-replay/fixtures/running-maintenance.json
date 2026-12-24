@@ -1,0 +1,32 @@
+{
+  "runtime_status": "maintenance",
+  "tasks": [
+    {
+      "name": "fictional-disabled",
+      "label": "Disabled Demo",
+      "installed": true,
+      "enabled": false,
+      "state": "Ready",
+      "next_run": "2042-01-02T03:55:00Z",
+      "warning_minutes": 15
+    },
+    {
+      "name": "fictional-lantern-restart",
+      "label": "Lantern Restart",
+      "installed": true,
+      "enabled": true,
+      "state": "Running",
+      "next_run": "2042-01-02T03:55:00Z",
+      "warning_minutes": 15
+    },
+    {
+      "name": "fictional-uninstalled",
+      "label": "Uninstalled Demo",
+      "installed": false,
+      "enabled": true,
+      "state": "Ready",
+      "next_run": "2042-01-02T03:55:00Z",
+      "warning_minutes": 15
+    }
+  ]
+}

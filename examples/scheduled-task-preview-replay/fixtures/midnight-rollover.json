@@ -1,0 +1,14 @@
+{
+  "runtime_status": "online",
+  "tasks": [
+    {
+      "name": "fictional-lantern-restart",
+      "label": "Lantern Restart",
+      "installed": true,
+      "enabled": true,
+      "state": "Ready",
+      "next_run": "2042-01-02T03:55:00Z",
+      "warning_minutes": 15
+    }
+  ]
+}
