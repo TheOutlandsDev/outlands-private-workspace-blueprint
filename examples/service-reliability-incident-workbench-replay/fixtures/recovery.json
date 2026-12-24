@@ -1,0 +1,28 @@
+{
+  "actor": "fictional_operator",
+  "reason": "Fictional cached recovery replay",
+  "case": {
+    "case_id": "cedar_recovery",
+    "title": "Fictional Cedar recovery",
+    "policy": {"maximum_age_seconds": 15, "maximum_gap_seconds": 25, "clean_samples": 2},
+    "services": [{"id": "cedar", "label": "Fictional Cedar", "expected_state": "online", "signals": ["runtime"]}],
+    "maintenance": []
+  },
+  "snapshots": [
+    {"id": "recovery_down", "at": "2042-07-01T12:00:00Z", "services": [
+      {"service_id": "cedar", "signals": [
+        {"id": "runtime", "state": "down", "observed_at": "2042-07-01T12:00:00Z", "note": "Fictional failure sample"}
+      ]}
+    ]},
+    {"id": "recovery_clean", "at": "2042-07-01T12:00:01Z", "services": [
+      {"service_id": "cedar", "signals": [
+        {"id": "runtime", "state": "healthy", "observed_at": "2042-07-01T12:00:01Z", "note": "Fictional clean sample"}
+      ]}
+    ]},
+    {"id": "recovery_cached", "at": "2042-07-01T12:00:02Z", "services": [
+      {"service_id": "cedar", "signals": [
+        {"id": "runtime", "state": "healthy", "observed_at": "2042-07-01T12:00:01Z", "note": "Fictional clean sample"}
+      ]}
+    ]}
+  ]
+}
