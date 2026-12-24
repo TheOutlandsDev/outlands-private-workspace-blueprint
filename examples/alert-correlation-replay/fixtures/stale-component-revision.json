@@ -1,0 +1,44 @@
+{
+  "format": "outlands-alert-correlation-v1",
+  "policy": {
+    "id": "fictional-ten-tick-window",
+    "revision": 1,
+    "window": 10
+  },
+  "components": [
+    {
+      "id": "fictional-lantern",
+      "revision": 2,
+      "maximum_age": 60
+    }
+  ],
+  "alerts": [
+    {
+      "id": "alert-one",
+      "component": "fictional-lantern",
+      "component_revision": 1,
+      "component_sha256": "98653cee69574b9816f735a415c88394e1614edfdf788304839f827e518fad59",
+      "key": "latency",
+      "at": 0,
+      "severity": "warning"
+    },
+    {
+      "id": "alert-two",
+      "component": "fictional-lantern",
+      "component_revision": 2,
+      "component_sha256": "f9ec884d3d49fe850b96e3e2ba455413aab4eac8d7bc4f1e08a5c0705c33c8d4",
+      "key": "latency",
+      "at": 10,
+      "severity": "critical"
+    },
+    {
+      "id": "alert-three",
+      "component": "fictional-lantern",
+      "component_revision": 2,
+      "component_sha256": "f9ec884d3d49fe850b96e3e2ba455413aab4eac8d7bc4f1e08a5c0705c33c8d4",
+      "key": "latency",
+      "at": 20,
+      "severity": "info"
+    }
+  ]
+}
