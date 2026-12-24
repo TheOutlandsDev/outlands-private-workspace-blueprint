@@ -60,5 +60,6 @@ The [Windows Hardware Event Payload Parser replay](../examples/windows-hardware-
 The [Windows Event Timeline Inspector replay](../examples/windows-event-timeline-inspector-replay/README.md) checks chronological ordering at the exact gap threshold, same-export record identity findings, and privacy in verified JSON and HTML reports.
 
 The [Service Reliability & Incident Workbench replay](../examples/service-reliability-incident-workbench-replay/README.md) checks availability accounting, recovery based on distinct observations, and revision-bound evidence export using fictional inputs and disposable SQLite.
+The [Offline Backup & Recovery Workbench replay](../examples/backup-recovery-workbench-replay/README.md) verifies snapshot hashes, restores a copy without the original index, and refuses an incorrect manifest hash using disposable SQLite.
 
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
