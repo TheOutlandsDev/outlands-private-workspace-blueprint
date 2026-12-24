@@ -1,0 +1,26 @@
+{
+  "stopped": {
+    "servers": [
+      {
+        "id": "fictional-beacon",
+        "name": "Beacon Demo",
+        "expected_state": "planned_off",
+        "status": "planned_off",
+        "runtime_status": "planned_off",
+        "observed_runtime_status": "offline"
+      }
+    ]
+  },
+  "unexpectedly-online": {
+    "servers": [
+      {
+        "id": "fictional-beacon",
+        "name": "Beacon Demo",
+        "expected_state": "planned_off",
+        "status": "online",
+        "runtime_status": "online",
+        "observed_runtime_status": "online"
+      }
+    ]
+  }
+}
