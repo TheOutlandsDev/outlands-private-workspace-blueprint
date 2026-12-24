@@ -51,4 +51,6 @@ The [Sentinel thermal monitoring drill](../examples/sentinel-thermal-monitoring-
 
 The [NVIDIA Telemetry Output Parser replay](../examples/nvidia-telemetry-output-parser-replay/README.md) checks PCIe counter matching, missing measurements, and invalid encoding in fictional saved GPU output.
 
+The [Hardware Event Diagnostic Assessor replay](../examples/hardware-event-diagnostic-assessor-replay/README.md) checks how fictional counter increases, hardware events, and unavailable readings change a recovery assessment.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
