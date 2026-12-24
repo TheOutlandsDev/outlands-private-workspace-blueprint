@@ -1,0 +1,10 @@
+{
+  "boot_time": "2042-02-01T10:00:00+00:00",
+  "samples": [
+    {
+      "timestamp": "2042-02-01T10:05:00+00:00",
+      "cpu_percent": 96,
+      "alert": true
+    }
+  ]
+}
