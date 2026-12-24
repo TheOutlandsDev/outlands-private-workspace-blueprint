@@ -37,4 +37,6 @@ The [Server Runtime Incident Classifier replay](../examples/server-runtime-incid
 
 The [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md) checks fictional service intervals at the usage and time thresholds and shows how stale meter evidence affects the result.
 
+The [Scheduled Task Preview replay](../examples/scheduled-task-preview-replay/README.md) renders a fictional restart across midnight, displays a saved running task, and rejects a timestamp without a UTC offset.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
