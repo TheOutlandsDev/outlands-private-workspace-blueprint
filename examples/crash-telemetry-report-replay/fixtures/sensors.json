@@ -1,0 +1,8 @@
+{
+  "generated": "2042-06-08T12:02:55Z",
+  "sensors": [
+    {"hardware": "Fictional CPU Cedar", "sensor_type": "Temperature", "name": "CPU Package", "value": 52},
+    {"hardware": "Fictional CPU Cedar", "sensor_type": "Temperature", "name": "CPU Core", "value": 47},
+    {"hardware": "Fictional NVMe Elm", "sensor_type": "Temperature", "name": "Drive", "value": 34}
+  ]
+}
