@@ -1,0 +1,41 @@
+[
+  {
+    "observedAt": "2042-06-08T11:00:00Z",
+    "checks": [
+      {
+        "ok": true,
+        "required": true
+      },
+      {
+        "ok": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "observedAt": "2042-06-08T11:03:00Z",
+    "checks": [
+      {
+        "ok": false,
+        "required": true
+      },
+      {
+        "ok": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "observedAt": "2042-06-08T11:07:00Z",
+    "checks": [
+      {
+        "ok": true,
+        "required": true
+      },
+      {
+        "ok": true,
+        "required": true
+      }
+    ]
+  }
+]

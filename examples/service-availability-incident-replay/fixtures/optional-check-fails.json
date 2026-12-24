@@ -1,0 +1,15 @@
+[
+  {
+    "observedAt": "2042-06-08T10:00:00Z",
+    "checks": [
+      {
+        "ok": true,
+        "required": true
+      },
+      {
+        "ok": false,
+        "required": false
+      }
+    ]
+  }
+]

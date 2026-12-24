@@ -31,4 +31,6 @@ The [Alert Correlation Planner replay](../examples/alert-correlation-replay/READ
 
 The [Component Health Snapshot Checker replay](../examples/component-health-snapshot-replay/README.md) checks a fictional health observation at the freshness limit, after the cutoff, and in maintenance.
 
+The [Service Availability Incident Tracker replay](../examples/service-availability-incident-replay/README.md) resumes a fictional incident from saved state, measures its duration, and rejects a repeated observation.
+
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
