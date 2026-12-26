@@ -1,0 +1,41 @@
+{
+  "scenario": {
+    "format": "outlands-operations-scenario-v1",
+    "project_id": "fictional-process-cell",
+    "title": "Fictional process cell performance",
+    "snapshot_utc": "2030-01-12T18:00:00+00:00",
+    "window": {
+      "start": "2030-01-12T08:00:00+00:00",
+      "end": "2030-01-12T16:00:00+00:00"
+    },
+    "capacity": [],
+    "inventory": [],
+    "dispatch": {
+      "policy": {
+        "id": "fictional-policy",
+        "age_weight": 0.6,
+        "urgency_weight": 0.4,
+        "age_horizon_hours": 48,
+        "due_horizon_hours": 24
+      },
+      "candidates": []
+    },
+    "active_lots": [],
+    "completions": []
+  },
+  "process": {
+    "id": "fictional-assembly-cell",
+    "planned_minutes": 480,
+    "running_minutes": 360,
+    "downtime_minutes": 120,
+    "ideal_minutes_per_unit": 2,
+    "total_units": 150,
+    "good_units": 135,
+    "cycle_samples_minutes": [8, 2, 5, 3]
+  },
+  "cases": {
+    "complete_run": {},
+    "no_cycle_samples": {"cycle_samples_minutes": []},
+    "inconsistent_run_time": {"downtime_minutes": 110}
+  }
+}
