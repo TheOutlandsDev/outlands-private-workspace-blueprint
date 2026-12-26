@@ -4,11 +4,16 @@ Run the fictional Outlands Workspace locally to see how owner and reader session
 
 ## Start the workspace
 
-Use Bash with Python 3.12, `curl`, `tar`, and `sha256sum`. Run this block in a terminal. It downloads the v0.1.0 source release, verifies the archive, then starts the workspace on loopback. Keep the terminal open while you test.
+Use Bash with Python 3.12, `curl`, `tar`, and `sha256sum`. The block checks `python3.12` first, then downloads the v0.1.0 source release, verifies the archive, and starts the workspace on loopback. Keep the terminal open while you test.
 
 ```bash
 (
   set -euo pipefail
+  if ! python3.12 -I -B -c 'import sys; raise SystemExit(sys.version_info[:2] != (3, 12))' >/dev/null 2>&1; then
+    printf '%s\n' 'Python 3.12 is required. Install it and confirm that python3.12 --version reports 3.12 before retrying.' >&2
+    exit 1
+  fi
+
   release_assets='https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.0'
   archive='outlands-workspace-v0.1.0.tar.gz'
   archive_sha256='7e53fd1776bd44d41efbf8992f16a604c1d2efae81db8d88a4d76d710323604b'
