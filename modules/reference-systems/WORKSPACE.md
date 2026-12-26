@@ -14,6 +14,8 @@ are explicit offline commands; prior generations are retained.
 
 ## Start and stop
 
+Follow [Recreate the Outlands Workspace](QUICKSTART.md) for the pinned download and browser walkthrough.
+
 Use Linux and Python 3.10+ in a downloaded checkout. From the repository root:
 
 ```sh
