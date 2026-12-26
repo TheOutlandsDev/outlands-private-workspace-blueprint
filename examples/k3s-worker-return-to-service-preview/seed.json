@@ -1,0 +1,66 @@
+{
+  "controller": "lab-controller",
+  "target_worker": "service-worker",
+  "peer_worker": "job-worker",
+  "nodes": {
+    "lab-controller": "control-plane",
+    "service-worker": "worker",
+    "job-worker": "worker"
+  },
+  "maintenance_completed_at": 1900000120,
+  "evaluated_at": 1900000300,
+  "max_evidence_age_seconds": 60,
+  "cases": [
+    {
+      "id": "fresh_target_evidence",
+      "controller_ready_by_worker": {
+        "service-worker": {"ready": true, "observed_at": 1900000240},
+        "job-worker": {"ready": true, "observed_at": 1900000290}
+      },
+      "probe_by_worker": {
+        "service-worker": {"passed": true, "observed_at": 1900000280},
+        "job-worker": {"passed": true, "observed_at": 1900000295}
+      },
+      "expected": {
+        "decision": "ready_for_review",
+        "reason": "fresh_target_ready_and_probe_passed",
+        "target_ready_age_seconds": 60,
+        "target_probe_age_seconds": 20
+      }
+    },
+    {
+      "id": "stale_target_evidence",
+      "controller_ready_by_worker": {
+        "service-worker": {"ready": true, "observed_at": 1900000239},
+        "job-worker": {"ready": true, "observed_at": 1900000290}
+      },
+      "probe_by_worker": {
+        "service-worker": {"passed": true, "observed_at": 1900000280},
+        "job-worker": {"passed": true, "observed_at": 1900000295}
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "target_ready_evidence_missing_or_stale",
+        "target_ready_age_seconds": 61,
+        "target_probe_age_seconds": 20
+      }
+    },
+    {
+      "id": "failed_target_probe",
+      "controller_ready_by_worker": {
+        "service-worker": {"ready": true, "observed_at": 1900000240},
+        "job-worker": {"ready": true, "observed_at": 1900000290}
+      },
+      "probe_by_worker": {
+        "service-worker": {"passed": false, "observed_at": 1900000280},
+        "job-worker": {"passed": true, "observed_at": 1900000295}
+      },
+      "expected": {
+        "decision": "blocked",
+        "reason": "target_probe_failed",
+        "target_ready_age_seconds": 60,
+        "target_probe_age_seconds": 20
+      }
+    }
+  ]
+}

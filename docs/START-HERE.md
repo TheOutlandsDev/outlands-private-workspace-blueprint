@@ -63,6 +63,7 @@ plan for its persistent data.
 | [K3s Stateful Workload Preflight](../examples/k3s-stateful-workload-preflight/README.md) | Check whether the intended worker has fresh Ready evidence and a matching fictional local volume. |
 | [K3s Single-Writer Handoff and Rollback](../examples/k3s-single-writer-handoff-rollback/README.md) | Review fictional writer isolation and checkpoint evidence before cutover or rollback. |
 | [K3s Worker Maintenance Drain Preview](../examples/k3s-worker-maintenance-drain-preview/README.md) | Preview whether a workload can move before maintenance, with availability and local storage checks. |
+| [K3s Worker Return-to-Service Preview](../examples/k3s-worker-return-to-service-preview/README.md) | Review fresh Ready evidence and a passing post-maintenance probe for the returning worker. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.
