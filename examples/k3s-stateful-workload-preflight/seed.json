@@ -1,0 +1,50 @@
+{
+  "evaluated_at_seconds": 3600,
+  "max_ready_age_seconds": 60,
+  "workload": {
+    "id": "fictional-records",
+    "target_node": "service-worker",
+    "required_volume": "records-data"
+  },
+  "nodes": {
+    "control": {"role": "control-plane", "ready": true, "observed_at_seconds": 3590},
+    "service-worker": {"role": "worker", "ready": true, "observed_at_seconds": 3540},
+    "job-worker": {"role": "worker", "ready": true, "observed_at_seconds": 3585}
+  },
+  "volume": {"id": "records-data", "phase": "Bound", "node": "service-worker"},
+  "cases": [
+    {
+      "id": "eligible_placement",
+      "target_observed_at_seconds": 3540,
+      "volume_node": "service-worker",
+      "expected": {
+        "decision": "eligible",
+        "reason": "target_ready_and_volume_matches",
+        "detail": "The intended worker has fresh readiness evidence and a matching bound volume.",
+        "target_ready_age_seconds": 60
+      }
+    },
+    {
+      "id": "stale_readiness",
+      "target_observed_at_seconds": 3539,
+      "volume_node": "service-worker",
+      "expected": {
+        "decision": "hold",
+        "reason": "target_readiness_stale",
+        "detail": "Refresh the Ready observation for service-worker.",
+        "target_ready_age_seconds": 61
+      }
+    },
+    {
+      "id": "storage_mismatch",
+      "target_observed_at_seconds": 3540,
+      "volume_node": "job-worker",
+      "expected": {
+        "decision": "blocked",
+        "reason": "local_volume_node_mismatch",
+        "detail": "Volume records-data is bound to job-worker. The intended worker is service-worker.",
+        "target_ready_age_seconds": 60
+      }
+    }
+  ]
+}

@@ -60,6 +60,7 @@ plan for its persistent data.
 | --- | --- |
 | [SPT and Fika on K3s](https://github.com/TheOutlandsDev/outlands-spt-k3s/blob/main/README.md) | Read the architecture and prerequisites, then run the sample checker for the zero-replica manifests. |
 | [DayZ on K3s](https://github.com/TheOutlandsDev/outlands-dayz-k3s/blob/main/README.md) | Review the single-writer setup and rollback playbook, then run the static example checker. |
+| [K3s Stateful Workload Preflight](../examples/k3s-stateful-workload-preflight/README.md) | Check whether the intended worker has fresh Ready evidence and a matching fictional local volume. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.
