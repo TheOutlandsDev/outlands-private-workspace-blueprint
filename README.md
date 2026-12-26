@@ -14,6 +14,9 @@ application can share the same theme, credentials or read-only API.
 Original materials are [MIT licensed](LICENSE). Applications and their brands
 keep their [upstream licenses](docs/third-party.md).
 
+[Start here](docs/START-HERE.md) to run a seeded example, find a downloadable
+tool, or explore a K3s workload guide.
+
 ## Systems, setup, code and methods
 
 The [systems blueprint](docs/25-systems-blueprint.md) maps the host, AI, access,
