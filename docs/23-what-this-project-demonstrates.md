@@ -66,5 +66,6 @@ The [Offline Release & Update Workbench replay](../examples/release-update-workb
 The [Offline Test & Evidence Workbench replay](../examples/test-evidence-workbench-replay/README.md) verifies matching and mismatched checks, exact output evidence in SQLite, and refusal of a stale run plan before execution.
 The [Offline SQL & Report Workbench replay](../examples/sql-report-workbench-replay/README.md) verifies bound query results, report field validation, and an unchanged fictional SQLite snapshot.
 The [Offline Document & Template Workbench replay](../examples/document-template-workbench-replay/README.md) verifies a selected-section preview, the generated DOCX package and contents, and refusal of an incorrect preview hash.
+The [Program Data Hub replay](../examples/program-data-hub-replay/README.md) verifies FTS5 search and idempotent ingestion, SQL export provenance, and rollback of an invalid dataset import.
 
 The most useful contribution to this project is a small, reproducible improvement: a fictional fixture, a clearly bounded check, a readable result, and an explanation of what remains untested. See [Contributing](../CONTRIBUTING.md).
