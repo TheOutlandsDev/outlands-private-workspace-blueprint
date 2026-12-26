@@ -148,6 +148,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [Game Server Operations readiness and recovery](../examples/game-server-recovery/README.md)
 - [K3s Single-Writer Handoff and Rollback replay](../examples/k3s-single-writer-handoff-rollback/README.md)
 - [K3s Stateful Workload Preflight replay](../examples/k3s-stateful-workload-preflight/README.md)
+- [K3s Worker Maintenance Drain Preview](../examples/k3s-worker-maintenance-drain-preview/README.md)
 - [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md)
 - [Python Container Baseline](../examples/python-container-baseline/README.md)
 - [Python Service Template metrics replay](../examples/python-service-metrics/README.md)
