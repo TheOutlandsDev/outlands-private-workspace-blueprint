@@ -1,0 +1,96 @@
+{
+  "handoff": {
+    "id": "fictional-records-move",
+    "volume": "records-data",
+    "source": "service-worker",
+    "destination": "job-worker"
+  },
+  "checkpoint": {
+    "id": "checkpoint-42",
+    "contents": "Fictional records checkpoint 42.\n",
+    "sha256": "a4a71cc0ed3685c7a22f6f5fa93db2f0bbba06257ad7b645bc70f9d7beaf8ea8"
+  },
+  "receipts": {
+    "destination_restore": {
+      "handoff": "fictional-records-move",
+      "volume": "records-data",
+      "node": "job-worker",
+      "checkpoint": "checkpoint-42",
+      "sha256": "a4a71cc0ed3685c7a22f6f5fa93db2f0bbba06257ad7b645bc70f9d7beaf8ea8"
+    },
+    "older_source_restore": {
+      "handoff": "fictional-records-move",
+      "volume": "records-data",
+      "node": "service-worker",
+      "checkpoint": "checkpoint-41",
+      "sha256": "ac65bef6a4caa053215e022e372ca9216187c326e23ab9248727d5b299bb2f7e"
+    },
+    "source_restore": {
+      "handoff": "fictional-records-move",
+      "volume": "records-data",
+      "node": "service-worker",
+      "checkpoint": "checkpoint-42",
+      "sha256": "a4a71cc0ed3685c7a22f6f5fa93db2f0bbba06257ad7b645bc70f9d7beaf8ea8"
+    }
+  },
+  "cases": [
+    {
+      "id": "ready_for_cutover",
+      "phase": "cutover",
+      "steps": [
+        {
+          "id": "source_isolated",
+          "source": {"running": false, "fence_confirmed": true},
+          "destination": {"running": false, "fence_confirmed": false},
+          "destination_placement_eligible": true,
+          "receipt": "destination_restore",
+          "expected": {"decision": "ready_for_review", "reason": "cutover_evidence_matches"}
+        }
+      ]
+    },
+    {
+      "id": "source_still_writing",
+      "phase": "cutover",
+      "steps": [
+        {
+          "id": "source_active",
+          "source": {"running": true, "fence_confirmed": false},
+          "destination": {"running": false, "fence_confirmed": false},
+          "destination_placement_eligible": true,
+          "receipt": "destination_restore",
+          "expected": {"decision": "blocked", "reason": "outgoing_writer_not_isolated"}
+        }
+      ]
+    },
+    {
+      "id": "destination_failed_after_cutover",
+      "phase": "rollback",
+      "steps": [
+        {
+          "id": "destination_active",
+          "source": {"running": false, "fence_confirmed": true},
+          "destination": {"running": true, "fence_confirmed": false},
+          "destination_check": "failed",
+          "receipt": "source_restore",
+          "expected": {"decision": "hold", "reason": "outgoing_writer_not_isolated"}
+        },
+        {
+          "id": "older_source_checkpoint",
+          "source": {"running": false, "fence_confirmed": true},
+          "destination": {"running": false, "fence_confirmed": true},
+          "destination_check": "failed",
+          "receipt": "older_source_restore",
+          "expected": {"decision": "hold", "reason": "incoming_checkpoint_unverified"}
+        },
+        {
+          "id": "rollback_evidence_complete",
+          "source": {"running": false, "fence_confirmed": true},
+          "destination": {"running": false, "fence_confirmed": true},
+          "destination_check": "failed",
+          "receipt": "source_restore",
+          "expected": {"decision": "ready_for_review", "reason": "rollback_evidence_matches"}
+        }
+      ]
+    }
+  ]
+}
