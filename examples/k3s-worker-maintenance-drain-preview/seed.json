@@ -1,0 +1,50 @@
+{
+  "maintenance_worker": "service-worker",
+  "alternate_worker": "job-worker",
+  "nodes": {
+    "control": {"role": "control-plane", "ready": true},
+    "service-worker": {"role": "worker", "ready": true},
+    "job-worker": {
+      "role": "worker",
+      "ready": true,
+      "available": {"cpu_millicores": 1200, "memory_mib": 768}
+    }
+  },
+  "workload": {
+    "id": "fictional-report-task",
+    "node": "service-worker",
+    "requests": {"cpu_millicores": 500, "memory_mib": 384}
+  },
+  "cases": [
+    {
+      "id": "ready_for_review",
+      "disruptions_allowed": 1,
+      "local_volume": null,
+      "expected": {
+        "decision": "ready_for_review",
+        "reason": "alternate_capacity_and_disruption_allowance",
+        "proposed_move": {"from": "service-worker", "to": "job-worker"}
+      }
+    },
+    {
+      "id": "hold_for_availability",
+      "disruptions_allowed": 0,
+      "local_volume": null,
+      "expected": {
+        "decision": "hold",
+        "reason": "no_disruptions_allowed",
+        "proposed_move": null
+      }
+    },
+    {
+      "id": "block_for_local_storage",
+      "disruptions_allowed": 1,
+      "local_volume": {"id": "fictional-reports-data", "bound_node": "service-worker"},
+      "expected": {
+        "decision": "blocked",
+        "reason": "local_volume_pinned_to_maintenance_worker",
+        "proposed_move": null
+      }
+    }
+  ]
+}
