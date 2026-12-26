@@ -177,9 +177,10 @@ test('workspace restore preserves the scenario and rejects the prior session', {
 
   await visit(page, workspace.origin, '/', 200);
   await signIn(page, 'owner');
-  assert.equal(await setting.inputValue(), 'stale');
   const summary = await visit(page, workspace.origin, '/api/summary', 200);
   assert.equal((await summary.json()).inventory.state, 'STALE');
+  await visit(page, workspace.origin, '/', 200);
+  assert.equal(await setting.inputValue(), 'stale');
   await signOut(page);
 
   await signIn(page, 'reader');
