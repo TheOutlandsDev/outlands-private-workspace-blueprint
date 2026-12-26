@@ -1,0 +1,10 @@
+{
+  "stale_project": {
+    "row_version": 3,
+    "ordered_quantity": 65
+  },
+  "conflicting_order_version": {
+    "row_version": 2,
+    "ordered_quantity": 61
+  }
+}
