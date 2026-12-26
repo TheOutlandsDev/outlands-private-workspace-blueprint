@@ -1,0 +1,47 @@
+{
+  "analytics_scenario": {
+    "format": "outlands-operations-scenario-v1",
+    "project_id": "fictional-planning-review",
+    "title": "Fictional planning report handoff",
+    "snapshot_utc": "2030-01-12T18:00:00+00:00",
+    "window": {
+      "start": "2030-01-12T08:00:00+00:00",
+      "end": "2030-01-12T16:00:00+00:00"
+    },
+    "capacity": [],
+    "process": [],
+    "inventory": [],
+    "dispatch": {
+      "policy": {
+        "id": "fictional-policy",
+        "age_weight": 0.6,
+        "urgency_weight": 0.4,
+        "age_horizon_hours": 48,
+        "due_horizon_hours": 24
+      },
+      "candidates": []
+    },
+    "active_lots": [],
+    "completions": []
+  },
+  "planning_report": {
+    "project_id": "fictional-production-plan",
+    "mode": "LOCAL_ADVISORY_PLAN",
+    "external_system_writes": false,
+    "lot_ids_reserved": false,
+    "shipment_execution_authorized": false,
+    "products": [
+      {
+        "part_number": "FICTIONAL-PART",
+        "remaining_demand": 100,
+        "dock_allocated_quantity": 20,
+        "allocation": {"conservation": {"covered": 60, "uncovered": 20}}
+      }
+    ]
+  },
+  "csv_files": {
+    "orders.csv": "part_number,order_id,due_date,demand_quantity,covered_quantity,uncovered_quantity,recommended_start_quantity,priority_label,risk_category\nFICTIONAL-PART,fictional-order,2030-01-15,80,60,20,20,standard,fixture\n",
+    "allocations.csv": "part_number,order_id,lot_id,kanban,operation,quantity,priority_sort,action_id\nFICTIONAL-PART,fictional-order,fictional-lot,1,fixture-stage,60,1,fictional-action\n",
+    "readiness.csv": "order_id,readiness_state,unshipped_quantity,ready_quantity,production_remaining,independently_verified,shipment_authorized\nfictional-order,fixture-review,100,20,80,False,False\n"
+  }
+}
