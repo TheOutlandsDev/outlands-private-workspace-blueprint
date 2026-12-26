@@ -4,22 +4,22 @@ Run the fictional Outlands Workspace locally to see how owner and reader session
 
 ## Start the workspace
 
-Use Bash with Python 3.12, `curl`, `tar`, and `sha256sum`. Run this block in a terminal. It downloads the pinned public source, verifies the archive, then starts the workspace on loopback. Keep the terminal open while you test.
+Use Bash with Python 3.12, `curl`, `tar`, and `sha256sum`. Run this block in a terminal. It downloads the v0.1.0 source release, verifies the archive, then starts the workspace on loopback. Keep the terminal open while you test.
 
 ```bash
 (
   set -euo pipefail
-  pin='2c25933437417c0e770aa9cd5670822db1b80650'
-  archive_sha256='05d0c74656f416dab6b2f2cadb637cee1a5110a3aba11ddbf0dedd3543073372'
+  release_assets='https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.0'
+  archive='outlands-workspace-v0.1.0.tar.gz'
+  archive_sha256='7e53fd1776bd44d41efbf8992f16a604c1d2efae81db8d88a4d76d710323604b'
   work_dir="$(mktemp -d)"
   trap 'rm -rf -- "$work_dir"' EXIT
 
   curl --disable --fail --silent --show-error --location --proto '=https' --max-time 120 \
-    --output "$work_dir/blueprint.tar.gz" \
-    "https://codeload.github.com/TheOutlandsDev/outlands-private-workspace-blueprint/tar.gz/$pin"
-  printf '%s  %s\n' "$archive_sha256" "$work_dir/blueprint.tar.gz" | sha256sum --check
-  tar -xzf "$work_dir/blueprint.tar.gz" -C "$work_dir"
-  cd "$work_dir/outlands-private-workspace-blueprint-$pin"
+    --output "$work_dir/$archive" "$release_assets/$archive"
+  printf '%s  %s\n' "$archive_sha256" "$work_dir/$archive" | sha256sum --check
+  tar -xzf "$work_dir/$archive" -C "$work_dir"
+  cd "$work_dir/outlands-workspace-v0.1.0"
   python3.12 -I -B modules/reference-systems/run.py workspace --serve
 )
 ```
@@ -46,5 +46,5 @@ The Browser run verified the visible responses. The status column lists the expe
 
 Press Ctrl+C in the terminal that is running the demo. The shell removes the temporary directory as it exits. Reload the workspace URL and expect a connection refusal, as observed in the Browser run.
 
-[Pinned Blueprint source](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/tree/2c25933437417c0e770aa9cd5670822db1b80650)
+[Outlands Workspace v0.1.0 release](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/tag/v0.1.0) and [SHA256SUMS](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.0/SHA256SUMS)
 
