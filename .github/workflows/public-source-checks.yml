@@ -138,3 +138,23 @@ jobs:
 
       - name: Rehearse verified loopback HTTPS authentication
         run: '"$RUNNER_TEMP/native-auth/bin/python" -I -B modules/native-auth/run_native.py rehearse'
+
+  workspace-quickstart-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Playwright and Chromium
+        run: |
+          playwright_dir="$RUNNER_TEMP/workspace-playwright"
+          npm install --prefix "$playwright_dir" --no-save --ignore-scripts --package-lock=false playwright@1.64.1
+          "$playwright_dir/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Run the workspace quickstart in Chromium
+        run: |
+          NODE_PATH="$RUNNER_TEMP/workspace-playwright/node_modules" \
+            node --test modules/reference-systems/check_quickstart_browser.js
