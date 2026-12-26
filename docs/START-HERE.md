@@ -1,0 +1,68 @@
+# Start here
+
+Choose a path based on what you want to do. The examples use fictional inputs.
+Follow the linked README for the setup, verification, and any cleanup steps.
+
+- [Run a seeded example](#run-a-seeded-example)
+- [Download a tool](#download-a-tool)
+- [Learn the K3s setup](#learn-the-k3s-setup)
+
+## Run a seeded example
+
+For a quick check from the Blueprint root, use Linux, Python 3.10+, `ip`, and
+`unshare` with user and network namespace support:
+
+```sh
+unshare --user --map-root-user --net sh -eu -c '
+  ip link set dev lo up
+  exec python3 -I -B examples/fleet-inventory-replay/replay.py
+'
+```
+
+The fleet replay checks healthy, stale, and unavailable observations and closes
+its loopback listener. For workspace setup and owner-access basics, follow the
+[workspace setup guide](26-workspace-setup.md).
+
+| Goal | Example | What you can verify |
+| --- | --- | --- |
+| Read fleet status | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Healthy, stale, and unavailable evidence in a fictional fleet. |
+| Try local AI and retrieval | [Local Workbench stack](../examples/workbench-local-stack/README.md) | Seeded browser answers, citations, and telemetry with local dependencies. |
+| Rehearse a recovery | [Seeded backup recovery drill](../examples/seeded-backup-recovery-drill/README.md) | Restored SQLite rows, matching receipts, and exact Prometheus alert sets. |
+| Try a reviewed code change | [Coding Jobs multi-file rollback](../examples/coding-jobs-multifile-rollback/README.md) | Disposable install and rollback against fictional files. |
+| Follow an operations incident | [Service Reliability & Incident Workbench](../examples/service-reliability-incident-workbench-replay/README.md) | A fictional incident workflow and export manifest. |
+| Revise a production order | [Order Revision](../examples/production-planning-order-revision-replay/README.md) | A valid revision raises demand from 160 to 170. Two rejected updates preserve SQLite. |
+| Hand off a planning report | [Production Planning Report Handoff](../examples/production-planning-report-handoff-replay/README.md) | A valid attachment and separate checks for changed bytes and unbalanced quantities. |
+| Check process or inventory figures | [Process Performance and Cycle Time](../examples/process-performance-cycle-time-replay/README.md) and [Inventory Reorder Planning](../examples/inventory-reorder-planning-replay/README.md) | Cycle statistics, reorder thresholds, and invalid-input handling. |
+
+Browse the [complete example index](EXAMPLE-INDEX.md) by task.
+
+## Download a tool
+
+Open the [Public Tools catalog](https://theoutlandsdev.github.io/outlands-public-tools/)
+and filter by task or download format. Use the linked project README for setup
+and verification. The catalog labels available downloads and entries awaiting
+packaging. For a runnable walkthrough that starts from source, use the [Public
+Tools start guide](https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/docs/START-HERE.md).
+
+## Learn the K3s setup
+
+This fictional fleet illustrates how to assign roles before picking a workload
+guide. A storage-dependent workload needs a placement decision and a recovery
+plan for its persistent data.
+
+| Fictional host | Example role |
+| --- | --- |
+| `control` | K3s control plane and scheduling decisions. |
+| `service-worker` | Stateful workload with explicitly placed local storage. |
+| `job-worker` | Separate worker for a headless process or a stateless workload. |
+
+| Guide | Where to begin |
+| --- | --- |
+| [SPT and Fika on K3s](https://github.com/TheOutlandsDev/outlands-spt-k3s/blob/main/README.md) | Read the architecture and prerequisites, then run the sample checker for the zero-replica manifests. |
+| [DayZ on K3s](https://github.com/TheOutlandsDev/outlands-dayz-k3s/blob/main/README.md) | Review the single-writer setup and rollback playbook, then run the static example checker. |
+| [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
+
+The K3s guides cover workload placement and recovery for their own examples.
+Their validation sections describe the checks performed and the acceptance
+checks to repeat in your environment. Keep your inventory, addresses,
+credentials, and state in your own deployment records.
