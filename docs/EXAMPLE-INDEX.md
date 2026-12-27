@@ -150,6 +150,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Stateful Workload Preflight replay](../examples/k3s-stateful-workload-preflight/README.md)
 - [K3s Worker Maintenance Drain Preview](../examples/k3s-worker-maintenance-drain-preview/README.md)
 - [K3s Worker Return-to-Service Preview](../examples/k3s-worker-return-to-service-preview/README.md)
+- [K3s Control Plane Outage and Recovery Preview](../examples/k3s-control-plane-outage-recovery-preview/README.md)
 - [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md)
 - [Python Container Baseline](../examples/python-container-baseline/README.md)
 - [Python Service Template metrics replay](../examples/python-service-metrics/README.md)
