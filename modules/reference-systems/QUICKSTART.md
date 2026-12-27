@@ -4,7 +4,7 @@ Run the fictional Outlands Workspace locally to see how owner and reader session
 
 ## Start the workspace
 
-Use Bash with Python 3.10 or later, `curl`, `tar`, and `sha256sum`. The block checks `python3` first, then downloads the v0.1.0 source release, verifies the archive, and starts the workspace on loopback. Keep the terminal open while you test.
+Use Bash with Python 3.10 or later, `curl`, `tar`, and `sha256sum`. The block checks `python3` first, then downloads the v0.1.1 source release, verifies the archive, and starts the workspace on loopback. Keep the terminal open while you test.
 
 ```bash
 (
@@ -14,9 +14,9 @@ Use Bash with Python 3.10 or later, `curl`, `tar`, and `sha256sum`. The block ch
     exit 1
   fi
 
-  release_assets='https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.0'
-  archive='outlands-workspace-v0.1.0.tar.gz'
-  archive_sha256='7e53fd1776bd44d41efbf8992f16a604c1d2efae81db8d88a4d76d710323604b'
+  release_assets='https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.1'
+  archive='outlands-workspace-v0.1.1.tar.gz'
+  archive_sha256='fe8d58c262c744b3f43695c8bf2129ba9aa7503539cc3a546fdef867749ba451'
   work_dir="$(mktemp -d)"
   trap 'rm -rf -- "$work_dir"' EXIT
 
@@ -24,7 +24,7 @@ Use Bash with Python 3.10 or later, `curl`, `tar`, and `sha256sum`. The block ch
     --output "$work_dir/$archive" "$release_assets/$archive"
   printf '%s  %s\n' "$archive_sha256" "$work_dir/$archive" | sha256sum --check
   tar -xzf "$work_dir/$archive" -C "$work_dir"
-  cd "$work_dir/outlands-workspace-v0.1.0"
+  cd "$work_dir/outlands-workspace-v0.1.1"
   python3 -I -B modules/reference-systems/run.py workspace --serve
 )
 ```
@@ -51,5 +51,5 @@ The Browser run verified the visible responses. The status column lists the expe
 
 Press Ctrl+C in the terminal that is running the demo. The shell removes the temporary directory as it exits. Reload the workspace URL and expect a connection refusal, as observed in the Browser run.
 
-[Outlands Workspace v0.1.0 release](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/tag/v0.1.0) and [SHA256SUMS](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.0/SHA256SUMS)
+[Outlands Workspace v0.1.1 release](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/tag/v0.1.1) and [SHA256SUMS](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.1/SHA256SUMS)
 
