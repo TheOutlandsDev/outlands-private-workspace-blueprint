@@ -69,6 +69,7 @@ plan for its persistent data.
 | [K3s Worker Loss and Failover Preview](../examples/k3s-worker-loss-failover-preview/README.md) | Review fictional replacement evidence after an unplanned worker outage. |
 | [K3s Service Endpoint Failover Verification](../examples/k3s-service-endpoint-failover-verification/README.md) | Verify fresh endpoint evidence and workload identity after a fictional failover. |
 | [K3s Rolling Upgrade Readiness Preview](../examples/k3s-rolling-upgrade-readiness-preview/README.md) | Check target version and fresh readiness evidence before reviewing the next fictional worker upgrade. |
+| [K3s Upgrade Failure Recovery Preview](../examples/k3s-upgrade-failure-recovery-preview/README.md) | Hold a fictional rollout after a failed workload probe and check the recovery receipt. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.
