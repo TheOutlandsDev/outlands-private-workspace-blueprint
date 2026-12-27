@@ -4,13 +4,13 @@ Run the fictional Outlands Workspace locally to see how owner and reader session
 
 ## Start the workspace
 
-Use Bash with Python 3.12, `curl`, `tar`, and `sha256sum`. The block checks `python3.12` first, then downloads the v0.1.0 source release, verifies the archive, and starts the workspace on loopback. Keep the terminal open while you test.
+Use Bash with Python 3.10 or later, `curl`, `tar`, and `sha256sum`. The block checks `python3` first, then downloads the v0.1.0 source release, verifies the archive, and starts the workspace on loopback. Keep the terminal open while you test.
 
 ```bash
 (
   set -euo pipefail
-  if ! python3.12 -I -B -c 'import sys; raise SystemExit(sys.version_info[:2] != (3, 12))' >/dev/null 2>&1; then
-    printf '%s\n' 'Python 3.12 is required. Install it and confirm that python3.12 --version reports 3.12 before retrying.' >&2
+  if ! python3 -I -B -c 'import sys; raise SystemExit(sys.version_info < (3, 10))' >/dev/null 2>&1; then
+    printf '%s\n' 'Python 3.10 or later is required. Run python3 --version to check your version, then install a supported version and retry.' >&2
     exit 1
   fi
 
@@ -25,7 +25,7 @@ Use Bash with Python 3.12, `curl`, `tar`, and `sha256sum`. The block checks `pyt
   printf '%s  %s\n' "$archive_sha256" "$work_dir/$archive" | sha256sum --check
   tar -xzf "$work_dir/$archive" -C "$work_dir"
   cd "$work_dir/outlands-workspace-v0.1.0"
-  python3.12 -I -B modules/reference-systems/run.py workspace --serve
+  python3 -I -B modules/reference-systems/run.py workspace --serve
 )
 ```
 
