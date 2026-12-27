@@ -51,5 +51,62 @@ The Browser run verified the visible responses. The status column lists the expe
 
 Press Ctrl+C in the terminal that is running the demo. The shell removes the temporary directory as it exits. Reload the workspace URL and expect a connection refusal, as observed in the Browser run.
 
+## Rehearse backup and restore
+
+Stop the workspace from the first walkthrough. In a terminal, run `bash` to open
+a temporary shell for this drill. Use Python 3.10 or later and keep that shell
+open for both launches. Use one fresh private browser window and the fictional
+accounts from the first walkthrough.
+
+Download and verify the v0.1.2 release, then start the workspace with a new
+state directory.
+
+```bash
+release_assets='https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.2'
+archive='outlands-workspace-v0.1.2.tar.gz'
+recovery_dir="$(mktemp -d)" &&
+  trap 'rm -rf -- "$recovery_dir"' EXIT &&
+  cd "$recovery_dir" &&
+  curl --disable --fail --fail-early --silent --show-error --location \
+    --proto '=https' --proto-redir '=https' --max-time 120 \
+    --output "$archive" "$release_assets/$archive" \
+    --output SHA256SUMS "$release_assets/SHA256SUMS" &&
+  sha256sum --strict --check SHA256SUMS &&
+  tar -xzf "$archive" &&
+  cd "${archive%.tar.gz}" &&
+  python3 -I -B modules/reference-systems/run.py state init --directory "$recovery_dir/source" &&
+  python3 -I -B modules/reference-systems/run.py workspace --serve --state-dir "$recovery_dir/source"
+```
+
+Open the printed loopback address and sign in as `fictional-owner`. Under
+**Synthetic source state**, select `stale` and choose **Apply fixture state**.
+Wait for **Synthetic source state changed.** Leave the owner signed in and the
+browser window open. Press Ctrl+C in the terminal to stop the workspace.
+
+In the same shell, back up the state, restore it into a fresh directory, and
+start the restored workspace.
+
+```bash
+python3 -I -B modules/reference-systems/run.py state backup \
+  --directory "$recovery_dir/source" --output "$recovery_dir/snapshot.json" &&
+  python3 -I -B modules/reference-systems/run.py state restore \
+    --input "$recovery_dir/snapshot.json" --directory "$recovery_dir/restored" &&
+  python3 -I -B modules/reference-systems/run.py workspace --serve --state-dir "$recovery_dir/restored"
+```
+
+1. In the same private window, open the browser's Network panel. Go directly to
+   `/api/summary` at the newly printed `127.0.0.1` address before signing in.
+   The response shows `DENIED` and the request returns HTTP 401.
+2. Go to the home page and sign in as `fictional-owner`. Confirm that
+   **Synthetic source state** still reads `stale`.
+3. Use **Sign out**, then sign in as `fictional-reader`. Open
+   `/workspace/advisories` directly and confirm **Access is restricted** and
+   HTTP 403 in the Network panel.
+
+Press Ctrl+C, then run `exit` in the temporary shell to remove the downloaded
+files, both state directories, and the snapshot. Reload the restored workspace
+address to confirm the connection is refused, then close the private window.
+See the [state guide](STATE.md) for details on snapshots and restore.
+
 [Outlands Workspace v0.1.2 release](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/tag/v0.1.2) and [SHA256SUMS](https://github.com/TheOutlandsDev/outlands-private-workspace-blueprint/releases/download/v0.1.2/SHA256SUMS)
 
