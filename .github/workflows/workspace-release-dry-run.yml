@@ -1,0 +1,132 @@
+name: Workspace release dry run
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version in vMAJOR.MINOR.PATCH form
+        required: true
+        type: string
+      commit:
+        description: Full 40-character commit SHA from main history
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  RELEASE_VERSION: ${{ inputs.version }}
+  SOURCE_COMMIT: ${{ inputs.commit }}
+
+jobs:
+  build:
+    name: Build the pinned source archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      archive_sha: ${{ steps.package.outputs.sha256 }}
+      artifact_name: ${{ steps.package.outputs.artifact_name }}
+    steps:
+      - name: Validate the release inputs
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_VERSION" =~ ^v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$ ]]; then
+            printf '%s\n' 'Use a release version such as v0.1.1.' >&2
+            exit 1
+          fi
+          if [[ ! "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            printf '%s\n' 'Use a full 40-character lowercase commit SHA.' >&2
+            exit 1
+          fi
+
+      - name: Check out the pinned source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Screen and package the source
+        id: package
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          if ! git merge-base --is-ancestor "$SOURCE_COMMIT" refs/remotes/origin/main; then
+            printf '%s\n' 'The pinned commit must be in main history.' >&2
+            exit 1
+          fi
+          python3 -I -B scripts/check_public_source.py
+          release_dir="$RUNNER_TEMP/workspace-release"
+          archive="outlands-workspace-$RELEASE_VERSION.tar.gz"
+          mkdir -m 700 "$release_dir"
+          git archive --format=tar --prefix="outlands-workspace-$RELEASE_VERSION/" "$SOURCE_COMMIT" |
+            gzip -n -9 > "$release_dir/$archive"
+          cd "$release_dir"
+          sha256sum "$archive" > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          printf 'sha256=%s\n' "$(cut -d ' ' -f1 SHA256SUMS)" >> "$GITHUB_OUTPUT"
+          printf 'artifact_name=outlands-workspace-%s-source-attempt-%s\n' "$RELEASE_VERSION" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          printf 'Source commit %s\n' "$SOURCE_COMMIT"
+          cat SHA256SUMS
+
+      - name: Upload the archive and checksum for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.package.outputs.artifact_name }}
+          path: ${{ runner.temp }}/workspace-release/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  verify:
+    name: Verify archive in Chromium (Python ${{ matrix.python-version }})
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - name: Download the exact build artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: ${{ runner.temp }}/workspace-release
+
+      - name: Verify and extract the archived source
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.archive_sha }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/workspace-release"
+          archive="outlands-workspace-$RELEASE_VERSION.tar.gz"
+          test "$(cat SHA256SUMS)" = "$EXPECTED_SHA256  $archive"
+          sha256sum --check SHA256SUMS
+          tar_path="$RUNNER_TEMP/workspace-source.tar"
+          gzip -dc "$archive" > "$tar_path"
+          test "$(git get-tar-commit-id < "$tar_path")" = "$SOURCE_COMMIT"
+          mkdir -m 700 "$RUNNER_TEMP/workspace-extracted"
+          tar -xf "$tar_path" -C "$RUNNER_TEMP/workspace-extracted"
+
+      - name: Set up the selected Python version
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Playwright and Chromium
+        run: |
+          playwright_dir="$RUNNER_TEMP/workspace-playwright"
+          npm install --prefix "$playwright_dir" --no-save --ignore-scripts --package-lock=false playwright@1.64.1
+          "$playwright_dir/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Run quickstart and recovery from the archive in Chromium
+        env:
+          EXPECTED_PYTHON: ${{ matrix.python-version }}
+        run: |
+          python3 --version
+          test "$(python3 -I -B -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')" = "$EXPECTED_PYTHON"
+          cd "$RUNNER_TEMP/workspace-extracted/outlands-workspace-$RELEASE_VERSION"
+          NODE_PATH="$RUNNER_TEMP/workspace-playwright/node_modules" \
+            node --test modules/reference-systems/check_quickstart_browser.js
