@@ -1,0 +1,90 @@
+{
+  "controller": "lab-controller",
+  "workers": ["service-worker", "job-worker"],
+  "target_version": "v1.34.2+k3s1",
+  "upgrade_completed_at": 1900000200,
+  "evaluated_at": 1900000300,
+  "max_evidence_age_seconds": 60,
+  "service": "catalog-view",
+  "expected_ready_backends": [
+    {"id": "catalog-service", "worker": "service-worker", "revision": "catalog-v2"},
+    {"id": "catalog-job", "worker": "job-worker", "revision": "catalog-v2"}
+  ],
+  "cases": [
+    {
+      "id": "fleet_verified",
+      "node_observations": {
+        "lab-controller": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000280},
+        "service-worker": {"version": "v1.34.2+k3s1", "ready": true, "schedulable": true, "observed_at": 1900000285},
+        "job-worker": {"version": "v1.34.2+k3s1", "ready": true, "schedulable": true, "observed_at": 1900000290}
+      },
+      "endpoint_snapshot": {
+        "service": "catalog-view",
+        "observed_at": 1900000240,
+        "backends": [
+          {"id": "catalog-service", "worker": "service-worker", "revision": "catalog-v2", "ready": true},
+          {"id": "catalog-job", "worker": "job-worker", "revision": "catalog-v2", "ready": true}
+        ]
+      },
+      "expected": {
+        "decision": "ready_for_review",
+        "reason": "fleet_and_ready_backends_verified",
+        "nodes_pending_evidence": [],
+        "workers_pending_scheduling": [],
+        "missing_ready_backends": [],
+        "unexpected_ready_backends": []
+      }
+    },
+    {
+      "id": "worker_still_cordoned",
+      "node_observations": {
+        "lab-controller": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000280},
+        "service-worker": {"version": "v1.34.2+k3s1", "ready": true, "schedulable": true, "observed_at": 1900000285},
+        "job-worker": {"version": "v1.34.2+k3s1", "ready": true, "schedulable": false, "observed_at": 1900000290}
+      },
+      "endpoint_snapshot": {
+        "service": "catalog-view",
+        "observed_at": 1900000240,
+        "backends": [
+          {"id": "catalog-service", "worker": "service-worker", "revision": "catalog-v2", "ready": true},
+          {"id": "catalog-job", "worker": "job-worker", "revision": "catalog-v2", "ready": true}
+        ]
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "worker_scheduling_unverified",
+        "nodes_pending_evidence": [],
+        "workers_pending_scheduling": ["job-worker"],
+        "missing_ready_backends": null,
+        "unexpected_ready_backends": null
+      }
+    },
+    {
+      "id": "previous_rollout_backend_ready",
+      "node_observations": {
+        "lab-controller": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000280},
+        "service-worker": {"version": "v1.34.2+k3s1", "ready": true, "schedulable": true, "observed_at": 1900000285},
+        "job-worker": {"version": "v1.34.2+k3s1", "ready": true, "schedulable": true, "observed_at": 1900000290}
+      },
+      "endpoint_snapshot": {
+        "service": "catalog-view",
+        "observed_at": 1900000240,
+        "backends": [
+          {"id": "catalog-service", "worker": "service-worker", "revision": "catalog-v2", "ready": true},
+          {"id": "catalog-job", "worker": "job-worker", "revision": "catalog-v2", "ready": true},
+          {"id": "catalog-old", "worker": "job-worker", "revision": "catalog-v1", "ready": true}
+        ]
+      },
+      "expected": {
+        "decision": "blocked",
+        "reason": "ready_backend_set_mismatch",
+        "nodes_pending_evidence": [],
+        "workers_pending_scheduling": [],
+        "missing_ready_backends": [],
+        "unexpected_ready_backends": [
+          {"id": "catalog-old", "worker": "job-worker", "revision": "catalog-v1"}
+        ]
+      }
+    }
+  ]
+}
