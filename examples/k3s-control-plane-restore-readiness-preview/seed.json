@@ -1,0 +1,64 @@
+{
+  "expected_inventory": {
+    "fleet_id": "lab-fleet",
+    "inventory": [
+      ["job-worker", "worker"],
+      ["lab-controller", "control-plane"],
+      ["service-worker", "worker"]
+    ]
+  },
+  "expected_backup_sha256": "352570555c78d4eb349f7c865710249f130f0ccbd63ae5f0fbf466f849abb60e",
+  "restore_completed_at": 1900000260,
+  "evaluated_at": 1900000300,
+  "max_evidence_age_seconds": 60,
+  "cases": [
+    {
+      "id": "verified_restore_and_workers",
+      "corrupt_backup": false,
+      "observations": {
+        "job-worker": {"fleet_id": "lab-fleet", "ready": true, "observed_at": 1900000280},
+        "service-worker": {"fleet_id": "lab-fleet", "ready": true, "observed_at": 1900000270}
+      },
+      "expected": {
+        "decision": "ready_for_review",
+        "reason": "restore_and_worker_evidence_verified",
+        "backup_hash_matches": true,
+        "restore_created": true,
+        "restored_inventory_matches": true,
+        "restored_inventory_rows": 3,
+        "workers_pending": []
+      }
+    },
+    {
+      "id": "corrupted_backup_rejected",
+      "corrupt_backup": true,
+      "observations": {},
+      "expected": {
+        "decision": "rejected",
+        "reason": "backup_hash_mismatch",
+        "backup_hash_matches": false,
+        "restore_created": false,
+        "restored_inventory_matches": null,
+        "restored_inventory_rows": 0,
+        "workers_pending": null
+      }
+    },
+    {
+      "id": "restored_inventory_incomplete_worker_evidence",
+      "corrupt_backup": false,
+      "observations": {
+        "job-worker": {"fleet_id": "lab-fleet", "ready": true, "observed_at": 1900000259},
+        "service-worker": {"fleet_id": "lab-fleet", "ready": true, "observed_at": 1900000270}
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "worker_evidence_incomplete_after_restore",
+        "backup_hash_matches": true,
+        "restore_created": true,
+        "restored_inventory_matches": true,
+        "restored_inventory_rows": 3,
+        "workers_pending": ["job-worker"]
+      }
+    }
+  ]
+}

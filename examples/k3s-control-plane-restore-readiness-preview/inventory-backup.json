@@ -1,0 +1,8 @@
+{
+  "fleet_id": "lab-fleet",
+  "inventory": [
+    ["job-worker", "worker"],
+    ["lab-controller", "control-plane"],
+    ["service-worker", "worker"]
+  ]
+}

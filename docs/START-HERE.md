@@ -65,6 +65,7 @@ plan for its persistent data.
 | [K3s Worker Maintenance Drain Preview](../examples/k3s-worker-maintenance-drain-preview/README.md) | Preview whether a workload can move before maintenance, with availability and local storage checks. |
 | [K3s Worker Return-to-Service Preview](../examples/k3s-worker-return-to-service-preview/README.md) | Review fresh Ready evidence and a passing post-maintenance probe for the returning worker. |
 | [K3s Control Plane Outage and Recovery Preview](../examples/k3s-control-plane-outage-recovery-preview/README.md) | Review fresh evidence from both workers after the fictional API recovers. |
+| [K3s Control Plane Restore Readiness Preview](../examples/k3s-control-plane-restore-readiness-preview/README.md) | Verify a fictional inventory backup, disposable restore, and fresh worker evidence. |
 | [K3s Worker Loss and Failover Preview](../examples/k3s-worker-loss-failover-preview/README.md) | Review fictional replacement evidence after an unplanned worker outage. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
