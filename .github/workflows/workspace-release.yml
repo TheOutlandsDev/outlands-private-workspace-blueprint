@@ -1,0 +1,176 @@
+name: Workspace release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verify a public release or publish a reviewed dry run
+        type: choice
+        required: true
+        default: verify-only
+        options:
+          - verify-only
+          - publish
+      version:
+        description: Exact release version (for example v0.1.1)
+        type: string
+        required: true
+      commit:
+        description: Full source commit SHA from main history
+        type: string
+        required: true
+      sha256:
+        description: Reviewed SHA-256 of the source archive
+        type: string
+        required: true
+      dry_run_id:
+        description: Successful Workspace release dry-run ID, required for publish
+        type: string
+      confirmation:
+        description: Retype the exact release version to authorize publication
+        type: string
+      release_notes:
+        description: Reviewed release notes, required for publish
+        type: string
+  pull_request:
+    paths:
+      - .github/workflows/workspace-release.yml
+      - scripts/workspace_release.py
+
+permissions:
+  contents: read
+
+env:
+  # Pull requests always exercise the existing public release in verify-only mode.
+  RELEASE_VERSION: ${{ github.event_name == 'pull_request' && 'v0.1.1' || inputs.version }}
+  SOURCE_COMMIT: ${{ github.event_name == 'pull_request' && '32de3ea3eb42acf79f506bc9383b79c1c3b034a2' || inputs.commit }}
+  EXPECTED_SHA256: ${{ github.event_name == 'pull_request' && 'fe8d58c262c744b3f43695c8bf2129ba9aa7503539cc3a546fdef867749ba451' || inputs.sha256 }}
+
+jobs:
+  prepare:
+    name: Validate the approved dry run
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      artifact_id: ${{ steps.dry_run.outputs.artifact_id }}
+    steps:
+      - name: Require explicit publication approval from main
+        env:
+          PUBLISH_CONFIRMATION: ${{ inputs.confirmation }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main || "$PUBLISH_CONFIRMATION" != "$RELEASE_VERSION" || -z "$RELEASE_NOTES" ]]; then
+            printf '%s\n' 'Dispatch from main with the exact version as confirmation and the reviewed notes.' >&2
+            exit 1
+          fi
+
+      - name: Check out the release helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Locate the exact artifact from the successful dry-run attempt
+        id: dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN_ID: ${{ inputs.dry_run_id }}
+        shell: bash
+        run: |
+          artifact_id="$(python3 -I -B scripts/workspace_release.py resolve-artifact "$DRY_RUN_ID")"
+          printf 'artifact_id=%s\n' "$artifact_id" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish the reviewed archive and checksum
+    needs: prepare
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'publish'
+    concurrency:
+      group: workspace-publish-${{ inputs.version }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Check out the release helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the approved dry-run artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          run-id: ${{ inputs.dry_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/workspace-release
+
+      - name: Check the pin and checksum, stage exact assets, and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_CONFIRMATION: ${{ inputs.confirmation }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        run: python3 -I -B scripts/workspace_release.py publish "$RUNNER_TEMP/workspace-release"
+
+  verify:
+    name: Public release in Chromium (Python ${{ matrix.python-version }})
+    needs: publish
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'pull_request'
+      || inputs.mode == 'verify-only' || needs.publish.result == 'success') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - name: Check out the release helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download and verify the public assets anonymously
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B scripts/workspace_release.py verify-public "$RUNNER_TEMP/workspace-public"
+
+      - name: Rehearse the checksum and overwrite rejection paths
+        if: (github.event_name == 'pull_request' || inputs.mode == 'verify-only') && matrix.python-version == '3.12'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B scripts/workspace_release.py rehearse-guards "$RUNNER_TEMP/workspace-public"
+
+      - name: Extract the verified public archive
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/workspace-public"
+          tar -xzf "outlands-workspace-$RELEASE_VERSION.tar.gz"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Playwright and Chromium
+        shell: bash
+        run: |
+          playwright_dir="$RUNNER_TEMP/workspace-playwright"
+          npm install --prefix "$playwright_dir" --no-save --ignore-scripts --package-lock=false playwright@1.64.1
+          "$playwright_dir/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Run the quickstart and recovery tests from the public archive
+        env:
+          EXPECTED_PYTHON: ${{ matrix.python-version }}
+        shell: bash
+        run: |
+          python3 --version
+          test "$(python3 -I -B -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')" = "$EXPECTED_PYTHON"
+          cd "$RUNNER_TEMP/workspace-public/outlands-workspace-$RELEASE_VERSION"
+          NODE_PATH="$RUNNER_TEMP/workspace-playwright/node_modules" \
+            node --test modules/reference-systems/check_quickstart_browser.js
