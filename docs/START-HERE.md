@@ -68,6 +68,7 @@ plan for its persistent data.
 | [K3s Control Plane Restore Readiness Preview](../examples/k3s-control-plane-restore-readiness-preview/README.md) | Verify a fictional inventory backup, disposable restore, and fresh worker evidence. |
 | [K3s Worker Loss and Failover Preview](../examples/k3s-worker-loss-failover-preview/README.md) | Review fictional replacement evidence after an unplanned worker outage. |
 | [K3s Service Endpoint Failover Verification](../examples/k3s-service-endpoint-failover-verification/README.md) | Verify fresh endpoint evidence and workload identity after a fictional failover. |
+| [K3s Rolling Upgrade Readiness Preview](../examples/k3s-rolling-upgrade-readiness-preview/README.md) | Check target version and fresh readiness evidence before reviewing the next fictional worker upgrade. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.

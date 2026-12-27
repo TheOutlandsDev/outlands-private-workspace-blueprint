@@ -1,0 +1,57 @@
+{
+  "controller": "lab-controller",
+  "worker_order": ["service-worker", "job-worker"],
+  "target_version": "v1.34.2+k3s1",
+  "evaluated_at": 1900000300,
+  "max_evidence_age_seconds": 60,
+  "cases": [
+    {
+      "id": "prior_nodes_verified",
+      "candidate_worker": "job-worker",
+      "node_observations": {
+        "lab-controller": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000285},
+        "service-worker": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000240},
+        "job-worker": {"version": "v1.33.6+k3s1", "ready": true, "observed_at": 1900000290}
+      },
+      "expected": {
+        "decision": "ready_for_review",
+        "reason": "prior_nodes_verified_at_target_version",
+        "candidate_worker": "job-worker",
+        "verified_prerequisites": ["lab-controller", "service-worker"],
+        "blocking_evidence": null
+      }
+    },
+    {
+      "id": "prior_worker_evidence_stale",
+      "candidate_worker": "job-worker",
+      "node_observations": {
+        "lab-controller": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000285},
+        "service-worker": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000239},
+        "job-worker": {"version": "v1.33.6+k3s1", "ready": true, "observed_at": 1900000290}
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "prerequisite_evidence_missing_or_stale",
+        "candidate_worker": "job-worker",
+        "verified_prerequisites": ["lab-controller"],
+        "blocking_evidence": {"node": "service-worker", "version": "v1.34.2+k3s1", "age_seconds": 61}
+      }
+    },
+    {
+      "id": "controller_still_on_old_version",
+      "candidate_worker": "service-worker",
+      "node_observations": {
+        "lab-controller": {"version": "v1.33.6+k3s1", "ready": true, "observed_at": 1900000285},
+        "service-worker": {"version": "v1.33.6+k3s1", "ready": true, "observed_at": 1900000290},
+        "job-worker": {"version": "v1.33.6+k3s1", "ready": true, "observed_at": 1900000290}
+      },
+      "expected": {
+        "decision": "blocked",
+        "reason": "prerequisite_version_mismatch",
+        "candidate_worker": "service-worker",
+        "verified_prerequisites": [],
+        "blocking_evidence": {"node": "lab-controller", "version": "v1.33.6+k3s1", "age_seconds": 15}
+      }
+    }
+  ]
+}
