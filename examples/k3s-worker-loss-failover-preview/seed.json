@@ -1,0 +1,78 @@
+{
+  "controller": "lab-controller",
+  "source_worker": "service-worker",
+  "alternate_worker": "job-worker",
+  "evaluated_at": 1900000300,
+  "max_evidence_age_seconds": 60,
+  "api_probe": {"available": true, "observed_at": 1900000295},
+  "alternate_available": {"cpu_millicores": 1200, "memory_mib": 768},
+  "workloads": {
+    "catalog-view": {
+      "id": "catalog-view",
+      "kind": "stateless",
+      "replica_safe": true,
+      "requests": {"cpu_millicores": 500, "memory_mib": 384}
+    },
+    "inventory-writer": {
+      "id": "inventory-writer",
+      "kind": "single_writer",
+      "requests": {"cpu_millicores": 500, "memory_mib": 384},
+      "checkpoint_id": "checkpoint-0042",
+      "checkpoint_text": "fictional-inventory-checkpoint-0042\n"
+    }
+  },
+  "cases": [
+    {
+      "id": "stale_source_evidence",
+      "workload": "catalog-view",
+      "worker_observations": {
+        "service-worker": {"status": "unreachable", "observed_at": 1900000239},
+        "job-worker": {"status": "ready", "observed_at": 1900000290}
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "source_observation_missing_or_stale",
+        "source_observation_age_seconds": 61,
+        "restore_receipt_matches": null,
+        "proposed_replacement_worker": null
+      }
+    },
+    {
+      "id": "replica_safe_stateless",
+      "workload": "catalog-view",
+      "worker_observations": {
+        "service-worker": {"status": "unreachable", "observed_at": 1900000240},
+        "job-worker": {"status": "ready", "observed_at": 1900000290}
+      },
+      "expected": {
+        "decision": "ready_for_review",
+        "reason": "replica_safe_stateless_replacement",
+        "source_observation_age_seconds": 60,
+        "restore_receipt_matches": null,
+        "proposed_replacement_worker": "job-worker"
+      }
+    },
+    {
+      "id": "single_writer_unfenced",
+      "workload": "inventory-writer",
+      "worker_observations": {
+        "service-worker": {"status": "unreachable", "observed_at": 1900000240},
+        "job-worker": {"status": "ready", "observed_at": 1900000290}
+      },
+      "source_write_isolation_confirmed": null,
+      "restore_receipt": {
+        "workload": "inventory-writer",
+        "target_worker": "job-worker",
+        "checkpoint_id": "checkpoint-0042",
+        "sha256": "85dd1a01e86ca6368ebc21949ee51b88185d77d1bfd97bcc7d4b5e6f5ddf948e"
+      },
+      "expected": {
+        "decision": "blocked",
+        "reason": "source_write_isolation_unverified",
+        "source_observation_age_seconds": 60,
+        "restore_receipt_matches": true,
+        "proposed_replacement_worker": null
+      }
+    }
+  ]
+}
