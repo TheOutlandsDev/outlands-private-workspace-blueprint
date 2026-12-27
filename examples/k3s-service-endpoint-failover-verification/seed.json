@@ -1,0 +1,56 @@
+{
+  "controller": "lab-controller",
+  "former_worker": "service-worker",
+  "replacement_worker": "job-worker",
+  "expected_workload_id": "catalog-view-v2",
+  "failover_at": 1900000200,
+  "evaluated_at": 1900000300,
+  "max_evidence_age_seconds": 60,
+  "cases": [
+    {
+      "id": "replacement_identity_matches",
+      "endpoint": {"worker": "job-worker", "ready": true, "observed_at": 1900000240},
+      "response_workload_id": "catalog-view-v2",
+      "expected": {
+        "decision": "passed",
+        "reason": "replacement_endpoint_identity_verified",
+        "endpoint_worker": "job-worker",
+        "endpoint_evidence_age_seconds": 60,
+        "probe_attempts": 1,
+        "http_status": 200,
+        "observed_workload_id": "catalog-view-v2",
+        "listener_closed": true
+      }
+    },
+    {
+      "id": "former_worker_endpoint_stale",
+      "endpoint": {"worker": "service-worker", "ready": true, "observed_at": 1900000239},
+      "response_workload_id": "catalog-view-v2",
+      "expected": {
+        "decision": "hold",
+        "reason": "endpoint_evidence_missing_or_stale",
+        "endpoint_worker": "service-worker",
+        "endpoint_evidence_age_seconds": 61,
+        "probe_attempts": 0,
+        "http_status": null,
+        "observed_workload_id": null,
+        "listener_closed": null
+      }
+    },
+    {
+      "id": "wrong_workload_http_200",
+      "endpoint": {"worker": "job-worker", "ready": true, "observed_at": 1900000240},
+      "response_workload_id": "archive-view-v1",
+      "expected": {
+        "decision": "rejected",
+        "reason": "workload_identity_not_verified",
+        "endpoint_worker": "job-worker",
+        "endpoint_evidence_age_seconds": 60,
+        "probe_attempts": 1,
+        "http_status": 200,
+        "observed_workload_id": "archive-view-v1",
+        "listener_closed": true
+      }
+    }
+  ]
+}
