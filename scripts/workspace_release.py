@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -195,17 +196,29 @@ def publish(release, directory, token):
     print(published["html_url"])
 
 
+def download_public_asset(url):
+    for attempt in range(3):
+        try:
+            return fetch(url)
+        except ReleaseError:
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
 def verify_public(release, directory):
     repo = os.environ["GITHUB_REPOSITORY"]
-    metadata = api(f"releases/tags/{release.version}")
-    tag = api(f"git/ref/tags/{release.version}")["object"]
+    # Use the runner token for API rate limits. Asset downloads remain anonymous.
+    token = os.environ.get("GH_TOKEN")
+    metadata = api(f"releases/tags/{release.version}", token=token)
+    tag = api(f"git/ref/tags/{release.version}", token=token)["object"]
     if (metadata["draft"] or metadata["prerelease"] or metadata["tag_name"] != release.version
             or tag["type"] != "commit" or tag["sha"] != release.commit):
         raise ReleaseError("The public release or tag does not match the pinned source commit.")
     directory.mkdir(parents=True)
     for name in (release.archive, "SHA256SUMS"):
         url = f"https://github.com/{repo}/releases/download/{release.version}/{name}"
-        (directory / name).write_bytes(fetch(url))
+        (directory / name).write_bytes(download_public_asset(url))
     manifest = verify_archive(release, directory)
     verify_asset_metadata(release, manifest, metadata)
     print(f"Anonymous download, checksum, and source commit verified for {release.version}.")
@@ -238,7 +251,7 @@ def rehearse_guards(release, directory):
             "The archive SHA-256 does not match the reviewed checksum.",
         )
     expect_block(
-        lambda: require_unused_version(release),
+        lambda: require_unused_version(release, os.environ.get("GH_TOKEN")),
         f"Refusing to overwrite {release.version}: existing release and tag.",
     )
 

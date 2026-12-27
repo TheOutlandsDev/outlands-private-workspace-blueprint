@@ -136,10 +136,14 @@ jobs:
           persist-credentials: false
 
       - name: Download and verify the public assets anonymously
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 -I -B scripts/workspace_release.py verify-public "$RUNNER_TEMP/workspace-public"
 
       - name: Rehearse the checksum and overwrite rejection paths
         if: (github.event_name == 'pull_request' || inputs.mode == 'verify-only') && matrix.python-version == '3.12'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 -I -B scripts/workspace_release.py rehearse-guards "$RUNNER_TEMP/workspace-public"
 
       - name: Extract the verified public archive
