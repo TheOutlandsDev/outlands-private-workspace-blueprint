@@ -155,6 +155,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Worker Loss and Failover Preview](../examples/k3s-worker-loss-failover-preview/README.md)
 - [K3s Service Endpoint Failover Verification](../examples/k3s-service-endpoint-failover-verification/README.md)
 - [K3s Rolling Upgrade Readiness Preview](../examples/k3s-rolling-upgrade-readiness-preview/README.md)
+- [K3s Upgrade Failure Recovery Preview](../examples/k3s-upgrade-failure-recovery-preview/README.md)
 - [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md)
 - [Python Container Baseline](../examples/python-container-baseline/README.md)
 - [Python Service Template metrics replay](../examples/python-service-metrics/README.md)

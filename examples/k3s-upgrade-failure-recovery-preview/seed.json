@@ -1,0 +1,70 @@
+{
+  "controller": "lab-controller",
+  "upgraded_worker": "service-worker",
+  "next_worker": "job-worker",
+  "prior_version": "v1.33.6+k3s1",
+  "target_version": "v1.34.2+k3s1",
+  "upgraded_at": 1900000240,
+  "evaluated_at": 1900000300,
+  "max_evidence_age_seconds": 60,
+  "workload": "catalog-view",
+  "checkpoint": {
+    "id": "checkpoint-07",
+    "content": "fictional catalog checkpoint 07 before worker upgrade\n"
+  },
+  "node_observations": {
+    "lab-controller": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000280},
+    "service-worker": {"version": "v1.34.2+k3s1", "ready": true, "observed_at": 1900000270},
+    "job-worker": {"version": "v1.33.6+k3s1", "ready": true, "observed_at": 1900000285}
+  },
+  "cases": [
+    {
+      "id": "probe_passed",
+      "probe": {"worker": "service-worker", "workload": "catalog-view", "passed": true, "observed_at": 1900000290},
+      "expected": {
+        "rollout": "ready_for_review",
+        "reason": "post_upgrade_probe_passed",
+        "next_worker_for_review": "job-worker",
+        "recovery": "not_needed",
+        "receipt_mismatch_fields": [],
+        "nodes_pending_evidence": []
+      }
+    },
+    {
+      "id": "failed_probe_matching_receipt",
+      "probe": {"worker": "service-worker", "workload": "catalog-view", "passed": false, "observed_at": 1900000290},
+      "recovery_receipt": {
+        "worker": "service-worker",
+        "workload": "catalog-view",
+        "checkpoint": "checkpoint-07",
+        "sha256": "21dfff7188e3656f9233994003b2467204599f3a0f399dedf0d34dfc28090d95"
+      },
+      "expected": {
+        "rollout": "hold",
+        "reason": "post_upgrade_probe_failed",
+        "next_worker_for_review": null,
+        "recovery": "ready_for_review",
+        "receipt_mismatch_fields": [],
+        "nodes_pending_evidence": []
+      }
+    },
+    {
+      "id": "failed_probe_wrong_checkpoint",
+      "probe": {"worker": "service-worker", "workload": "catalog-view", "passed": false, "observed_at": 1900000290},
+      "recovery_receipt": {
+        "worker": "service-worker",
+        "workload": "catalog-view",
+        "checkpoint": "checkpoint-06",
+        "sha256": "21dfff7188e3656f9233994003b2467204599f3a0f399dedf0d34dfc28090d95"
+      },
+      "expected": {
+        "rollout": "hold",
+        "reason": "post_upgrade_probe_failed",
+        "next_worker_for_review": null,
+        "recovery": "blocked",
+        "receipt_mismatch_fields": ["checkpoint"],
+        "nodes_pending_evidence": []
+      }
+    }
+  ]
+}
