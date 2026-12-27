@@ -140,13 +140,23 @@ jobs:
         run: '"$RUNNER_TEMP/native-auth/bin/python" -I -B modules/native-auth/run_native.py rehearse'
 
   workspace-quickstart-browser:
+    name: Workspace browser (Python ${{ matrix.python-version }})
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Set up the selected Python version
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
 
       - name: Install Playwright and Chromium
         run: |
@@ -155,6 +165,10 @@ jobs:
           "$playwright_dir/node_modules/.bin/playwright" install --with-deps chromium
 
       - name: Run the workspace quickstart and recovery in Chromium
+        env:
+          EXPECTED_PYTHON: ${{ matrix.python-version }}
         run: |
+          python3 --version
+          test "$(python3 -I -B -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')" = "$EXPECTED_PYTHON"
           NODE_PATH="$RUNNER_TEMP/workspace-playwright/node_modules" \
             node --test modules/reference-systems/check_quickstart_browser.js
