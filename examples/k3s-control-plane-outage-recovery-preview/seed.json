@@ -1,0 +1,53 @@
+{
+  "controller": "lab-controller",
+  "workers": ["service-worker", "job-worker"],
+  "evaluated_at": 1900000300,
+  "max_evidence_age_seconds": 60,
+  "cases": [
+    {
+      "id": "api_unavailable",
+      "api_probe": {"available": false, "observed_at": 1900000295},
+      "api_recovered_at": null,
+      "ready_by_worker": {
+        "service-worker": {"ready": true, "observed_at": 1900000260},
+        "job-worker": {"ready": true, "observed_at": 1900000270}
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "api_unavailable_or_unverified",
+        "workers_pending": ["service-worker", "job-worker"],
+        "worker_evidence": {"service-worker": "deferred", "job-worker": "deferred"}
+      }
+    },
+    {
+      "id": "api_recovered_partial_evidence",
+      "api_probe": {"available": true, "observed_at": 1900000295},
+      "api_recovered_at": 1900000260,
+      "ready_by_worker": {
+        "service-worker": {"ready": true, "observed_at": 1900000270},
+        "job-worker": {"ready": true, "observed_at": 1900000259}
+      },
+      "expected": {
+        "decision": "hold",
+        "reason": "worker_evidence_incomplete_after_api_recovery",
+        "workers_pending": ["job-worker"],
+        "worker_evidence": {"service-worker": "ready", "job-worker": "from_before_recovery"}
+      }
+    },
+    {
+      "id": "api_recovered_fresh_evidence",
+      "api_probe": {"available": true, "observed_at": 1900000295},
+      "api_recovered_at": 1900000260,
+      "ready_by_worker": {
+        "service-worker": {"ready": true, "observed_at": 1900000270},
+        "job-worker": {"ready": true, "observed_at": 1900000280}
+      },
+      "expected": {
+        "decision": "ready_for_review",
+        "reason": "all_workers_ready_after_api_recovery",
+        "workers_pending": [],
+        "worker_evidence": {"service-worker": "ready", "job-worker": "ready"}
+      }
+    }
+  ]
+}
