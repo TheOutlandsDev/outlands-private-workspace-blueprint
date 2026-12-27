@@ -1,0 +1,48 @@
+name: Public Workspace quickstart
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - modules/reference-systems/QUICKSTART.md
+      - scripts/check_workspace_quickstart.py
+      - .github/workflows/workspace-public-quickstart.yml
+  push:
+    branches: [main]
+    paths:
+      - modules/reference-systems/QUICKSTART.md
+      - scripts/check_workspace_quickstart.py
+      - .github/workflows/workspace-public-quickstart.yml
+
+permissions:
+  contents: read
+
+jobs:
+  quickstart:
+    name: Public quickstart (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: '3.10'
+            scenario: supported
+          - python-version: '3.9'
+            scenario: unsupported
+    steps:
+      - name: Check out the quickstart
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Exercise the Bash block from the public quickstart
+        env:
+          QUICKSTART_SCENARIO: ${{ matrix.scenario }}
+        shell: bash
+        run: python3 -I -B scripts/check_workspace_quickstart.py "$QUICKSTART_SCENARIO"
