@@ -1,0 +1,51 @@
+{
+  "plan": {
+    "incident": "fixture-incident",
+    "incident_revision": 3,
+    "recovery": "fixture-recovery",
+    "workload": "fixture-ledger",
+    "controller": "fixture-controller",
+    "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+    "former_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+    "reviewer": "fixture-operator",
+    "handoff_at": 160,
+    "reviewed_at": 340,
+    "alert_max_age": 20,
+    "required_alerts": ["fixture-writer-alert", "fixture-readback-alert"]
+  },
+  "stability": {
+    "incident": "fixture-incident", "recovery": "fixture-recovery",
+    "workload": "fixture-ledger", "controller": "fixture-controller",
+    "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+    "former_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+    "receipt": "fixture-stability",
+    "decision": "pass", "window_ended_at": 320
+  },
+  "alerts": {
+    "resolved": {
+      "incident": "fixture-incident", "recovery": "fixture-recovery",
+      "workload": "fixture-ledger", "controller": "fixture-controller",
+      "snapshot": "fixture-alerts-resolved", "observed_at": 330, "complete": true,
+      "states": {"fixture-writer-alert": "resolved", "fixture-readback-alert": "resolved"}
+    },
+    "still_firing": {
+      "incident": "fixture-incident", "recovery": "fixture-recovery",
+      "workload": "fixture-ledger", "controller": "fixture-controller",
+      "snapshot": "fixture-alerts-firing", "observed_at": 330, "complete": true,
+      "states": {"fixture-writer-alert": "firing", "fixture-readback-alert": "resolved"}
+    }
+  },
+  "approval": {
+    "incident": "fixture-incident", "recovery": "fixture-recovery",
+    "workload": "fixture-ledger", "controller": "fixture-controller",
+    "incident_revision": 3,
+    "reviewer": "fixture-operator", "decision": "approve", "action": "review_incident_closure",
+    "stability_receipt": "fixture-stability", "alert_snapshot": "fixture-alerts-resolved",
+    "approved_at": 335, "expires_at": 350
+  },
+  "cases": [
+    {"name": "current_closure_review", "alerts": "resolved", "approval_changes": {}},
+    {"name": "approval_for_prior_revision", "alerts": "resolved", "approval_changes": {"incident_revision": 2}},
+    {"name": "recovery_alert_still_firing", "alerts": "still_firing", "approval_changes": {"alert_snapshot": "fixture-alerts-firing"}}
+  ]
+}
