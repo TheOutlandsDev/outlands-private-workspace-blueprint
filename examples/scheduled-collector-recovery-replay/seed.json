@@ -1,0 +1,309 @@
+{
+  "fictional": true,
+  "window": {
+    "run_id": "fixture-run-current",
+    "source_id": "fixture-source-a",
+    "previous_snapshot_id": "fixture-snapshot-previous",
+    "repaired_at": 60,
+    "evaluated_at": 125
+  },
+  "cases": [
+    {
+      "id": "fixture-case-verified-scheduled-run",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 105,
+        "payload": "fixture-reading: amber\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "VERIFIED",
+        "reason": "scheduled_snapshot_verified"
+      }
+    },
+    {
+      "id": "fixture-case-manual-success",
+      "receipt": {
+        "run_id": "fixture-run-manual",
+        "source_id": "fixture-source-a",
+        "trigger": "manual",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-manual",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 105,
+        "payload": "fixture-reading: amber\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "PENDING",
+        "reason": "manual_run_only"
+      }
+    },
+    {
+      "id": "fixture-case-receipt-missing",
+      "receipt": null,
+      "snapshot": null,
+      "expected": {
+        "decision": "PENDING",
+        "reason": "scheduled_receipt_missing"
+      }
+    },
+    {
+      "id": "fixture-case-older-receipt",
+      "receipt": {
+        "run_id": "fixture-run-earlier",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-earlier",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 105,
+        "payload": "fixture-reading: amber\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "receipt_wrong_run"
+      }
+    },
+    {
+      "id": "fixture-case-incorrect-source",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-b",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 105,
+        "payload": "fixture-reading: amber\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "snapshot_wrong_source"
+      }
+    },
+    {
+      "id": "fixture-case-truncated-payload",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 105,
+        "payload": "fixture-reading: amber\nfixture-count: "
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "snapshot_size_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-same-size-change",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 105,
+        "payload": "fixture-reading: ivory\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "snapshot_checksum_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-reused-snapshot",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-previous",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-previous",
+        "captured_at": 105,
+        "payload": "fixture-reading: amber\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "snapshot_reused"
+      }
+    },
+    {
+      "id": "fixture-case-scheduled-failure",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "failed",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "scheduled_run_failed"
+      }
+    },
+    {
+      "id": "fixture-case-stale-snapshot",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 94,
+        "payload": "fixture-reading: amber\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "snapshot_stale"
+      }
+    },
+    {
+      "id": "fixture-case-snapshot-missing",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "snapshot_missing"
+      }
+    },
+    {
+      "id": "fixture-case-snapshot-from-earlier-run",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 94,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-earlier",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 105,
+        "payload": "fixture-reading: amber\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "snapshot_wrong_run"
+      }
+    },
+    {
+      "id": "fixture-case-run-started-before-repair",
+      "receipt": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "trigger": "scheduled",
+        "outcome": "success",
+        "started_at": 59,
+        "finished_at": 110,
+        "snapshot_id": "fixture-snapshot-current",
+        "byte_count": 40,
+        "sha256": "fcb294771a1d69a33bfcb44e1251dd2d9f46d9f1936ebcb15c81f62dccad1eb9"
+      },
+      "snapshot": {
+        "run_id": "fixture-run-current",
+        "source_id": "fixture-source-a",
+        "snapshot_id": "fixture-snapshot-current",
+        "captured_at": 105,
+        "payload": "fixture-reading: amber\nfixture-count: 6\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "receipt_outside_recovery_window"
+      }
+    }
+  ]
+}
