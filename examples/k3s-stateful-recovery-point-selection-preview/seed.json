@@ -1,0 +1,203 @@
+{
+  "now": 1900001040,
+  "plan": {
+    "observer": "lab-controller",
+    "source": {
+      "worker": "worker-slate",
+      "workload": "fixture-records",
+      "volume": "fixture-source-volume"
+    },
+    "replacement": {
+      "worker": "worker-amber",
+      "workload": "fixture-records",
+      "volume": "fixture-recovery-volume"
+    },
+    "lineage": "records-history-a",
+    "failover_at": 1900001000,
+    "inventory_max_age_seconds": 60,
+    "max_recovery_gap_seconds": 300
+  },
+  "cases": [
+    {
+      "name": "verified_point_at_five_minute_limit",
+      "inventory": {
+        "observer": "lab-controller",
+        "source": {
+          "worker": "worker-slate",
+          "workload": "fixture-records",
+          "volume": "fixture-source-volume"
+        },
+        "observed_at": 1900001020,
+        "complete": true,
+        "snapshots": [
+          {
+            "id": "older-export",
+            "source": {
+              "worker": "worker-slate",
+              "workload": "fixture-records",
+              "volume": "fixture-source-volume"
+            },
+            "lineage": "records-history-a",
+            "checkpoint": "checkpoint-40",
+            "covered_through": 1900000640,
+            "captured_at": 1900000980
+          },
+          {
+            "id": "boundary-export",
+            "source": {
+              "worker": "worker-slate",
+              "workload": "fixture-records",
+              "volume": "fixture-source-volume"
+            },
+            "lineage": "records-history-a",
+            "checkpoint": "checkpoint-42",
+            "covered_through": 1900000700,
+            "captured_at": 1900000940
+          }
+        ]
+      },
+      "restore_receipts": [
+        {
+          "observer": "lab-controller",
+          "snapshot": "older-export",
+          "checkpoint": "checkpoint-40",
+          "lineage": "records-history-a",
+          "covered_through": 1900000640,
+          "replacement": {
+            "worker": "worker-amber",
+            "workload": "fixture-records",
+            "volume": "fixture-recovery-volume"
+          },
+          "observed_at": 1900001010,
+          "result": "verified"
+        },
+        {
+          "observer": "lab-controller",
+          "snapshot": "boundary-export",
+          "checkpoint": "checkpoint-42",
+          "lineage": "records-history-a",
+          "covered_through": 1900000700,
+          "replacement": {
+            "worker": "worker-amber",
+            "workload": "fixture-records",
+            "volume": "fixture-recovery-volume"
+          },
+          "observed_at": 1900001010,
+          "result": "verified"
+        }
+      ]
+    },
+    {
+      "name": "newest_verified_point_is_six_minutes_old",
+      "inventory": {
+        "observer": "lab-controller",
+        "source": {
+          "worker": "worker-slate",
+          "workload": "fixture-records",
+          "volume": "fixture-source-volume"
+        },
+        "observed_at": 1900001020,
+        "complete": true,
+        "snapshots": [
+          {
+            "id": "older-export",
+            "source": {
+              "worker": "worker-slate",
+              "workload": "fixture-records",
+              "volume": "fixture-source-volume"
+            },
+            "lineage": "records-history-a",
+            "checkpoint": "checkpoint-40",
+            "covered_through": 1900000640,
+            "captured_at": 1900000980
+          }
+        ]
+      },
+      "restore_receipts": [
+        {
+          "observer": "lab-controller",
+          "snapshot": "older-export",
+          "checkpoint": "checkpoint-40",
+          "lineage": "records-history-a",
+          "covered_through": 1900000640,
+          "replacement": {
+            "worker": "worker-amber",
+            "workload": "fixture-records",
+            "volume": "fixture-recovery-volume"
+          },
+          "observed_at": 1900001010,
+          "result": "verified"
+        }
+      ]
+    },
+    {
+      "name": "newer_candidate_has_unverified_restore_evidence",
+      "inventory": {
+        "observer": "lab-controller",
+        "source": {
+          "worker": "worker-slate",
+          "workload": "fixture-records",
+          "volume": "fixture-source-volume"
+        },
+        "observed_at": 1900001020,
+        "complete": true,
+        "snapshots": [
+          {
+            "id": "boundary-export",
+            "source": {
+              "worker": "worker-slate",
+              "workload": "fixture-records",
+              "volume": "fixture-source-volume"
+            },
+            "lineage": "records-history-a",
+            "checkpoint": "checkpoint-42",
+            "covered_through": 1900000700,
+            "captured_at": 1900000940
+          },
+          {
+            "id": "newer-export",
+            "source": {
+              "worker": "worker-slate",
+              "workload": "fixture-records",
+              "volume": "fixture-source-volume"
+            },
+            "lineage": "records-history-a",
+            "checkpoint": "checkpoint-43",
+            "covered_through": 1900000760,
+            "captured_at": 1900000970
+          }
+        ]
+      },
+      "restore_receipts": [
+        {
+          "observer": "lab-controller",
+          "snapshot": "boundary-export",
+          "checkpoint": "checkpoint-42",
+          "lineage": "records-history-a",
+          "covered_through": 1900000700,
+          "replacement": {
+            "worker": "worker-amber",
+            "workload": "fixture-records",
+            "volume": "fixture-recovery-volume"
+          },
+          "observed_at": 1900001010,
+          "result": "verified"
+        },
+        {
+          "observer": "lab-controller",
+          "snapshot": "newer-export",
+          "checkpoint": "checkpoint-43",
+          "lineage": "different-history",
+          "covered_through": 1900000760,
+          "replacement": {
+            "worker": "worker-amber",
+            "workload": "fixture-records",
+            "volume": "fixture-recovery-volume"
+          },
+          "observed_at": 1900001010,
+          "result": "verified"
+        }
+      ]
+    }
+  ]
+}
