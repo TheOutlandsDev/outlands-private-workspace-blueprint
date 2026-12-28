@@ -139,6 +139,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [SQLite WAL backup consistency replay](../examples/sqlite-wal-backup-consistency/README.md)
 - [Storage & Recovery dashboard](../examples/storage-recovery-dashboard/README.md)
 - [Storage headroom replay](../examples/storage-headroom/README.md)
+- [Storage Migration Preflight replay](../examples/storage-migration-preflight/README.md)
 - [Transfer Manifest Planner replay](../examples/transfer-manifest-planner/README.md)
 - [Verified Transfers backup and restore replay](../examples/verified-transfers-replay/README.md)
 - [WebDAV verified transfer replay](../examples/webdav-transfer-replay/README.md)

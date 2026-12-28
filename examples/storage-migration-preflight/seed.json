@@ -1,0 +1,190 @@
+{
+  "fictional": true,
+  "archive_volume": "fixture-archive-volume",
+  "approved_files": {
+    "ledger/transfer.note": "Cedar archive entry A\n",
+    "notes/readme.txt": "Reed packet sealed.\n"
+  },
+  "cases": [
+    {
+      "id": "verified_handoff",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume",
+        "at_review": "fixture-archive-volume"
+      },
+      "dependencies": {
+        "complete": true,
+        "active": [
+          "ledger-queue"
+        ],
+        "protected": [
+          "notes-old/readme.txt"
+        ]
+      },
+      "expected": {
+        "decision": "READY_FOR_REVIEW",
+        "reason": "handoff_evidence_verified"
+      }
+    },
+    {
+      "id": "destination_on_root",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume",
+        "at_review": "fixture-root-volume"
+      },
+      "dependencies": {
+        "complete": true,
+        "active": [
+          "ledger-queue"
+        ],
+        "protected": [
+          "notes-old/readme.txt"
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "destination_volume_mismatch"
+      }
+    },
+    {
+      "id": "mount_evidence_missing",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume"
+      },
+      "dependencies": {
+        "complete": true,
+        "active": [
+          "ledger-queue"
+        ],
+        "protected": [
+          "notes-old/readme.txt"
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "destination_mount_unverified"
+      }
+    },
+    {
+      "id": "same_size_copy_mismatch",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume",
+        "at_review": "fixture-archive-volume"
+      },
+      "dependencies": {
+        "complete": true,
+        "active": [
+          "ledger-queue"
+        ],
+        "protected": [
+          "notes-old/readme.txt"
+        ]
+      },
+      "destination_changes": {
+        "ledger/transfer.note": "Cedar archive entry B\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "copy_unverified"
+      }
+    },
+    {
+      "id": "source_changed_after_copy",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume",
+        "at_review": "fixture-archive-volume"
+      },
+      "dependencies": {
+        "complete": true,
+        "active": [
+          "ledger-queue"
+        ],
+        "protected": [
+          "notes-old/readme.txt"
+        ]
+      },
+      "source_changes": {
+        "notes/readme.txt": "Reed packet opened.\n"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "source_changed_since_verification"
+      }
+    },
+    {
+      "id": "missing_copy_file",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume",
+        "at_review": "fixture-archive-volume"
+      },
+      "dependencies": {
+        "complete": true,
+        "active": [
+          "ledger-queue"
+        ],
+        "protected": [
+          "notes-old/readme.txt"
+        ]
+      },
+      "destination_changes": {
+        "notes/readme.txt": null
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "copy_unverified"
+      }
+    },
+    {
+      "id": "active_reference",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume",
+        "at_review": "fixture-archive-volume"
+      },
+      "dependencies": {
+        "complete": true,
+        "active": [
+          "ledger"
+        ],
+        "protected": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "active_source_reference"
+      }
+    },
+    {
+      "id": "protected_reference",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume",
+        "at_review": "fixture-archive-volume"
+      },
+      "dependencies": {
+        "complete": true,
+        "active": [],
+        "protected": [
+          "notes/readme.txt"
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "protected_source_reference"
+      }
+    },
+    {
+      "id": "dependency_review_incomplete",
+      "destination_volume": {
+        "at_copy": "fixture-archive-volume",
+        "at_review": "fixture-archive-volume"
+      },
+      "dependencies": {
+        "complete": false,
+        "active": [],
+        "protected": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "dependency_review_incomplete"
+      }
+    }
+  ]
+}
