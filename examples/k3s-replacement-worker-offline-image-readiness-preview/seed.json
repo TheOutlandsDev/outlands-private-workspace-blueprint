@@ -1,0 +1,89 @@
+{
+  "now": 1900000300,
+  "replacement": {
+    "name": "service-worker",
+    "approved_uid": "00000000-0000-4000-8000-000000000002",
+    "replacement_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "workload": {
+    "image_pull_policy": "Never",
+    "image": {
+      "repository": "registry.example.invalid/workload/reports",
+      "digest": "sha256:d8bdadee3637f758c8b638c4b2fa98ae30b7cd2589814030ef25a6d0c3fc836d",
+      "platform": "linux/amd64"
+    }
+  },
+  "peers": [
+    {
+      "name": "lab-controller",
+      "uid": "00000000-0000-4000-8000-000000000010",
+      "observed_at": 1900000290,
+      "inventory_complete": true,
+      "images": []
+    },
+    {
+      "name": "job-worker",
+      "uid": "00000000-0000-4000-8000-000000000011",
+      "observed_at": 1900000290,
+      "inventory_complete": true,
+      "images": [
+        {
+          "repository": "registry.example.invalid/workload/reports",
+          "digest": "sha256:d8bdadee3637f758c8b638c4b2fa98ae30b7cd2589814030ef25a6d0c3fc836d",
+          "platform": "linux/amd64"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "pinned_image_present",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "inventory_complete": true,
+        "observed_at": 1900000240,
+        "images": [
+          {
+            "repository": "registry.example.invalid/workload/reports",
+            "digest": "sha256:d8bdadee3637f758c8b638c4b2fa98ae30b7cd2589814030ef25a6d0c3fc836d",
+            "platform": "linux/amd64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "older_digest_on_target",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "inventory_complete": true,
+        "observed_at": 1900000290,
+        "images": [
+          {
+            "repository": "registry.example.invalid/workload/reports",
+            "digest": "sha256:04deb8e35f5294da2752f6cae5690a0012a6abec7557a8a503bba217049230fa",
+            "platform": "linux/amd64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stale_target_inventory",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "inventory_complete": true,
+        "observed_at": 1900000239,
+        "images": [
+          {
+            "repository": "registry.example.invalid/workload/reports",
+            "digest": "sha256:d8bdadee3637f758c8b638c4b2fa98ae30b7cd2589814030ef25a6d0c3fc836d",
+            "platform": "linux/amd64"
+          }
+        ]
+      }
+    }
+  ]
+}
