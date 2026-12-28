@@ -1,0 +1,261 @@
+{
+  "fictional": true,
+  "enrolled_devices": [
+    "fixture-device-a"
+  ],
+  "cases": [
+    {
+      "id": "enrolled-local",
+      "request": {
+        "id": "fixture-request-enrolled-local",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-enrolled-local",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-enrolled-local",
+        "device": "fixture-device-a",
+        "observed_at": 96,
+        "location": "local"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "reason": "enrolled_device_on_local_path"
+      }
+    },
+    {
+      "id": "enrolled-remote",
+      "request": {
+        "id": "fixture-request-enrolled-remote",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-enrolled-remote",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-enrolled-remote",
+        "device": "fixture-device-a",
+        "observed_at": 96,
+        "location": "remote"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "remote_path"
+      }
+    },
+    {
+      "id": "unenrolled-local",
+      "request": {
+        "id": "fixture-request-unenrolled-local",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-unenrolled-local",
+        "device": "fixture-device-b",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-unenrolled-local",
+        "device": "fixture-device-b",
+        "observed_at": 96,
+        "location": "local"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "device_not_enrolled"
+      }
+    },
+    {
+      "id": "missing-identity",
+      "request": {
+        "id": "fixture-request-missing-identity",
+        "evaluated_at": 100
+      },
+      "identity": null,
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-missing-identity",
+        "device": "fixture-device-a",
+        "observed_at": 96,
+        "location": "local"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "identity_missing"
+      }
+    },
+    {
+      "id": "missing-network",
+      "request": {
+        "id": "fixture-request-missing-network",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-missing-network",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "network_missing"
+      }
+    },
+    {
+      "id": "stale-network",
+      "request": {
+        "id": "fixture-request-stale-network",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-stale-network",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-stale-network",
+        "device": "fixture-device-a",
+        "observed_at": 89,
+        "location": "local"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "network_outside_freshness_window"
+      }
+    },
+    {
+      "id": "future-network",
+      "request": {
+        "id": "fixture-request-future-network",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-future-network",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-future-network",
+        "device": "fixture-device-a",
+        "observed_at": 101,
+        "location": "local"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "network_outside_freshness_window"
+      }
+    },
+    {
+      "id": "untrusted-network-source",
+      "request": {
+        "id": "fixture-request-untrusted-network-source",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-untrusted-network-source",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-untrusted-network-source",
+        "device": "fixture-device-a",
+        "observed_at": 96,
+        "location": "local"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "network_untrusted_source"
+      }
+    },
+    {
+      "id": "unknown-location",
+      "request": {
+        "id": "fixture-request-unknown-location",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-unknown-location",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-unknown-location",
+        "device": "fixture-device-a",
+        "observed_at": 96,
+        "location": "unknown"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "network_location_unknown"
+      }
+    },
+    {
+      "id": "other-network-device",
+      "request": {
+        "id": "fixture-request-other-network-device",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-other-network-device",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-other-network-device",
+        "device": "fixture-device-b",
+        "observed_at": 96,
+        "location": "local"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "network_device_mismatch"
+      }
+    },
+    {
+      "id": "other-network-request",
+      "request": {
+        "id": "fixture-request-other-network-request",
+        "evaluated_at": 100
+      },
+      "identity": {
+        "source": "fixture-identity-verifier",
+        "request_id": "fixture-request-other-network-request",
+        "device": "fixture-device-a",
+        "observed_at": 85
+      },
+      "network": {
+        "source": "fixture-site-observer",
+        "request_id": "fixture-request-separate",
+        "device": "fixture-device-a",
+        "observed_at": 96,
+        "location": "local"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "network_request_mismatch"
+      }
+    }
+  ]
+}

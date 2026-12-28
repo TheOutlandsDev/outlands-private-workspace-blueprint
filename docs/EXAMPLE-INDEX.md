@@ -27,6 +27,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [Node Command replay](../examples/node-command-replay/README.md)
 - [OUTLANDS · Fictional app tour](../examples/app-tour/README.md)
 - [Private entry route recovery replay](../examples/private-entry-recovery/README.md)
+- [Private File Share Admission replay](../examples/private-file-share-admission-replay/README.md)
 - [Service registry reconciliation replay](../examples/service-registry-reconciliation/README.md)
 - [System Atlas snapshot refresh replay](../examples/system-atlas-refresh/README.md)
 
