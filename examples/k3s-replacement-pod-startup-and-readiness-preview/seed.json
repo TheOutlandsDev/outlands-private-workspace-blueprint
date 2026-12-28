@@ -1,0 +1,125 @@
+{
+  "now": 1900000300,
+  "plan": {
+    "observer": "lab-controller",
+    "namespace": "fixture-reports",
+    "pod_uid": "00000000-0000-4000-8000-000000000020",
+    "worker_uid": "00000000-0000-4000-8000-000000000002",
+    "container_name": "reports",
+    "replacement_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "cases": [
+    {
+      "name": "replacement_ready",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000240,
+        "pods": [
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000019",
+            "worker_uid": "00000000-0000-4000-8000-000000000011",
+            "phase": "Running",
+            "ready": true,
+            "application_container": {
+              "name": "reports",
+              "state": "Running",
+              "reason": null,
+              "started": true,
+              "restart_count": 0
+            }
+          },
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000020",
+            "worker_uid": "00000000-0000-4000-8000-000000000002",
+            "phase": "Running",
+            "ready": true,
+            "application_container": {
+              "name": "reports",
+              "state": "Running",
+              "reason": null,
+              "started": true,
+              "restart_count": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "running_not_ready",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000290,
+        "pods": [
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000019",
+            "worker_uid": "00000000-0000-4000-8000-000000000011",
+            "phase": "Running",
+            "ready": true,
+            "application_container": {
+              "name": "reports",
+              "state": "Running",
+              "reason": null,
+              "started": true,
+              "restart_count": 0
+            }
+          },
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000020",
+            "worker_uid": "00000000-0000-4000-8000-000000000002",
+            "phase": "Running",
+            "ready": false,
+            "application_container": {
+              "name": "reports",
+              "state": "Running",
+              "reason": null,
+              "started": true,
+              "restart_count": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "replacement_restart_backoff",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000290,
+        "pods": [
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000019",
+            "worker_uid": "00000000-0000-4000-8000-000000000011",
+            "phase": "Running",
+            "ready": true,
+            "application_container": {
+              "name": "reports",
+              "state": "Running",
+              "reason": null,
+              "started": true,
+              "restart_count": 0
+            }
+          },
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000020",
+            "worker_uid": "00000000-0000-4000-8000-000000000002",
+            "phase": "Running",
+            "ready": false,
+            "application_container": {
+              "name": "reports",
+              "state": "Waiting",
+              "reason": "CrashLoopBackOff",
+              "started": false,
+              "restart_count": 3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
