@@ -54,18 +54,69 @@ function runState(launcher, ...args) {
   return { exitCode: result.status, result: JSON.parse(result.stdout).result };
 }
 
+function releasedRestoreError(launcher, snapshot, destination) {
+  // The CLI reports REVIEW for all state errors. Confirm the reason in the released implementation.
+  return execFileSync('python3', ['-I', '-B', '-c', `
+import sys
+sys.path.insert(0, sys.argv[1])
+from state_store import restore
+try:
+    with restore(sys.argv[2], sys.argv[3]):
+        raise AssertionError('Restore unexpectedly succeeded')
+except FileExistsError as error:
+    if error.filename != sys.argv[3]:
+        raise
+    print('destination exists')
+except ValueError as error:
+    if str(error) != 'backup checksum':
+        raise
+    print(str(error))
+`, dirname(launcher), snapshot, destination], { encoding: 'utf8', timeout: 10_000 }).trim();
+}
+
 async function stateFingerprint(directory) {
   const entries = ['.', ...(await readdir(directory, { recursive: true })).sort()];
   return Promise.all(entries.map(async name => {
     const path = join(directory, name);
     const info = await lstat(path);
-    assert.ok(info.isDirectory() || info.isFile(), 'Unexpected entry in the original state.');
+    assert.ok(info.isDirectory() || info.isFile(), 'Unexpected entry in the state directory.');
     const digest = info.isFile() ? createHash('sha256').update(await readFile(path)).digest('hex') : null;
     return { name, mode: info.mode, digest };
   }));
 }
 
-async function verifyBadSnapshot(t, stateRoot, archive) {
+async function verifyRestoreOverwrite(t, launcher, checkDir, existing) {
+  const incomingSource = join(checkDir, 'incoming-source');
+  const incomingPath = join(checkDir, 'incoming.json');
+  assert.deepEqual(runState(launcher, 'init', '--directory', incomingSource),
+    { exitCode: 0, result: 'PASS' });
+  assert.deepEqual(runState(launcher, 'backup', '--directory', incomingSource, '--output', incomingPath),
+    { exitCode: 0, result: 'PASS' });
+  const incoming = await readFile(incomingPath);
+  assert.equal(JSON.parse(incoming.toString('utf8')).payload.scenario, 'fresh');
+  const originalSnapshot = await readFile(existing.snapshot);
+  const originalDestination = await stateFingerprint(existing.directory);
+
+  assert.deepEqual(runState(launcher, 'restore', '--input', incomingPath, '--directory', existing.directory),
+    { exitCode: 1, result: 'REVIEW' });
+  assert.equal(releasedRestoreError(launcher, incomingPath, existing.directory), 'destination exists');
+  assert.deepEqual(await stateFingerprint(existing.directory), originalDestination,
+    'The existing stale destination changed after refusal.');
+  assert.ok((await readFile(existing.snapshot)).equals(originalSnapshot), 'The original snapshot changed.');
+  assert.ok((await readFile(incomingPath)).equals(incoming), 'The incoming snapshot changed.');
+  t.diagnostic('The released restore refused the existing stale destination and preserved its files and both snapshots.');
+
+  const freshDestination = join(checkDir, 'incoming-restored');
+  const roundTrip = join(checkDir, 'incoming-restored.json');
+  assert.deepEqual(runState(launcher, 'restore', '--input', incomingPath, '--directory', freshDestination),
+    { exitCode: 0, result: 'PASS' });
+  assert.deepEqual(runState(launcher, 'backup', '--directory', freshDestination, '--output', roundTrip),
+    { exitCode: 0, result: 'PASS' });
+  assert.ok((await readFile(roundTrip)).equals(incoming), 'The fresh destination did not reproduce the incoming snapshot.');
+  t.diagnostic('The same incoming snapshot restored to a fresh directory and reproduced its saved fresh state.');
+}
+
+async function verifyRestoreSafeguards(t, stateRoot, archive) {
   const launcher = join(stateRoot, archive.replace(/\.tar\.gz$/, ''), 'modules/reference-systems/run.py');
   const source = join(stateRoot, 'source');
   const checkDir = await mkdtemp(join(stateRoot, 'snapshot-check-'));
@@ -87,20 +138,7 @@ async function verifyBadSnapshot(t, stateRoot, archive) {
     { exitCode: 1, result: 'REVIEW' });
   await assert.rejects(lstat(rejectedPath), { code: 'ENOENT' });
 
-  // The CLI reports REVIEW for all state errors. Confirm the specific reason in the released implementation.
-  const checksumReason = execFileSync('python3', ['-I', '-B', '-c', `
-import sys
-sys.path.insert(0, sys.argv[1])
-from state_store import restore
-try:
-    with restore(sys.argv[2], sys.argv[3]):
-        raise AssertionError('Damaged backup accepted')
-except ValueError as error:
-    if str(error) != 'backup checksum':
-        raise
-    print(str(error))
-`, dirname(launcher), damagedPath, rejectedPath], { encoding: 'utf8', timeout: 10_000 });
-  assert.equal(checksumReason.trim(), 'backup checksum');
+  assert.equal(releasedRestoreError(launcher, damagedPath, rejectedPath), 'backup checksum');
   await assert.rejects(lstat(rejectedPath), { code: 'ENOENT' });
   assert.deepEqual(await stateFingerprint(source), originalState, 'The original state changed after refusal.');
   assert.ok((await readFile(validPath)).equals(valid), 'The valid snapshot changed after refusal.');
@@ -114,6 +152,8 @@ except ValueError as error:
     { exitCode: 0, result: 'PASS' });
   assert.ok((await readFile(roundTrip)).equals(valid), 'The valid snapshot did not restore the original stale state.');
   t.diagnostic('The same valid snapshot restored after refusal and reproduced the saved stale state.');
+
+  await verifyRestoreOverwrite(t, launcher, checkDir, { directory: restoredPath, snapshot: validPath });
 }
 
 test('recover a fresh public Workspace release using the quickstart blocks', { timeout: 320_000 }, async (t) => {
@@ -202,7 +242,7 @@ test('recover a fresh public Workspace release using the quickstart blocks', { t
   await waitFor(() => /^RECOVERY_SOURCE_STOPPED\r?$/m.test(terminal.slice(stopOffset)), 5000,
     () => 'The temporary shell did not regain control after stopping the original workspace.');
   await verifyStopped(first);
-  await verifyBadSnapshot(t, stateRoot, archive);
+  await verifyRestoreSafeguards(t, stateRoot, archive);
   const offset = terminal.length;
   shell.stdin.write(blocks[1]);
   const restored = await originAfter(offset);
