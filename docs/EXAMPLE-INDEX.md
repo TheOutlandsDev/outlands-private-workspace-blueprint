@@ -167,6 +167,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Scheduled Backup Recovery Point Promotion Preview](../examples/k3s-scheduled-backup-recovery-point-promotion-preview/README.md)
 - [K3s Recovery Point Retention Guard Preview](../examples/k3s-recovery-point-retention-guard-preview/README.md)
 - [K3s Backup Key Retirement Readiness Preview](../examples/k3s-backup-key-retirement-readiness-preview/README.md)
+- [K3s Control-Plane-Independent Backup Restore Drill](../examples/k3s-control-plane-independent-backup-restore-drill/README.md)
 - [K3s Stateful Recovery Handoff Drill](../examples/k3s-stateful-recovery-handoff-drill/README.md)
 - [K3s Post-Recovery Stability Window Preview](../examples/k3s-post-recovery-stability-window-preview/README.md)
 - [K3s Post-Recovery Incident Closure Preview](../examples/k3s-post-recovery-incident-closure-preview/README.md)
