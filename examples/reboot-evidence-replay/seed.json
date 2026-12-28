@@ -1,0 +1,288 @@
+{
+  "fictional": true,
+  "cases": [
+    {
+      "id": "fixture-case-reboot-within-window",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-b",
+        "observed_at": 100,
+        "uptime": 5
+      },
+      "collection": "complete",
+      "expected": {
+        "decision": "REBOOT_CONFIRMED",
+        "reason": "new_boot_within_interval"
+      }
+    },
+    {
+      "id": "fixture-case-gap-with-same-boot",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 100,
+        "uptime": 920
+      },
+      "collection": "gap",
+      "expected": {
+        "decision": "COLLECTION_GAP",
+        "reason": "gap_reported_with_same_boot"
+      }
+    },
+    {
+      "id": "fixture-case-complete-with-same-boot",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 100,
+        "uptime": 920
+      },
+      "collection": "complete",
+      "expected": {
+        "decision": "SAME_BOOT",
+        "reason": "same_boot_across_samples"
+      }
+    },
+    {
+      "id": "fixture-case-missing-after-reading",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": null,
+      "collection": "gap",
+      "expected": {
+        "decision": "UNKNOWN",
+        "reason": "sample_missing"
+      }
+    },
+    {
+      "id": "fixture-case-stale-before-reading",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 49,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 100,
+        "uptime": 920
+      },
+      "collection": "complete",
+      "expected": {
+        "decision": "UNKNOWN",
+        "reason": "sample_outside_window"
+      }
+    },
+    {
+      "id": "fixture-case-reading-from-other-host",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-b",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 100,
+        "uptime": 920
+      },
+      "collection": "complete",
+      "expected": {
+        "decision": "UNKNOWN",
+        "reason": "host_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-new-boot-conflicting-uptime",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-b",
+        "observed_at": 100,
+        "uptime": 25
+      },
+      "collection": "complete",
+      "expected": {
+        "decision": "UNKNOWN",
+        "reason": "new_boot_timing_conflicts"
+      }
+    },
+    {
+      "id": "fixture-case-same-boot-uptime-regression",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 100,
+        "uptime": 10
+      },
+      "collection": "gap",
+      "expected": {
+        "decision": "UNKNOWN",
+        "reason": "same_boot_uptime_conflicts"
+      }
+    },
+    {
+      "id": "fixture-case-future-reading",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 111,
+        "uptime": 920
+      },
+      "collection": "complete",
+      "expected": {
+        "decision": "UNKNOWN",
+        "reason": "sample_outside_window"
+      }
+    },
+    {
+      "id": "fixture-case-out-of-order-readings",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 79,
+        "uptime": 920
+      },
+      "collection": "complete",
+      "expected": {
+        "decision": "UNKNOWN",
+        "reason": "sample_order_invalid"
+      }
+    },
+    {
+      "id": "fixture-case-collector-declaration-missing",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 100,
+        "uptime": 920
+      },
+      "collection": null,
+      "expected": {
+        "decision": "UNKNOWN",
+        "reason": "collection_status_unverified"
+      }
+    },
+    {
+      "id": "fixture-case-reboot-during-collection-gap",
+      "window": {
+        "host_id": "fixture-host-a",
+        "evaluated_at": 110
+      },
+      "before": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-a",
+        "observed_at": 80,
+        "uptime": 900
+      },
+      "after": {
+        "host_id": "fixture-host-a",
+        "boot_id": "fixture-boot-b",
+        "observed_at": 100,
+        "uptime": 5
+      },
+      "collection": "gap",
+      "expected": {
+        "decision": "REBOOT_CONFIRMED",
+        "reason": "new_boot_within_interval"
+      }
+    }
+  ]
+}
