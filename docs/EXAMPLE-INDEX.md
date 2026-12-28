@@ -163,6 +163,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Stateful Failback Cutover Acceptance Drill](../examples/k3s-stateful-failback-cutover-acceptance-drill/README.md)
 - [K3s Stateful Post-Failback Backup Verification Drill](../examples/k3s-stateful-post-failback-backup-verification-drill/README.md)
 - [K3s Scheduled Backup Ownership Handoff Preview](../examples/k3s-scheduled-backup-ownership-handoff-preview/README.md)
+- [K3s First Scheduled Backup Run Verification Preview](../examples/k3s-first-scheduled-backup-run-verification-preview/README.md)
 - [K3s Stateful Recovery Handoff Drill](../examples/k3s-stateful-recovery-handoff-drill/README.md)
 - [K3s Post-Recovery Stability Window Preview](../examples/k3s-post-recovery-stability-window-preview/README.md)
 - [K3s Post-Recovery Incident Closure Preview](../examples/k3s-post-recovery-incident-closure-preview/README.md)
