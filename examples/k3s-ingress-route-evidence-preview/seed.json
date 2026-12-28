@@ -1,0 +1,152 @@
+{
+  "now": 1900000500,
+  "plan": {
+    "observer": "lab-controller",
+    "route_id": "reports-summary",
+    "request": {
+      "host": "reports.example.invalid",
+      "path": "/summary"
+    },
+    "service": {
+      "namespace": "fixture-reports",
+      "name": "reports",
+      "port": 8080
+    },
+    "workload": {
+      "pod_uid": "report-backend-b",
+      "worker": "report-worker",
+      "revision": "report-v2"
+    },
+    "cutover_at": 1900000440,
+    "max_age_seconds": 60,
+    "max_pair_skew_seconds": 5
+  },
+  "cases": [
+    {
+      "name": "route_and_response_match",
+      "route": {
+        "observer": "lab-controller",
+        "route_id": "reports-summary",
+        "request": {
+          "host": "reports.example.invalid",
+          "path": "/summary"
+        },
+        "observed_at": 1900000440,
+        "target": {
+          "namespace": "fixture-reports",
+          "name": "reports",
+          "port": 8080
+        },
+        "response": {
+          "http_status": 200,
+          "workload": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        }
+      },
+      "service": {
+        "observer": "lab-controller",
+        "observed_at": 1900000443,
+        "target": {
+          "namespace": "fixture-reports",
+          "name": "reports",
+          "port": 8080
+        },
+        "response": {
+          "http_status": 200,
+          "workload": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        }
+      }
+    },
+    {
+      "name": "route_targets_wrong_service",
+      "route": {
+        "observer": "lab-controller",
+        "route_id": "reports-summary",
+        "request": {
+          "host": "reports.example.invalid",
+          "path": "/summary"
+        },
+        "observed_at": 1900000440,
+        "target": {
+          "namespace": "fixture-reports",
+          "name": "archived-reports",
+          "port": 8080
+        },
+        "response": {
+          "http_status": 200,
+          "workload": {
+            "pod_uid": "archive-backend-a",
+            "worker": "archive-worker",
+            "revision": "archive-v1"
+          }
+        }
+      },
+      "service": {
+        "observer": "lab-controller",
+        "observed_at": 1900000443,
+        "target": {
+          "namespace": "fixture-reports",
+          "name": "reports",
+          "port": 8080
+        },
+        "response": {
+          "http_status": 200,
+          "workload": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        }
+      }
+    },
+    {
+      "name": "route_capture_predates_cutover",
+      "route": {
+        "observer": "lab-controller",
+        "route_id": "reports-summary",
+        "request": {
+          "host": "reports.example.invalid",
+          "path": "/summary"
+        },
+        "observed_at": 1900000439,
+        "target": {
+          "namespace": "fixture-reports",
+          "name": "reports",
+          "port": 8080
+        },
+        "response": {
+          "http_status": 200,
+          "workload": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        }
+      },
+      "service": {
+        "observer": "lab-controller",
+        "observed_at": 1900000443,
+        "target": {
+          "namespace": "fixture-reports",
+          "name": "reports",
+          "port": 8080
+        },
+        "response": {
+          "http_status": 200,
+          "workload": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        }
+      }
+    }
+  ]
+}
