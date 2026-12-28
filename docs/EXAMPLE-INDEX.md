@@ -160,6 +160,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Stateful Recovery Time Acceptance Drill](../examples/k3s-stateful-recovery-time-acceptance-drill/README.md)
 - [K3s Stateful Failback Data Reconciliation Preview](../examples/k3s-stateful-failback-data-reconciliation-preview/README.md)
 - [K3s Stateful Failback Resync Verification Drill](../examples/k3s-stateful-failback-resync-verification-drill/README.md)
+- [K3s Stateful Failback Cutover Acceptance Drill](../examples/k3s-stateful-failback-cutover-acceptance-drill/README.md)
 - [K3s Stateful Workload Preflight replay](../examples/k3s-stateful-workload-preflight/README.md)
 - [K3s Worker Maintenance Drain Preview](../examples/k3s-worker-maintenance-drain-preview/README.md)
 - [K3s Worker Return-to-Service Preview](../examples/k3s-worker-return-to-service-preview/README.md)

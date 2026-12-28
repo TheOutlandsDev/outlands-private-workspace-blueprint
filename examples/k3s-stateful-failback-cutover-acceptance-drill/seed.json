@@ -1,0 +1,33 @@
+{
+  "plan": {
+    "handoff": "fixture-handoff",
+    "controller": "fixture-controller",
+    "outgoing": ["fixture-worker-blue", "fixture-volume-blue", 7],
+    "returning": ["fixture-worker-green", "fixture-volume-green", 8],
+    "resynced_at": 100,
+    "reviewed_at": 120,
+    "synced_journal": [
+      [42, "fixture-anchor"],
+      [43, "fixture-update-43"],
+      [44, "fixture-update-44"]
+    ],
+    "first_value": "fixture-first-after-failback"
+  },
+  "cases": [
+    {"name": "fenced_then_write", "handoff": "fixture-handoff", "controller": "fixture-controller",
+     "outgoing": ["fixture-worker-blue", "fixture-volume-blue", 7],
+     "returning": ["fixture-worker-green", "fixture-volume-green", 8],
+     "observed_at": 118, "checkpoint": 44, "returning_fenced": true,
+     "outgoing_fenced": true, "outgoing_fenced_at": 115},
+    {"name": "outgoing_still_writing", "handoff": "fixture-handoff", "controller": "fixture-controller",
+     "outgoing": ["fixture-worker-blue", "fixture-volume-blue", 7],
+     "returning": ["fixture-worker-green", "fixture-volume-green", 8],
+     "observed_at": 118, "checkpoint": 44, "returning_fenced": true,
+     "outgoing_fenced": false, "outgoing_fenced_at": null},
+    {"name": "checkpoint_advanced", "handoff": "fixture-handoff", "controller": "fixture-controller",
+     "outgoing": ["fixture-worker-blue", "fixture-volume-blue", 7],
+     "returning": ["fixture-worker-green", "fixture-volume-green", 8],
+     "observed_at": 118, "checkpoint": 45, "returning_fenced": true,
+     "outgoing_fenced": true, "outgoing_fenced_at": 115}
+  ]
+}
