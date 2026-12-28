@@ -1,9 +1,9 @@
 const assert = require('node:assert/strict');
-const { execFileSync, spawn } = require('node:child_process');
+const { execFileSync, spawn, spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
-const { mkdtemp, readFile, readdir, rm, stat } = require('node:fs/promises');
+const { lstat, mkdtemp, readFile, readdir, rm, stat, writeFile } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
-const { join } = require('node:path');
+const { dirname, join } = require('node:path');
 const { test } = require('node:test');
 const { setTimeout: delay } = require('node:timers/promises');
 const { chromium } = require('playwright');
@@ -44,6 +44,76 @@ async function signIn(page, role) {
   await page.getByLabel('Demo password').fill('synthetic-only');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await page.getByRole('heading', { name: 'Workspace overview', exact: true }).waitFor();
+}
+
+function runState(launcher, ...args) {
+  const result = spawnSync('python3', ['-I', '-B', launcher, 'state', ...args], {
+    encoding: 'utf8', timeout: 10_000,
+  });
+  assert.ifError(result.error);
+  return { exitCode: result.status, result: JSON.parse(result.stdout).result };
+}
+
+async function stateFingerprint(directory) {
+  const entries = ['.', ...(await readdir(directory, { recursive: true })).sort()];
+  return Promise.all(entries.map(async name => {
+    const path = join(directory, name);
+    const info = await lstat(path);
+    assert.ok(info.isDirectory() || info.isFile(), 'Unexpected entry in the original state.');
+    const digest = info.isFile() ? createHash('sha256').update(await readFile(path)).digest('hex') : null;
+    return { name, mode: info.mode, digest };
+  }));
+}
+
+async function verifyBadSnapshot(t, stateRoot, archive) {
+  const launcher = join(stateRoot, archive.replace(/\.tar\.gz$/, ''), 'modules/reference-systems/run.py');
+  const source = join(stateRoot, 'source');
+  const checkDir = await mkdtemp(join(stateRoot, 'snapshot-check-'));
+  const validPath = join(checkDir, 'valid.json');
+  const damagedPath = join(checkDir, 'damaged.json');
+  const rejectedPath = join(checkDir, 'rejected');
+
+  assert.deepEqual(runState(launcher, 'backup', '--directory', source, '--output', validPath),
+    { exitCode: 0, result: 'PASS' });
+  const valid = await readFile(validPath);
+  const damaged = JSON.parse(valid.toString('utf8'));
+  assert.equal(damaged.payload.scenario, 'stale');
+  // Another allowed fixture value exercises the checksum check with the original digest.
+  damaged.payload.scenario = 'fresh';
+  await writeFile(damagedPath, JSON.stringify(damaged), { mode: 0o600, flag: 'wx' });
+  const originalState = await stateFingerprint(source);
+
+  assert.deepEqual(runState(launcher, 'restore', '--input', damagedPath, '--directory', rejectedPath),
+    { exitCode: 1, result: 'REVIEW' });
+  await assert.rejects(lstat(rejectedPath), { code: 'ENOENT' });
+
+  // The CLI reports REVIEW for all state errors. Confirm the specific reason in the released implementation.
+  const checksumReason = execFileSync('python3', ['-I', '-B', '-c', `
+import sys
+sys.path.insert(0, sys.argv[1])
+from state_store import restore
+try:
+    with restore(sys.argv[2], sys.argv[3]):
+        raise AssertionError('Damaged backup accepted')
+except ValueError as error:
+    if str(error) != 'backup checksum':
+        raise
+    print(str(error))
+`, dirname(launcher), damagedPath, rejectedPath], { encoding: 'utf8', timeout: 10_000 });
+  assert.equal(checksumReason.trim(), 'backup checksum');
+  await assert.rejects(lstat(rejectedPath), { code: 'ENOENT' });
+  assert.deepEqual(await stateFingerprint(source), originalState, 'The original state changed after refusal.');
+  assert.ok((await readFile(validPath)).equals(valid), 'The valid snapshot changed after refusal.');
+  t.diagnostic('The released restore rejected the bad checksum, left no destination, and preserved the original state and valid snapshot.');
+
+  const restoredPath = join(checkDir, 'restored');
+  const roundTrip = join(checkDir, 'restored.json');
+  assert.deepEqual(runState(launcher, 'restore', '--input', validPath, '--directory', restoredPath),
+    { exitCode: 0, result: 'PASS' });
+  assert.deepEqual(runState(launcher, 'backup', '--directory', restoredPath, '--output', roundTrip),
+    { exitCode: 0, result: 'PASS' });
+  assert.ok((await readFile(roundTrip)).equals(valid), 'The valid snapshot did not restore the original stale state.');
+  t.diagnostic('The same valid snapshot restored after refusal and reproduced the saved stale state.');
 }
 
 test('recover a fresh public Workspace release using the quickstart blocks', { timeout: 320_000 }, async (t) => {
@@ -126,8 +196,13 @@ test('recover a fresh public Workspace release using the quickstart blocks', { t
   const oldCookie = await before.request().headerValue('cookie');
   assert.ok(oldCookie, 'The original request did not carry an owner session.');
 
+  const stopOffset = terminal.length;
   shell.stdin.write('\x03');
+  shell.stdin.write("printf '\\n%s\\n' RECOVERY_SOURCE_STOPPED\n");
+  await waitFor(() => /^RECOVERY_SOURCE_STOPPED\r?$/m.test(terminal.slice(stopOffset)), 5000,
+    () => 'The temporary shell did not regain control after stopping the original workspace.');
   await verifyStopped(first);
+  await verifyBadSnapshot(t, stateRoot, archive);
   const offset = terminal.length;
   shell.stdin.write(blocks[1]);
   const restored = await originAfter(offset);
