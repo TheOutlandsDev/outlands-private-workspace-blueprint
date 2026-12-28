@@ -74,6 +74,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [Label Mapping Contract Checker replay](../examples/label-mapping-replay/README.md)
 - [Lesson Candidate Review replay](../examples/lesson-candidate-review/README.md)
 - [Lesson Evaluation Handoff replay](../examples/lesson-evaluation-handoff/README.md)
+- [Local Model Tool-Call Verification replay](../examples/local-model-tool-call-verification-replay/README.md)
 - [Local Workbench stack](../examples/workbench-local-stack/README.md)
 - [Model Evaluation Receipt Binding replay](../examples/model-evaluation-receipt-binding/README.md)
 - [Model Interface Revision Checker replay](../examples/model-interface-revision-replay/README.md)
