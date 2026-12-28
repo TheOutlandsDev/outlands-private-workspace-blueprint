@@ -1,0 +1,53 @@
+{
+  "now": 1900000300,
+  "replacement": {
+    "name": "service-worker",
+    "retired_uid": "00000000-0000-4000-8000-000000000001",
+    "approved_uid": "00000000-0000-4000-8000-000000000002",
+    "replacement_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "peers": [
+    {
+      "name": "lab-controller",
+      "uid": "00000000-0000-4000-8000-000000000010",
+      "observed_at": 1900000290,
+      "ready": true
+    },
+    {
+      "name": "job-worker",
+      "uid": "00000000-0000-4000-8000-000000000011",
+      "observed_at": 1900000290,
+      "ready": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "approved_replacement",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "observed_at": 1900000240,
+        "ready": true
+      }
+    },
+    {
+      "name": "retired_identity_in_cache",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000001",
+        "observed_at": 1900000190,
+        "ready": true
+      }
+    },
+    {
+      "name": "unapproved_replacement",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000003",
+        "observed_at": 1900000290,
+        "ready": true
+      }
+    }
+  ]
+}
