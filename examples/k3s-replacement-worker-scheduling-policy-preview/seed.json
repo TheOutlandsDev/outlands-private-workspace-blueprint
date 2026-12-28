@@ -1,0 +1,78 @@
+{
+  "now": 1900000300,
+  "replacement": {
+    "name": "service-worker",
+    "approved_uid": "00000000-0000-4000-8000-000000000002",
+    "replacement_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "workload": {
+    "node_selector": {
+      "workload-tier": "reports"
+    },
+    "tolerations": [
+      {"key": "reserved", "operator": "Equal", "value": "reports", "effect": "NoSchedule"}
+    ]
+  },
+  "peers": [
+    {
+      "name": "lab-controller",
+      "uid": "00000000-0000-4000-8000-000000000010",
+      "observed_at": 1900000290,
+      "ready": true,
+      "schedulable": false,
+      "labels": {},
+      "taints": []
+    },
+    {
+      "name": "job-worker",
+      "uid": "00000000-0000-4000-8000-000000000011",
+      "observed_at": 1900000290,
+      "ready": true,
+      "schedulable": true,
+      "labels": {"workload-tier": "reports"},
+      "taints": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "matching_policy",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "observed_at": 1900000240,
+        "ready": true,
+        "schedulable": true,
+        "labels": {"workload-tier": "reports"},
+        "taints": [{"key": "reserved", "value": "reports", "effect": "NoSchedule"}]
+      }
+    },
+    {
+      "name": "required_label_missing",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "observed_at": 1900000290,
+        "ready": true,
+        "schedulable": true,
+        "labels": {},
+        "taints": [{"key": "reserved", "value": "reports", "effect": "NoSchedule"}]
+      }
+    },
+    {
+      "name": "untolerated_taint",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "observed_at": 1900000290,
+        "ready": true,
+        "schedulable": true,
+        "labels": {"workload-tier": "reports"},
+        "taints": [
+          {"key": "reserved", "value": "reports", "effect": "NoSchedule"},
+          {"key": "maintenance", "value": "active", "effect": "NoSchedule"}
+        ]
+      }
+    }
+  ]
+}
