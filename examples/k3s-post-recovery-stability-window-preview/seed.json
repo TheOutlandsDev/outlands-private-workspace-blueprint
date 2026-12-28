@@ -1,0 +1,54 @@
+{
+  "plan": {
+    "recovery": "fixture-recovery",
+    "controller": "fixture-controller",
+    "workload": "fixture-ledger",
+    "lineage": "fixture-lineage",
+    "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+    "former_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+    "window_start": 200,
+    "window_duration": 120,
+    "sample_interval": 60,
+    "reviewed_at": 325,
+    "accepted_checkpoint": 45
+  },
+  "observations": {
+    "start": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "former_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "observed_at": 200, "readback_checkpoint": 45,
+      "former_fenced": true, "former_writes_in_window": 0
+    },
+    "middle": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "former_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "observed_at": 260, "readback_checkpoint": 46,
+      "former_fenced": true, "former_writes_in_window": 0
+    },
+    "end": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "former_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "observed_at": 320, "readback_checkpoint": 47,
+      "former_fenced": true, "former_writes_in_window": 0
+    },
+    "former_write": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "former_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "observed_at": 260, "readback_checkpoint": 46,
+      "former_fenced": true, "former_writes_in_window": 1
+    }
+  },
+  "cases": [
+    {"name": "complete_stable_window", "observations": ["start", "middle", "end"]},
+    {"name": "missing_middle_observation", "observations": ["start", "end"]},
+    {"name": "former_writer_accepted_write", "observations": ["start", "former_write", "end"]}
+  ]
+}
