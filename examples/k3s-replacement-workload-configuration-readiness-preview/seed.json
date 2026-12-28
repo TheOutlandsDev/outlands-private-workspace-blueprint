@@ -1,0 +1,135 @@
+{
+  "now": 1900000300,
+  "plan": {
+    "observer": "lab-controller",
+    "max_age_seconds": 60
+  },
+  "workload": {
+    "namespace": "fixture-reports",
+    "required_references": [
+      {
+        "kind": "ConfigMap",
+        "name": "report-settings",
+        "key": "render-mode"
+      },
+      {
+        "kind": "Secret",
+        "name": "report-access",
+        "key": "fixture-ticket"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "required_references_present",
+      "snapshot": {
+        "observer": "lab-controller",
+        "complete_namespaces": [
+          "fixture-reports",
+          "fixture-neighbor"
+        ],
+        "observed_at": 1900000240,
+        "objects": [
+          {
+            "namespace": "fixture-reports",
+            "kind": "ConfigMap",
+            "name": "report-settings",
+            "keys": [
+              "render-mode"
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "kind": "Secret",
+            "name": "report-access",
+            "keys": [
+              "fixture-ticket"
+            ]
+          },
+          {
+            "namespace": "fixture-neighbor",
+            "kind": "Secret",
+            "name": "report-access",
+            "keys": [
+              "fixture-ticket"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "required_secret_key_missing",
+      "snapshot": {
+        "observer": "lab-controller",
+        "complete_namespaces": [
+          "fixture-reports",
+          "fixture-neighbor"
+        ],
+        "observed_at": 1900000290,
+        "objects": [
+          {
+            "namespace": "fixture-reports",
+            "kind": "ConfigMap",
+            "name": "report-settings",
+            "keys": [
+              "render-mode"
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "kind": "Secret",
+            "name": "report-access",
+            "keys": [
+              "older-ticket"
+            ]
+          },
+          {
+            "namespace": "fixture-neighbor",
+            "kind": "Secret",
+            "name": "report-access",
+            "keys": [
+              "fixture-ticket"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "stale_key_presence_snapshot",
+      "snapshot": {
+        "observer": "lab-controller",
+        "complete_namespaces": [
+          "fixture-reports",
+          "fixture-neighbor"
+        ],
+        "observed_at": 1900000239,
+        "objects": [
+          {
+            "namespace": "fixture-reports",
+            "kind": "ConfigMap",
+            "name": "report-settings",
+            "keys": [
+              "render-mode"
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "kind": "Secret",
+            "name": "report-access",
+            "keys": [
+              "fixture-ticket"
+            ]
+          },
+          {
+            "namespace": "fixture-neighbor",
+            "kind": "Secret",
+            "name": "report-access",
+            "keys": [
+              "fixture-ticket"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
