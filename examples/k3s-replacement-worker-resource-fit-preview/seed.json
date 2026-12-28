@@ -1,0 +1,68 @@
+{
+  "now": 1900000300,
+  "replacement": {
+    "name": "service-worker",
+    "approved_uid": "00000000-0000-4000-8000-000000000002",
+    "replacement_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "incoming_requests": {"cpu_millicores": 500, "memory_mib": 512},
+  "peers": [
+    {
+      "name": "lab-controller",
+      "uid": "00000000-0000-4000-8000-000000000010",
+      "observed_at": 1900000290,
+      "ready": true,
+      "schedulable": false,
+      "allocatable": {"cpu_millicores": 2000, "memory_mib": 2048},
+      "assigned_requests": {"cpu_millicores": 1000, "memory_mib": 1024}
+    },
+    {
+      "name": "job-worker",
+      "uid": "00000000-0000-4000-8000-000000000011",
+      "observed_at": 1900000290,
+      "ready": true,
+      "schedulable": true,
+      "allocatable": {"cpu_millicores": 3000, "memory_mib": 4096},
+      "assigned_requests": {"cpu_millicores": 1000, "memory_mib": 2048}
+    }
+  ],
+  "cases": [
+    {
+      "name": "exact_fit",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "observed_at": 1900000240,
+        "ready": true,
+        "schedulable": true,
+        "allocatable": {"cpu_millicores": 2000, "memory_mib": 4096},
+        "assigned_requests": {"cpu_millicores": 1500, "memory_mib": 3584}
+      }
+    },
+    {
+      "name": "cpu_shortfall",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "observed_at": 1900000290,
+        "ready": true,
+        "schedulable": true,
+        "allocatable": {"cpu_millicores": 2000, "memory_mib": 4096},
+        "assigned_requests": {"cpu_millicores": 1501, "memory_mib": 3584}
+      }
+    },
+    {
+      "name": "stale_target_snapshot",
+      "target": {
+        "name": "service-worker",
+        "uid": "00000000-0000-4000-8000-000000000002",
+        "observed_at": 1900000239,
+        "ready": true,
+        "schedulable": true,
+        "allocatable": {"cpu_millicores": 2000, "memory_mib": 4096},
+        "assigned_requests": {"cpu_millicores": 1500, "memory_mib": 3584}
+      }
+    }
+  ]
+}

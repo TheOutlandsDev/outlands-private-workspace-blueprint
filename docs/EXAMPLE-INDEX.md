@@ -159,6 +159,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Post-Upgrade Fleet Acceptance Preview](../examples/k3s-post-upgrade-fleet-acceptance-preview/README.md)
 - [K3s Worker Replacement Identity Preview](../examples/k3s-worker-replacement-identity-preview/README.md)
 - [K3s Replacement Worker Scheduling Policy Preview](../examples/k3s-replacement-worker-scheduling-policy-preview/README.md)
+- [K3s Replacement Worker Resource Fit Preview](../examples/k3s-replacement-worker-resource-fit-preview/README.md)
 - [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md)
 - [Python Container Baseline](../examples/python-container-baseline/README.md)
 - [Python Service Template metrics replay](../examples/python-service-metrics/README.md)
