@@ -180,6 +180,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Cross-Node Service Reachability Preview (73401ad baseline)](../examples/k3s-cross-node-service-reachability-evidence-preview-73401ad/README.md)
 - [K3s Ingress Route Evidence Preview](../examples/k3s-ingress-route-evidence-preview/README.md)
 - [K3s Ingress TLS Certificate Rotation Evidence Preview](../examples/k3s-ingress-tls-certificate-rotation-evidence-preview/README.md)
+- [K3s Ingress Client Acceptance Drill](../examples/k3s-ingress-client-acceptance-drill/README.md)
 - [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md)
 - [Python Container Baseline](../examples/python-container-baseline/README.md)
 - [Python Service Template metrics replay](../examples/python-service-metrics/README.md)
