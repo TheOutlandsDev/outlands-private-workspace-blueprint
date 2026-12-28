@@ -112,6 +112,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [Prometheus alert rule replay](../examples/prometheus-rule-replay/README.md)
 - [Prometheus bind-mounted config reload replay](../examples/prometheus-bind-mounted-reload/README.md)
 - [Prometheus to Alertmanager alert lifecycle replay](../examples/prometheus-alertmanager-alert-lifecycle/README.md)
+- [Reboot Evidence replay](../examples/reboot-evidence-replay/README.md)
 - [Sentinel thermal monitoring drill](../examples/sentinel-thermal-monitoring-drill/README.md)
 - [Server Runtime Incident Classifier replay](../examples/server-runtime-incident-replay/README.md)
 - [Service Availability Incident Tracker replay](../examples/service-availability-incident-replay/README.md)
