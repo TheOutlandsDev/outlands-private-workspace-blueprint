@@ -1,0 +1,306 @@
+{
+  "fictional": true,
+  "cases": [
+    {
+      "id": "fixture-case-healthy-no-client",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": null,
+      "reconnect": null,
+      "expected": {
+        "decision": "PENDING",
+        "reason": "join_missing"
+      }
+    },
+    {
+      "id": "fixture-case-joined-no-reconnect",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": null,
+      "expected": {
+        "decision": "PENDING",
+        "reason": "reconnect_missing"
+      }
+    },
+    {
+      "id": "fixture-case-wrong-checkpoint",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 120,
+        "outcome": "reconnected",
+        "checkpoint": "fixture-checkpoint-older"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "reconnect_checkpoint_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-earlier-run",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-earlier",
+        "client_id": "fixture-client-a",
+        "observed_at": 120,
+        "outcome": "reconnected",
+        "checkpoint": "fixture-checkpoint-current"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "reconnect_wrong_run"
+      }
+    },
+    {
+      "id": "fixture-case-verified-reconnect",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 120,
+        "outcome": "reconnected",
+        "checkpoint": "fixture-checkpoint-current"
+      },
+      "expected": {
+        "decision": "ACCEPTED",
+        "reason": "client_checkpoint_verified"
+      }
+    },
+    {
+      "id": "fixture-case-stale-join",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 94,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 120,
+        "outcome": "reconnected",
+        "checkpoint": "fixture-checkpoint-current"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "join_outside_window"
+      }
+    },
+    {
+      "id": "fixture-case-future-reconnect",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 126,
+        "outcome": "reconnected",
+        "checkpoint": "fixture-checkpoint-current"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "reconnect_outside_window"
+      }
+    },
+    {
+      "id": "fixture-case-other-client",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-b",
+        "observed_at": 120,
+        "outcome": "reconnected",
+        "checkpoint": "fixture-checkpoint-current"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "reconnect_client_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-reconnect-before-join",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 109,
+        "outcome": "reconnected",
+        "checkpoint": "fixture-checkpoint-current"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "reconnect_not_after_join"
+      }
+    },
+    {
+      "id": "fixture-case-unhealthy-service",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": false
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 120,
+        "outcome": "reconnected",
+        "checkpoint": "fixture-checkpoint-current"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "service_unhealthy"
+      }
+    },
+    {
+      "id": "fixture-case-join-failed",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "failed"
+      },
+      "reconnect": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "join_failed"
+      }
+    },
+    {
+      "id": "fixture-case-reconnect-failed",
+      "maintenance": {
+        "run_id": "fixture-run-current",
+        "finished_at": 90,
+        "evaluated_at": 125,
+        "expected_checkpoint": "fixture-checkpoint-current",
+        "service_healthy": true
+      },
+      "join": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 110,
+        "outcome": "joined"
+      },
+      "reconnect": {
+        "run_id": "fixture-run-current",
+        "client_id": "fixture-client-a",
+        "observed_at": 120,
+        "outcome": "failed",
+        "checkpoint": null
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "reconnect_failed"
+      }
+    }
+  ]
+}

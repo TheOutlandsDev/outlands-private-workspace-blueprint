@@ -150,6 +150,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 
 - [Docker Compose configuration replay](../examples/compose-config-replay/README.md)
 - [Game Server Operations readiness and recovery](../examples/game-server-recovery/README.md)
+- [Post-Maintenance Client Acceptance replay](../examples/post-maintenance-client-acceptance/README.md)
 - [K3s Single-Writer Handoff and Rollback replay](../examples/k3s-single-writer-handoff-rollback/README.md)
 - [K3s Stateful Workload Preflight replay](../examples/k3s-stateful-workload-preflight/README.md)
 - [K3s Worker Maintenance Drain Preview](../examples/k3s-worker-maintenance-drain-preview/README.md)
