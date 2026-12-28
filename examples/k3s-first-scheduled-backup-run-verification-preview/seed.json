@@ -1,0 +1,174 @@
+{
+  "plan": {
+    "recovery": "fixture-recovery",
+    "workload": "fixture-ledger",
+    "controller": "fixture-controller",
+    "schedule": "fixture-recurring-backup",
+    "run_slot": 420,
+    "current_writer": [
+      "fixture-worker-blue",
+      "fixture-volume-return",
+      9
+    ],
+    "expected_checkpoint": 45,
+    "reviewed_at": 460,
+    "expected_workers": [
+      "fixture-worker-blue",
+      "fixture-worker-green"
+    ]
+  },
+  "capture": {
+    "recovery": "fixture-recovery",
+    "workload": "fixture-ledger",
+    "controller": "fixture-controller",
+    "schedule": "fixture-recurring-backup",
+    "run_slot": 420,
+    "workers": [
+      "fixture-worker-blue",
+      "fixture-worker-green"
+    ],
+    "from_tick": 420,
+    "through_tick": 460,
+    "complete": true
+  },
+  "receipts": {
+    "current": {
+      "recovery": "fixture-recovery",
+      "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "schedule": "fixture-recurring-backup",
+      "run_slot": 420,
+      "run_id": "fixture-run-current",
+      "artifact_id": "fixture-artifact-current",
+      "source": [
+        "fixture-worker-blue",
+        "fixture-volume-return",
+        9
+      ],
+      "checkpoint": 45,
+      "trigger": "scheduled",
+      "outcome": "success",
+      "started_at": 421,
+      "finished_at": 429,
+      "byte_count": 59,
+      "sha256": "bc19f59cf20bfdd5acbce6f68b587f9f63b4fc862960173c71429a1648d5e993"
+    },
+    "manual": {
+      "recovery": "fixture-recovery",
+      "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "schedule": "fixture-recurring-backup",
+      "run_slot": 420,
+      "run_id": "fixture-run-manual",
+      "artifact_id": "fixture-artifact-manual",
+      "source": [
+        "fixture-worker-blue",
+        "fixture-volume-return",
+        9
+      ],
+      "checkpoint": 45,
+      "trigger": "manual",
+      "outcome": "success",
+      "started_at": 422,
+      "finished_at": 430,
+      "byte_count": 58,
+      "sha256": "406282460e5548714966300d5d3cc8d8c886614594ea1adc6c9354d29ca1adc6"
+    },
+    "former": {
+      "recovery": "fixture-recovery",
+      "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "schedule": "fixture-recurring-backup",
+      "run_slot": 420,
+      "run_id": "fixture-run-former",
+      "artifact_id": "fixture-artifact-former",
+      "source": [
+        "fixture-worker-green",
+        "fixture-volume-green",
+        8
+      ],
+      "checkpoint": 44,
+      "trigger": "scheduled",
+      "outcome": "success",
+      "started_at": 423,
+      "finished_at": 432,
+      "byte_count": 58,
+      "sha256": "3c763a5b17216ac49cf96faa73f6874013c15d53519b76908d86e42156a307cb"
+    }
+  },
+  "artifacts": {
+    "fixture-artifact-current": {
+      "recovery": "fixture-recovery",
+      "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "schedule": "fixture-recurring-backup",
+      "run_slot": 420,
+      "run_id": "fixture-run-current",
+      "artifact_id": "fixture-artifact-current",
+      "source": [
+        "fixture-worker-blue",
+        "fixture-volume-return",
+        9
+      ],
+      "checkpoint": 45,
+      "captured_at": 425,
+      "payload": "Fictional current backup receipt payload at checkpoint 45.\n"
+    },
+    "fixture-artifact-manual": {
+      "recovery": "fixture-recovery",
+      "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "schedule": "fixture-recurring-backup",
+      "run_slot": 420,
+      "run_id": "fixture-run-manual",
+      "artifact_id": "fixture-artifact-manual",
+      "source": [
+        "fixture-worker-blue",
+        "fixture-volume-return",
+        9
+      ],
+      "checkpoint": 45,
+      "captured_at": 426,
+      "payload": "Fictional manual backup receipt payload at checkpoint 45.\n"
+    },
+    "fixture-artifact-former": {
+      "recovery": "fixture-recovery",
+      "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "schedule": "fixture-recurring-backup",
+      "run_slot": 420,
+      "run_id": "fixture-run-former",
+      "artifact_id": "fixture-artifact-former",
+      "source": [
+        "fixture-worker-green",
+        "fixture-volume-green",
+        8
+      ],
+      "checkpoint": 44,
+      "captured_at": 427,
+      "payload": "Fictional former backup receipt payload at checkpoint 44.\n"
+    }
+  },
+  "cases": [
+    {
+      "name": "one_scheduled_backup",
+      "receipts": [
+        "current",
+        "current"
+      ]
+    },
+    {
+      "name": "manual_backup_only",
+      "receipts": [
+        "manual"
+      ]
+    },
+    {
+      "name": "two_scheduled_runs",
+      "receipts": [
+        "current",
+        "former"
+      ]
+    }
+  ]
+}
