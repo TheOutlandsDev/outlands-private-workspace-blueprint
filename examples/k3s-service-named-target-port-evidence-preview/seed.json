@@ -1,0 +1,282 @@
+{
+  "now": 1900000300,
+  "plan": {
+    "observer": "lab-controller",
+    "workers": [
+      "service-worker",
+      "job-worker"
+    ],
+    "rollout_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "service": {
+    "namespace": "fixture-reports",
+    "name": "reports",
+    "uid": "00000000-0000-4000-8000-000000000040",
+    "port": {
+      "name": "http",
+      "port": 80,
+      "protocol": "TCP",
+      "targetPort": "web"
+    }
+  },
+  "cases": [
+    {
+      "name": "per_pod_ports_match",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000240,
+        "complete": true,
+        "slices": [
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "ports": [
+              {
+                "name": "http",
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ],
+            "endpoints": [
+              {
+                "nodeName": "service-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "uid": "00000000-0000-4000-8000-000000000020"
+                },
+                "ready": true,
+                "terminating": false
+              }
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "ports": [
+              {
+                "name": "http",
+                "protocol": "TCP",
+                "port": 8081
+              }
+            ],
+            "endpoints": [
+              {
+                "nodeName": "job-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "uid": "00000000-0000-4000-8000-000000000021"
+                },
+                "ready": true,
+                "terminating": false
+              }
+            ]
+          }
+        ],
+        "pods": [
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000020",
+            "nodeName": "service-worker",
+            "containerPorts": [
+              {
+                "name": "web",
+                "protocol": "TCP",
+                "containerPort": 8080
+              }
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000021",
+            "nodeName": "job-worker",
+            "containerPorts": [
+              {
+                "name": "web",
+                "protocol": "TCP",
+                "containerPort": 8081
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "published_port_differs",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000290,
+        "complete": true,
+        "slices": [
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "ports": [
+              {
+                "name": "http",
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ],
+            "endpoints": [
+              {
+                "nodeName": "service-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "uid": "00000000-0000-4000-8000-000000000020"
+                },
+                "ready": true,
+                "terminating": false
+              }
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "ports": [
+              {
+                "name": "http",
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ],
+            "endpoints": [
+              {
+                "nodeName": "job-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "uid": "00000000-0000-4000-8000-000000000021"
+                },
+                "ready": true,
+                "terminating": false
+              }
+            ]
+          }
+        ],
+        "pods": [
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000020",
+            "nodeName": "service-worker",
+            "containerPorts": [
+              {
+                "name": "web",
+                "protocol": "TCP",
+                "containerPort": 8080
+              }
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000021",
+            "nodeName": "job-worker",
+            "containerPorts": [
+              {
+                "name": "web",
+                "protocol": "TCP",
+                "containerPort": 8081
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "pod_port_capture_missing",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000290,
+        "complete": true,
+        "slices": [
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "ports": [
+              {
+                "name": "http",
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ],
+            "endpoints": [
+              {
+                "nodeName": "service-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "uid": "00000000-0000-4000-8000-000000000020"
+                },
+                "ready": true,
+                "terminating": false
+              }
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "ports": [
+              {
+                "name": "http",
+                "protocol": "TCP",
+                "port": 8081
+              }
+            ],
+            "endpoints": [
+              {
+                "nodeName": "job-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "uid": "00000000-0000-4000-8000-000000000021"
+                },
+                "ready": true,
+                "terminating": false
+              }
+            ]
+          }
+        ],
+        "pods": [
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000020",
+            "nodeName": "service-worker",
+            "containerPorts": [
+              {
+                "name": "web",
+                "protocol": "TCP",
+                "containerPort": 8080
+              }
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "uid": "00000000-0000-4000-8000-000000000021",
+            "nodeName": "job-worker"
+          }
+        ]
+      }
+    }
+  ]
+}
