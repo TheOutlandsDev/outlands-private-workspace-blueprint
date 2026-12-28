@@ -1,0 +1,175 @@
+{
+  "now": 1900000300,
+  "plan": {
+    "observer": "lab-controller",
+    "effective_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "connection": {
+    "source": {
+      "namespace": "fixture-reports",
+      "worker": "job-worker",
+      "labels": {
+        "role": "client"
+      }
+    },
+    "destination": {
+      "namespace": "fixture-reports",
+      "worker": "service-worker",
+      "labels": {
+        "role": "reports"
+      }
+    },
+    "tcp_port": 8081
+  },
+  "cases": [
+    {
+      "name": "both_directions_allow",
+      "captures": {
+        "egress": {
+          "observer": "lab-controller",
+          "namespace": "fixture-reports",
+          "observed_at": 1900000240,
+          "complete": true,
+          "policies": [
+            {
+              "name": "client-egress",
+              "pod_selector": {
+                "role": "client"
+              },
+              "rules": [
+                {
+                  "peer_selector": {
+                    "role": "reports"
+                  },
+                  "tcp_port": 8081
+                }
+              ]
+            }
+          ]
+        },
+        "ingress": {
+          "observer": "lab-controller",
+          "namespace": "fixture-reports",
+          "observed_at": 1900000240,
+          "complete": true,
+          "policies": [
+            {
+              "name": "default-ingress-isolation",
+              "pod_selector": {},
+              "rules": []
+            },
+            {
+              "name": "reports-ingress",
+              "pod_selector": {
+                "role": "reports"
+              },
+              "rules": [
+                {
+                  "peer_selector": {
+                    "role": "client"
+                  },
+                  "tcp_port": 8081
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "destination_ingress_has_no_match",
+      "captures": {
+        "egress": {
+          "observer": "lab-controller",
+          "namespace": "fixture-reports",
+          "observed_at": 1900000290,
+          "complete": true,
+          "policies": [
+            {
+              "name": "client-egress",
+              "pod_selector": {
+                "role": "client"
+              },
+              "rules": [
+                {
+                  "peer_selector": {
+                    "role": "reports"
+                  },
+                  "tcp_port": 8081
+                }
+              ]
+            }
+          ]
+        },
+        "ingress": {
+          "observer": "lab-controller",
+          "namespace": "fixture-reports",
+          "observed_at": 1900000290,
+          "complete": true,
+          "policies": [
+            {
+              "name": "default-ingress-isolation",
+              "pod_selector": {},
+              "rules": []
+            },
+            {
+              "name": "reports-ingress",
+              "pod_selector": {
+                "role": "reports"
+              },
+              "rules": [
+                {
+                  "peer_selector": {
+                    "role": "batch"
+                  },
+                  "tcp_port": 8081
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "destination_policy_capture_incomplete",
+      "captures": {
+        "egress": {
+          "observer": "lab-controller",
+          "namespace": "fixture-reports",
+          "observed_at": 1900000290,
+          "complete": true,
+          "policies": [
+            {
+              "name": "client-egress",
+              "pod_selector": {
+                "role": "client"
+              },
+              "rules": [
+                {
+                  "peer_selector": {
+                    "role": "reports"
+                  },
+                  "tcp_port": 8081
+                }
+              ]
+            }
+          ]
+        },
+        "ingress": {
+          "observer": "lab-controller",
+          "namespace": "fixture-reports",
+          "observed_at": 1900000290,
+          "complete": false,
+          "policies": [
+            {
+              "name": "default-ingress-isolation",
+              "pod_selector": {},
+              "rules": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
