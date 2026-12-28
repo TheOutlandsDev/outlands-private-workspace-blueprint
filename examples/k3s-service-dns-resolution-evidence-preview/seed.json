@@ -1,0 +1,101 @@
+{
+  "now": 1900000300,
+  "plan": {
+    "observer": "lab-controller",
+    "client_workers": [
+      "service-worker",
+      "job-worker"
+    ],
+    "max_age_seconds": 60
+  },
+  "service": {
+    "observer": "lab-controller",
+    "fqdn": "reports.fixture-reports.svc.example.invalid.",
+    "cluster_ip": "192.0.2.42",
+    "effective_at": 1900000200,
+    "observed_at": 1900000290
+  },
+  "cases": [
+    {
+      "name": "both_workers_match",
+      "observations": [
+        {
+          "qname": "reports.fixture-reports.svc.example.invalid.",
+          "qtype": "A",
+          "rcode": "NOERROR",
+          "complete": true,
+          "addresses": [
+            "192.0.2.42"
+          ],
+          "worker": "service-worker",
+          "observed_at": 1900000240
+        },
+        {
+          "qname": "reports.fixture-reports.svc.example.invalid.",
+          "qtype": "A",
+          "rcode": "NOERROR",
+          "complete": true,
+          "addresses": [
+            "192.0.2.42"
+          ],
+          "worker": "job-worker",
+          "observed_at": 1900000240
+        }
+      ]
+    },
+    {
+      "name": "one_worker_address_mismatch",
+      "observations": [
+        {
+          "qname": "reports.fixture-reports.svc.example.invalid.",
+          "qtype": "A",
+          "rcode": "NOERROR",
+          "complete": true,
+          "addresses": [
+            "192.0.2.42"
+          ],
+          "worker": "service-worker",
+          "observed_at": 1900000240
+        },
+        {
+          "qname": "reports.fixture-reports.svc.example.invalid.",
+          "qtype": "A",
+          "rcode": "NOERROR",
+          "complete": true,
+          "addresses": [
+            "192.0.2.17"
+          ],
+          "worker": "job-worker",
+          "observed_at": 1900000290
+        }
+      ]
+    },
+    {
+      "name": "one_worker_observation_stale",
+      "observations": [
+        {
+          "qname": "reports.fixture-reports.svc.example.invalid.",
+          "qtype": "A",
+          "rcode": "NOERROR",
+          "complete": true,
+          "addresses": [
+            "192.0.2.42"
+          ],
+          "worker": "service-worker",
+          "observed_at": 1900000240
+        },
+        {
+          "qname": "reports.fixture-reports.svc.example.invalid.",
+          "qtype": "A",
+          "rcode": "NOERROR",
+          "complete": true,
+          "addresses": [
+            "192.0.2.42"
+          ],
+          "worker": "job-worker",
+          "observed_at": 1900000239
+        }
+      ]
+    }
+  ]
+}
