@@ -1,0 +1,68 @@
+{
+  "now": 1900000300,
+  "plan": {
+    "observer": "lab-controller",
+    "service_uid": "00000000-0000-4000-8000-000000000040",
+    "client_workers": [
+      "service-worker",
+      "job-worker"
+    ],
+    "cutover_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "cases": [
+    {
+      "name": "cluster_ready_backend",
+      "snapshot": {
+        "observer": "lab-controller",
+        "service_uid": "00000000-0000-4000-8000-000000000040",
+        "complete": true,
+        "internalTrafficPolicy": "Cluster",
+        "observed_at": 1900000240,
+        "endpoints": [
+          {
+            "id": "reports-current",
+            "ready": true,
+            "terminating": false,
+            "nodeName": "service-worker"
+          }
+        ]
+      }
+    },
+    {
+      "name": "local_ready_backend",
+      "snapshot": {
+        "observer": "lab-controller",
+        "service_uid": "00000000-0000-4000-8000-000000000040",
+        "complete": true,
+        "internalTrafficPolicy": "Local",
+        "observed_at": 1900000290,
+        "endpoints": [
+          {
+            "id": "reports-current",
+            "ready": true,
+            "terminating": false,
+            "nodeName": "service-worker"
+          }
+        ]
+      }
+    },
+    {
+      "name": "local_backend_placement_unknown",
+      "snapshot": {
+        "observer": "lab-controller",
+        "service_uid": "00000000-0000-4000-8000-000000000040",
+        "complete": true,
+        "internalTrafficPolicy": "Local",
+        "observed_at": 1900000290,
+        "endpoints": [
+          {
+            "id": "reports-current",
+            "ready": true,
+            "terminating": false
+          }
+        ]
+      }
+    }
+  ]
+}
