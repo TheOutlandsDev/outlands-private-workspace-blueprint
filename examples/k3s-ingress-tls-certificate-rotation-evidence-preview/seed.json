@@ -1,0 +1,74 @@
+{
+  "now": 1900000600,
+  "plan": {
+    "hostname": "reports.example.invalid",
+    "observer": "lab-controller",
+    "instances": [
+      "edge-amber",
+      "edge-blue"
+    ],
+    "rotation_at": 1900000520,
+    "max_age_seconds": 60,
+    "previous_revision": "fixture-cert-v1",
+    "expected_revision": "fixture-cert-v2"
+  },
+  "cases": [
+    {
+      "name": "both_instances_report_rotated_revision",
+      "observations": [
+        {
+          "instance": "edge-amber",
+          "hostname": "reports.example.invalid",
+          "observer": "lab-controller",
+          "observed_at": 1900000540,
+          "certificate_revision": "fixture-cert-v2"
+        },
+        {
+          "instance": "edge-blue",
+          "hostname": "reports.example.invalid",
+          "observer": "lab-controller",
+          "observed_at": 1900000544,
+          "certificate_revision": "fixture-cert-v2"
+        }
+      ]
+    },
+    {
+      "name": "one_instance_reports_previous_revision",
+      "observations": [
+        {
+          "instance": "edge-amber",
+          "hostname": "reports.example.invalid",
+          "observer": "lab-controller",
+          "observed_at": 1900000540,
+          "certificate_revision": "fixture-cert-v2"
+        },
+        {
+          "instance": "edge-blue",
+          "hostname": "reports.example.invalid",
+          "observer": "lab-controller",
+          "observed_at": 1900000544,
+          "certificate_revision": "fixture-cert-v1"
+        }
+      ]
+    },
+    {
+      "name": "one_instance_observation_is_stale",
+      "observations": [
+        {
+          "instance": "edge-amber",
+          "hostname": "reports.example.invalid",
+          "observer": "lab-controller",
+          "observed_at": 1900000540,
+          "certificate_revision": "fixture-cert-v2"
+        },
+        {
+          "instance": "edge-blue",
+          "hostname": "reports.example.invalid",
+          "observer": "lab-controller",
+          "observed_at": 1900000539,
+          "certificate_revision": "fixture-cert-v2"
+        }
+      ]
+    }
+  ]
+}
