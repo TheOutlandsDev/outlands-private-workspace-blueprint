@@ -1,0 +1,183 @@
+{
+  "plan": {
+    "proposal": "fixture-retirement-review",
+    "workload": "fixture-ledger",
+    "lineage": "fixture-ledger-lineage",
+    "controller": "fixture-controller",
+    "catalog_revision": 2,
+    "required_points": [
+      {
+        "point_id": "fixture-point-current",
+        "checkpoint": 45,
+        "worker": "fixture-worker-green",
+        "store": "fixture-off-worker-store"
+      },
+      {
+        "point_id": "fixture-point-prior",
+        "checkpoint": 44,
+        "worker": "fixture-worker-blue",
+        "store": "fixture-prior-store"
+      }
+    ],
+    "retiring_version": "fixture-version-1",
+    "retained_versions": [
+      "fixture-version-2"
+    ],
+    "rotation_at": 550,
+    "reviewed_at": 590,
+    "max_age": 35
+  },
+  "inventory": {
+    "proposal": "fixture-retirement-review",
+    "workload": "fixture-ledger",
+    "lineage": "fixture-ledger-lineage",
+    "controller": "fixture-controller",
+    "catalog_revision": 2,
+    "complete": true,
+    "observed_at": 581
+  },
+  "copies": {
+    "default_replacement": {
+      "proposal": "fixture-retirement-review",
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "controller": "fixture-controller",
+      "catalog_revision": 2,
+      "point_id": "fixture-point-current",
+      "checkpoint": 45,
+      "worker": "fixture-worker-green",
+      "store": "fixture-off-worker-store",
+      "copy_id": "fixture-copy-default-replacement",
+      "artifact_id": "fixture-artifact-default-replacement",
+      "sha256": "68f5b739f974e515e037725bbcd0f024d40dc63be9427eb2aec7fb7949f1524a",
+      "key_version": "fixture-version-2",
+      "created_at": 562
+    },
+    "fallback_replacement": {
+      "proposal": "fixture-retirement-review",
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "controller": "fixture-controller",
+      "catalog_revision": 2,
+      "point_id": "fixture-point-prior",
+      "checkpoint": 44,
+      "worker": "fixture-worker-blue",
+      "store": "fixture-prior-store",
+      "copy_id": "fixture-copy-fallback-replacement",
+      "artifact_id": "fixture-artifact-fallback-replacement",
+      "sha256": "e378cfb01c60caca2fca274f78116e864d187a8def2d0aed86d4adc7a70dd279",
+      "key_version": "fixture-version-2",
+      "created_at": 563
+    },
+    "fallback_original": {
+      "proposal": "fixture-retirement-review",
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "controller": "fixture-controller",
+      "catalog_revision": 2,
+      "point_id": "fixture-point-prior",
+      "checkpoint": 44,
+      "worker": "fixture-worker-blue",
+      "store": "fixture-prior-store",
+      "copy_id": "fixture-copy-fallback-original",
+      "artifact_id": "fixture-artifact-fallback-original",
+      "sha256": "91df03bad189cb2381e684ab08cdf45935c67dbd424e829c2c8cbe1b1fb0b893",
+      "key_version": "fixture-version-1",
+      "created_at": 392
+    }
+  },
+  "restore_receipts": {
+    "default_replacement": {
+      "proposal": "fixture-retirement-review",
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "controller": "fixture-controller",
+      "catalog_revision": 2,
+      "point_id": "fixture-point-current",
+      "checkpoint": 45,
+      "worker": "fixture-worker-green",
+      "store": "fixture-off-worker-store",
+      "copy_id": "fixture-copy-default-replacement",
+      "artifact_id": "fixture-artifact-default-replacement",
+      "sha256": "68f5b739f974e515e037725bbcd0f024d40dc63be9427eb2aec7fb7949f1524a",
+      "key_version": "fixture-version-2",
+      "created_at": 562,
+      "outcome": "verified",
+      "restored_at": 575
+    },
+    "fallback_replacement": {
+      "proposal": "fixture-retirement-review",
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "controller": "fixture-controller",
+      "catalog_revision": 2,
+      "point_id": "fixture-point-prior",
+      "checkpoint": 44,
+      "worker": "fixture-worker-blue",
+      "store": "fixture-prior-store",
+      "copy_id": "fixture-copy-fallback-replacement",
+      "artifact_id": "fixture-artifact-fallback-replacement",
+      "sha256": "e378cfb01c60caca2fca274f78116e864d187a8def2d0aed86d4adc7a70dd279",
+      "key_version": "fixture-version-2",
+      "created_at": 563,
+      "outcome": "verified",
+      "restored_at": 576
+    },
+    "fallback_original": {
+      "proposal": "fixture-retirement-review",
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "controller": "fixture-controller",
+      "catalog_revision": 2,
+      "point_id": "fixture-point-prior",
+      "checkpoint": 44,
+      "worker": "fixture-worker-blue",
+      "store": "fixture-prior-store",
+      "copy_id": "fixture-copy-fallback-original",
+      "artifact_id": "fixture-artifact-fallback-original",
+      "sha256": "91df03bad189cb2381e684ab08cdf45935c67dbd424e829c2c8cbe1b1fb0b893",
+      "key_version": "fixture-version-1",
+      "created_at": 392,
+      "outcome": "verified",
+      "restored_at": 574
+    }
+  },
+  "cases": [
+    {
+      "name": "default_and_fallback_verified",
+      "copies": [
+        "default_replacement",
+        "fallback_original",
+        "fallback_replacement"
+      ],
+      "restore_receipts": [
+        "default_replacement",
+        "fallback_original",
+        "fallback_replacement"
+      ]
+    },
+    {
+      "name": "replacement_copy_restore_missing",
+      "copies": [
+        "default_replacement",
+        "fallback_original",
+        "fallback_replacement"
+      ],
+      "restore_receipts": [
+        "default_replacement",
+        "fallback_original"
+      ]
+    },
+    {
+      "name": "fallback_depends_on_retiring_version",
+      "copies": [
+        "default_replacement",
+        "fallback_original"
+      ],
+      "restore_receipts": [
+        "default_replacement",
+        "fallback_original"
+      ]
+    }
+  ]
+}
