@@ -1,0 +1,213 @@
+{
+  "now": 1900000700,
+  "plan": {
+    "hostname": "reports.example.invalid",
+    "path": "/summary",
+    "cutover": "reports-cutover-b",
+    "cutover_at": 1900000620,
+    "max_age_seconds": 60,
+    "clients": {
+      "west-client": "192.0.2.41",
+      "east-client": "192.0.2.42"
+    },
+    "certificate_revision": "fixture-cert-v2",
+    "workload": "fixture-reports-v2"
+  },
+  "cases": [
+    {
+      "name": "both_clients_reach_current_workload",
+      "evidence": {
+        "west-client": {
+          "dns": {
+            "client": "west-client",
+            "session": "west-attempt-a",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000640,
+            "answer": "192.0.2.41"
+          },
+          "tls": {
+            "client": "west-client",
+            "session": "west-attempt-a",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000641,
+            "peer": "192.0.2.41",
+            "certificate_revision": "fixture-cert-v2"
+          },
+          "http": {
+            "client": "west-client",
+            "session": "west-attempt-a",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000642,
+            "peer": "192.0.2.41",
+            "path": "/summary",
+            "status": 200,
+            "workload": "fixture-reports-v2"
+          }
+        },
+        "east-client": {
+          "dns": {
+            "client": "east-client",
+            "session": "east-attempt-a",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000640,
+            "answer": "192.0.2.42"
+          },
+          "tls": {
+            "client": "east-client",
+            "session": "east-attempt-a",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000641,
+            "peer": "192.0.2.42",
+            "certificate_revision": "fixture-cert-v2"
+          },
+          "http": {
+            "client": "east-client",
+            "session": "east-attempt-a",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000642,
+            "peer": "192.0.2.42",
+            "path": "/summary",
+            "status": 200,
+            "workload": "fixture-reports-v2"
+          }
+        }
+      }
+    },
+    {
+      "name": "one_client_gets_previous_workload",
+      "evidence": {
+        "west-client": {
+          "dns": {
+            "client": "west-client",
+            "session": "west-attempt-b",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000640,
+            "answer": "192.0.2.41"
+          },
+          "tls": {
+            "client": "west-client",
+            "session": "west-attempt-b",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000641,
+            "peer": "192.0.2.41",
+            "certificate_revision": "fixture-cert-v2"
+          },
+          "http": {
+            "client": "west-client",
+            "session": "west-attempt-b",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000642,
+            "peer": "192.0.2.41",
+            "path": "/summary",
+            "status": 200,
+            "workload": "fixture-reports-v2"
+          }
+        },
+        "east-client": {
+          "dns": {
+            "client": "east-client",
+            "session": "east-attempt-b",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000640,
+            "answer": "192.0.2.42"
+          },
+          "tls": {
+            "client": "east-client",
+            "session": "east-attempt-b",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000641,
+            "peer": "192.0.2.42",
+            "certificate_revision": "fixture-cert-v2"
+          },
+          "http": {
+            "client": "east-client",
+            "session": "east-attempt-b",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000642,
+            "peer": "192.0.2.42",
+            "path": "/summary",
+            "status": 200,
+            "workload": "fixture-reports-v1"
+          }
+        }
+      }
+    },
+    {
+      "name": "one_client_http_belongs_to_prior_session",
+      "evidence": {
+        "west-client": {
+          "dns": {
+            "client": "west-client",
+            "session": "west-attempt-c",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000640,
+            "answer": "192.0.2.41"
+          },
+          "tls": {
+            "client": "west-client",
+            "session": "west-attempt-c",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000641,
+            "peer": "192.0.2.41",
+            "certificate_revision": "fixture-cert-v2"
+          },
+          "http": {
+            "client": "west-client",
+            "session": "west-attempt-c",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000642,
+            "peer": "192.0.2.41",
+            "path": "/summary",
+            "status": 200,
+            "workload": "fixture-reports-v2"
+          }
+        },
+        "east-client": {
+          "dns": {
+            "client": "east-client",
+            "session": "east-attempt-c",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000640,
+            "answer": "192.0.2.42"
+          },
+          "tls": {
+            "client": "east-client",
+            "session": "east-attempt-c",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000641,
+            "peer": "192.0.2.42",
+            "certificate_revision": "fixture-cert-v2"
+          },
+          "http": {
+            "client": "east-client",
+            "session": "east-earlier-attempt",
+            "hostname": "reports.example.invalid",
+            "cutover": "reports-cutover-b",
+            "observed_at": 1900000642,
+            "peer": "192.0.2.42",
+            "path": "/summary",
+            "status": 200,
+            "workload": "fixture-reports-v2"
+          }
+        }
+      }
+    }
+  ]
+}

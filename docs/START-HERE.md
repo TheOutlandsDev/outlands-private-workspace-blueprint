@@ -85,6 +85,7 @@ plan for its persistent data.
 | [K3s Cross-Node Service Reachability Evidence Preview](../examples/k3s-cross-node-service-reachability-evidence-preview/README.md) | Compare fictional Service and direct backend observations after a cutover. |
 | [K3s Ingress Route Evidence Preview](../examples/k3s-ingress-route-evidence-preview/README.md) | Check fictional host and path routing after a cutover. |
 | [K3s Ingress TLS Certificate Rotation Evidence Preview](../examples/k3s-ingress-tls-certificate-rotation-evidence-preview/README.md) | Check fictional certificate revision evidence across ingress instances. |
+| [K3s Ingress Client Acceptance Drill](../examples/k3s-ingress-client-acceptance-drill/README.md) | Join fictional DNS, TLS, and HTTP evidence from the same client attempt. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.
