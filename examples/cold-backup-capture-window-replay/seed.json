@@ -1,0 +1,477 @@
+{
+  "fictional": true,
+  "request": {
+    "run_id": "fixture-run-current",
+    "volume_id": "fixture-volume-archive",
+    "checkpoint_id": "fixture-checkpoint-final",
+    "evaluated_at": 120
+  },
+  "cases": [
+    {
+      "id": "fixture-case-completed-cold-capture",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": [
+          {
+            "writer_id": "fixture-writer-original",
+            "started_at": 70,
+            "stopped_at": 80
+          },
+          {
+            "writer_id": "fixture-writer-replacement",
+            "started_at": 101,
+            "stopped_at": null
+          }
+        ]
+      },
+      "expected": {
+        "decision": "READY_FOR_REVIEW",
+        "reason": "stopped_capture_window_verified"
+      }
+    },
+    {
+      "id": "fixture-case-capture-before-shutdown",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 79,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "capture_started_before_confirmed_stop"
+      }
+    },
+    {
+      "id": "fixture-case-writer-resumed-during-capture",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": [
+          {
+            "writer_id": "fixture-writer-replacement",
+            "started_at": 93,
+            "stopped_at": null
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "writer_active_during_capture"
+      }
+    },
+    {
+      "id": "fixture-case-wrong-checkpoint",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-older",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "capture_checkpoint_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-coverage-declares-gap",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": false,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "capture_not_fully_observed"
+      }
+    },
+    {
+      "id": "fixture-case-coverage-ended-early",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 99,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "capture_not_fully_observed"
+      }
+    },
+    {
+      "id": "fixture-case-coverage-started-late",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 86,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "capture_not_fully_observed"
+      }
+    },
+    {
+      "id": "fixture-case-shutdown-receipt-missing",
+      "shutdown": null,
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "shutdown_missing"
+      }
+    },
+    {
+      "id": "fixture-case-shutdown-unconfirmed",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": false,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "shutdown_unconfirmed"
+      }
+    },
+    {
+      "id": "fixture-case-capture-from-other-volume",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-other",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "capture_scope_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-capture-incomplete",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": false,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "capture_incomplete"
+      }
+    },
+    {
+      "id": "fixture-case-coverage-from-earlier-run",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-earlier",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "coverage_scope_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-writer-already-active",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": [
+          {
+            "writer_id": "fixture-writer-leftover",
+            "started_at": 74,
+            "stopped_at": 88
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "writer_active_during_capture"
+      }
+    },
+    {
+      "id": "fixture-case-brief-writer-during-capture",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "observed_from": 78,
+        "observed_through": 110,
+        "complete": true,
+        "writer_intervals": [
+          {
+            "writer_id": "fixture-writer-temporary",
+            "started_at": 94,
+            "stopped_at": 95
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "writer_active_during_capture"
+      }
+    },
+    {
+      "id": "fixture-case-coverage-missing",
+      "shutdown": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "confirmed": true,
+        "exited_at": 80
+      },
+      "capture": {
+        "run_id": "fixture-run-current",
+        "volume_id": "fixture-volume-archive",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "completed": true,
+        "started_at": 85,
+        "finished_at": 100
+      },
+      "coverage": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "coverage_missing"
+      }
+    }
+  ]
+}
