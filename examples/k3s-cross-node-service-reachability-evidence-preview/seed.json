@@ -1,0 +1,167 @@
+{
+  "now": 1900000400,
+  "plan": {
+    "observer": "lab-controller",
+    "client": {
+      "namespace": "fixture-reports",
+      "pod_uid": "report-client-a",
+      "worker": "analysis-worker"
+    },
+    "current_backend": {
+      "pod_uid": "report-backend-b",
+      "worker": "report-worker",
+      "revision": "report-v2"
+    },
+    "protocol": "TCP",
+    "targets": {
+      "service": {
+        "namespace": "fixture-reports",
+        "uid": "reports-service",
+        "port": 8080
+      },
+      "direct": {
+        "namespace": "fixture-reports",
+        "uid": "report-backend-b",
+        "port": 8081
+      }
+    },
+    "effective_at": 1900000300,
+    "max_age_seconds": 60,
+    "max_pair_skew_seconds": 5
+  },
+  "cases": [
+    {
+      "name": "both_paths_reach_current_backend",
+      "observations": {
+        "service": {
+          "observer": "lab-controller",
+          "client": {
+            "namespace": "fixture-reports",
+            "pod_uid": "report-client-a",
+            "worker": "analysis-worker"
+          },
+          "protocol": "TCP",
+          "target": {
+            "namespace": "fixture-reports",
+            "uid": "reports-service",
+            "port": 8080
+          },
+          "observed_at": 1900000344,
+          "outcome": "response",
+          "responder": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        },
+        "direct": {
+          "observer": "lab-controller",
+          "client": {
+            "namespace": "fixture-reports",
+            "pod_uid": "report-client-a",
+            "worker": "analysis-worker"
+          },
+          "protocol": "TCP",
+          "target": {
+            "namespace": "fixture-reports",
+            "uid": "report-backend-b",
+            "port": 8081
+          },
+          "observed_at": 1900000340,
+          "outcome": "response",
+          "responder": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        }
+      }
+    },
+    {
+      "name": "service_timeout_direct_backend_responds",
+      "observations": {
+        "service": {
+          "observer": "lab-controller",
+          "client": {
+            "namespace": "fixture-reports",
+            "pod_uid": "report-client-a",
+            "worker": "analysis-worker"
+          },
+          "protocol": "TCP",
+          "target": {
+            "namespace": "fixture-reports",
+            "uid": "reports-service",
+            "port": 8080
+          },
+          "observed_at": 1900000344,
+          "outcome": "timeout",
+          "responder": null
+        },
+        "direct": {
+          "observer": "lab-controller",
+          "client": {
+            "namespace": "fixture-reports",
+            "pod_uid": "report-client-a",
+            "worker": "analysis-worker"
+          },
+          "protocol": "TCP",
+          "target": {
+            "namespace": "fixture-reports",
+            "uid": "report-backend-b",
+            "port": 8081
+          },
+          "observed_at": 1900000340,
+          "outcome": "response",
+          "responder": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        }
+      }
+    },
+    {
+      "name": "direct_evidence_is_stale",
+      "observations": {
+        "service": {
+          "observer": "lab-controller",
+          "client": {
+            "namespace": "fixture-reports",
+            "pod_uid": "report-client-a",
+            "worker": "analysis-worker"
+          },
+          "protocol": "TCP",
+          "target": {
+            "namespace": "fixture-reports",
+            "uid": "reports-service",
+            "port": 8080
+          },
+          "observed_at": 1900000344,
+          "outcome": "timeout",
+          "responder": null
+        },
+        "direct": {
+          "observer": "lab-controller",
+          "client": {
+            "namespace": "fixture-reports",
+            "pod_uid": "report-client-a",
+            "worker": "analysis-worker"
+          },
+          "protocol": "TCP",
+          "target": {
+            "namespace": "fixture-reports",
+            "uid": "report-backend-b",
+            "port": 8081
+          },
+          "observed_at": 1900000339,
+          "outcome": "response",
+          "responder": {
+            "pod_uid": "report-backend-b",
+            "worker": "report-worker",
+            "revision": "report-v2"
+          }
+        }
+      }
+    }
+  ]
+}
