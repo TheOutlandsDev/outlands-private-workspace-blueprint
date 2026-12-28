@@ -10,6 +10,7 @@ EXPECTED = {
     "client_readback_at_five_minute_target": ("pass", "within_recovery_time_target", 300),
     "replacement_ready_but_client_readback_is_late": ("blocked", "recovery_time_target_exceeded", 360),
     "readback_from_former_workload": ("hold", "client_readback_unverified", None),
+    "readback_from_wrong_volume": ("hold", "client_readback_unverified", None),
 }
 
 

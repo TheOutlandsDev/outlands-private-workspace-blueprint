@@ -9,7 +9,8 @@
     "replacement": {
       "worker": "worker-amber",
       "workload": "fixture-records",
-      "pod": "fixture-replacement-pod"
+      "pod": "fixture-replacement-pod",
+      "volume": "fixture-volume-restored"
     },
     "checkpoint": "fixture-checkpoint-42"
   },
@@ -23,7 +24,8 @@
           "replacement": {
             "worker": "worker-amber",
             "workload": "fixture-records",
-            "pod": "fixture-replacement-pod"
+            "pod": "fixture-replacement-pod",
+            "volume": "fixture-volume-restored"
           },
           "observed_at": 1900001320,
           "ready": true
@@ -41,7 +43,8 @@
               "replacement": {
                 "worker": "worker-amber",
                 "workload": "fixture-records",
-                "pod": "fixture-replacement-pod"
+                "pod": "fixture-replacement-pod",
+                "volume": "fixture-volume-restored"
               },
               "client": "fixture-reader",
               "checkpoint": "fixture-checkpoint-42",
@@ -54,7 +57,8 @@
               "replacement": {
                 "worker": "worker-amber",
                 "workload": "fixture-records",
-                "pod": "fixture-replacement-pod"
+                "pod": "fixture-replacement-pod",
+                "volume": "fixture-volume-restored"
               },
               "client": "fixture-reader",
               "checkpoint": "fixture-checkpoint-42",
@@ -74,7 +78,8 @@
           "replacement": {
             "worker": "worker-amber",
             "workload": "fixture-records",
-            "pod": "fixture-replacement-pod"
+            "pod": "fixture-replacement-pod",
+            "volume": "fixture-volume-restored"
           },
           "observed_at": 1900001320,
           "ready": true
@@ -92,7 +97,8 @@
               "replacement": {
                 "worker": "worker-amber",
                 "workload": "fixture-records",
-                "pod": "fixture-replacement-pod"
+                "pod": "fixture-replacement-pod",
+                "volume": "fixture-volume-restored"
               },
               "client": "fixture-reader",
               "checkpoint": "fixture-checkpoint-42",
@@ -105,7 +111,8 @@
               "replacement": {
                 "worker": "worker-amber",
                 "workload": "fixture-records",
-                "pod": "fixture-replacement-pod"
+                "pod": "fixture-replacement-pod",
+                "volume": "fixture-volume-restored"
               },
               "client": "fixture-reader",
               "checkpoint": "fixture-checkpoint-42",
@@ -125,7 +132,8 @@
           "replacement": {
             "worker": "worker-amber",
             "workload": "fixture-records",
-            "pod": "fixture-replacement-pod"
+            "pod": "fixture-replacement-pod",
+            "volume": "fixture-volume-restored"
           },
           "observed_at": 1900001320,
           "ready": true
@@ -143,12 +151,53 @@
               "replacement": {
                 "worker": "worker-slate",
                 "workload": "fixture-records",
-                "pod": "fixture-former-pod"
+                "pod": "fixture-former-pod",
+                "volume": "fixture-volume-former"
               },
               "client": "fixture-reader",
               "checkpoint": "fixture-checkpoint-42",
               "result": "success",
               "observed_at": 1900001510
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "readback_from_wrong_volume",
+      "evidence": {
+        "replacement_ready": {
+          "observer": "lab-controller",
+          "recovery": "records-recovery-b",
+          "replacement": {
+            "worker": "worker-amber",
+            "workload": "fixture-records",
+            "pod": "fixture-replacement-pod",
+            "volume": "fixture-volume-restored"
+          },
+          "observed_at": 1900001320,
+          "ready": true
+        },
+        "client_capture": {
+          "observer": "lab-controller",
+          "recovery": "records-recovery-b",
+          "from_at": 1900001200,
+          "observed_at": 1900001590,
+          "complete": true,
+          "observations": [
+            {
+              "observer": "lab-controller",
+              "recovery": "records-recovery-b",
+              "replacement": {
+                "worker": "worker-amber",
+                "workload": "fixture-records",
+                "pod": "fixture-replacement-pod",
+                "volume": "fixture-volume-other"
+              },
+              "client": "fixture-reader",
+              "checkpoint": "fixture-checkpoint-42",
+              "result": "success",
+              "observed_at": 1900001500
             }
           ]
         }
