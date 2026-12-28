@@ -1,0 +1,335 @@
+{
+  "fictional": true,
+  "request": {
+    "plan_id": "fixture-plan-current",
+    "target_id": "fixture-target-studio",
+    "instance_id": "fixture-instance-current",
+    "action": "fixture-action-restart",
+    "planned_at": 50,
+    "planned_sessions": 0,
+    "evaluated_at": 100
+  },
+  "cases": [
+    {
+      "id": "fixture-case-approved-empty-recheck",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "READY_FOR_REVIEW",
+        "reason": "approved_target_rechecked_empty"
+      }
+    },
+    {
+      "id": "fixture-case-session-joined-after-planning",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 1,
+        "complete": true
+      },
+      "expected": {
+        "decision": "DEFER",
+        "reason": "active_sessions_present"
+      }
+    },
+    {
+      "id": "fixture-case-recheck-missing",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "recheck_missing"
+      }
+    },
+    {
+      "id": "fixture-case-recheck-stale",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 94,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "recheck_outside_freshness_window"
+      }
+    },
+    {
+      "id": "fixture-case-recheck-wrong-target",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-other",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "recheck_scope_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-instance-changed",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-new",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "recheck_scope_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-approval-expired",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 100
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "approval_expired"
+      }
+    },
+    {
+      "id": "fixture-case-approval-missing",
+      "approval": null,
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "approval_missing"
+      }
+    },
+    {
+      "id": "fixture-case-approval-wrong-action",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-stop",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "approval_scope_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-recheck-incomplete",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": false
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "recheck_incomplete"
+      }
+    },
+    {
+      "id": "fixture-case-planning-sample-reused",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 50,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "recheck_predates_start_window"
+      }
+    },
+    {
+      "id": "fixture-case-approval-window-not-open",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 101,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "approval_window_not_open"
+      }
+    },
+    {
+      "id": "fixture-case-approval-for-other-plan",
+      "approval": {
+        "plan_id": "fixture-plan-other",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "approval_scope_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-recheck-future-dated",
+      "approval": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "action": "fixture-action-restart",
+        "issued_at": 60,
+        "opens_at": 80,
+        "expires_at": 120
+      },
+      "recheck": {
+        "plan_id": "fixture-plan-current",
+        "target_id": "fixture-target-studio",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 101,
+        "active_sessions": 0,
+        "complete": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "recheck_outside_freshness_window"
+      }
+    }
+  ]
+}
