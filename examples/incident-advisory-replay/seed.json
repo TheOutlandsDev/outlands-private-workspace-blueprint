@@ -1,0 +1,377 @@
+{
+  "fictional": true,
+  "polls": {
+    "miss_80": {
+      "at": 80,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 80,
+          "path_healthy": true,
+          "reachable": false
+        },
+        {
+          "source": "fixture-observer-b",
+          "path": "fixture-path-b",
+          "observed_at": 80,
+          "path_healthy": true,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 80,
+        "path_healthy": true,
+        "received": false
+      }
+    },
+    "miss_90": {
+      "at": 90,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 90,
+          "path_healthy": true,
+          "reachable": false
+        },
+        {
+          "source": "fixture-observer-b",
+          "path": "fixture-path-b",
+          "observed_at": 90,
+          "path_healthy": true,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 90,
+        "path_healthy": true,
+        "received": false
+      }
+    },
+    "miss_100": {
+      "at": 100,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        },
+        {
+          "source": "fixture-observer-b",
+          "path": "fixture-path-b",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 100,
+        "path_healthy": true,
+        "received": false
+      }
+    },
+    "missing_witness": {
+      "at": 100,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 100,
+        "path_healthy": true,
+        "received": false
+      }
+    },
+    "stale_heartbeat": {
+      "at": 100,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        },
+        {
+          "source": "fixture-observer-b",
+          "path": "fixture-path-b",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 82,
+        "path_healthy": true,
+        "received": false
+      }
+    },
+    "shared_path": {
+      "at": 100,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        },
+        {
+          "source": "fixture-observer-b",
+          "path": "fixture-path-a",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 100,
+        "path_healthy": true,
+        "received": false
+      }
+    },
+    "network_outage": {
+      "at": 100,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 100,
+          "path_healthy": false,
+          "reachable": false
+        },
+        {
+          "source": "fixture-observer-b",
+          "path": "fixture-path-b",
+          "observed_at": 100,
+          "path_healthy": false,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 100,
+        "path_healthy": true,
+        "received": false
+      }
+    },
+    "target_reachable": {
+      "at": 100,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": true
+        },
+        {
+          "source": "fixture-observer-b",
+          "path": "fixture-path-b",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 100,
+        "path_healthy": true,
+        "received": false
+      }
+    },
+    "heartbeat_received": {
+      "at": 100,
+      "witnesses": [
+        {
+          "source": "fixture-observer-a",
+          "path": "fixture-path-a",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        },
+        {
+          "source": "fixture-observer-b",
+          "path": "fixture-path-b",
+          "observed_at": 100,
+          "path_healthy": true,
+          "reachable": false
+        }
+      ],
+      "heartbeat": {
+        "source": "fixture-heartbeat",
+        "path": "fixture-heartbeat-path",
+        "observed_at": 100,
+        "path_healthy": true,
+        "received": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "missing_witness",
+      "evaluated_at": 102,
+      "polls": [
+        "miss_80",
+        "miss_90",
+        "missing_witness"
+      ],
+      "expected": {
+        "decision": "unknown",
+        "reason": "evidence_missing",
+        "consecutive_misses": 0,
+        "recommendation": null,
+        "expires_at": null
+      }
+    },
+    {
+      "id": "stale_heartbeat",
+      "evaluated_at": 102,
+      "polls": [
+        "miss_80",
+        "miss_90",
+        "stale_heartbeat"
+      ],
+      "expected": {
+        "decision": "unknown",
+        "reason": "evidence_not_aligned",
+        "consecutive_misses": 0,
+        "recommendation": null,
+        "expires_at": null
+      }
+    },
+    {
+      "id": "shared_path",
+      "evaluated_at": 102,
+      "polls": [
+        "miss_80",
+        "miss_90",
+        "shared_path"
+      ],
+      "expected": {
+        "decision": "unknown",
+        "reason": "independence_unverified",
+        "consecutive_misses": 0,
+        "recommendation": null,
+        "expires_at": null
+      }
+    },
+    {
+      "id": "network_outage",
+      "evaluated_at": 102,
+      "polls": [
+        "miss_80",
+        "miss_90",
+        "network_outage"
+      ],
+      "expected": {
+        "decision": "unknown",
+        "reason": "network_unverified",
+        "consecutive_misses": 0,
+        "recommendation": null,
+        "expires_at": null
+      }
+    },
+    {
+      "id": "brief_drop",
+      "evaluated_at": 102,
+      "polls": [
+        "miss_90",
+        "miss_100"
+      ],
+      "expected": {
+        "decision": "wait",
+        "reason": "more_confirmations_needed",
+        "consecutive_misses": 2,
+        "recommendation": null,
+        "expires_at": null
+      }
+    },
+    {
+      "id": "confirmed_misses",
+      "evaluated_at": 102,
+      "polls": [
+        "miss_80",
+        "miss_90",
+        "miss_100"
+      ],
+      "expected": {
+        "decision": "advisory",
+        "reason": "independent_consecutive_misses",
+        "consecutive_misses": 3,
+        "recommendation": "inspect_console",
+        "expires_at": 110
+      }
+    },
+    {
+      "id": "expired_confirmations",
+      "evaluated_at": 110,
+      "polls": [
+        "miss_80",
+        "miss_90",
+        "miss_100"
+      ],
+      "expected": {
+        "decision": "unknown",
+        "reason": "confirmation_expired",
+        "consecutive_misses": 3,
+        "recommendation": null,
+        "expires_at": null
+      }
+    },
+    {
+      "id": "target_reachable",
+      "evaluated_at": 102,
+      "polls": [
+        "miss_80",
+        "miss_90",
+        "target_reachable"
+      ],
+      "expected": {
+        "decision": "no_action",
+        "reason": "target_observed_reachable",
+        "consecutive_misses": 0,
+        "recommendation": null,
+        "expires_at": null
+      }
+    },
+    {
+      "id": "heartbeat_received",
+      "evaluated_at": 102,
+      "polls": [
+        "miss_80",
+        "miss_90",
+        "heartbeat_received"
+      ],
+      "expected": {
+        "decision": "no_action",
+        "reason": "heartbeat_received",
+        "consecutive_misses": 0,
+        "recommendation": null,
+        "expires_at": null
+      }
+    }
+  ]
+}
