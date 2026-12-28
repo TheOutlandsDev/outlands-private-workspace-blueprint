@@ -1,0 +1,222 @@
+{
+  "now": 1900001800,
+  "plan": {
+    "observer": "lab-controller",
+    "review": "records-failback-review-b",
+    "workload": "fixture-records",
+    "lineage": "fixture-records-history-a",
+    "replicas": {
+      "active": {
+        "worker": "worker-amber",
+        "volume": "fixture-active-volume"
+      },
+      "returning": {
+        "worker": "worker-slate",
+        "volume": "fixture-returning-volume"
+      }
+    },
+    "review_start": 1900001700,
+    "max_age_seconds": 60,
+    "anchor": {
+      "sequence": 40,
+      "value": "fixture-anchor"
+    },
+    "acknowledged_through": 43
+  },
+  "cases": [
+    {
+      "name": "journals_match_through_acknowledged_update",
+      "captures": {
+        "active": {
+          "observer": "lab-controller",
+          "review": "records-failback-review-b",
+          "workload": "fixture-records",
+          "lineage": "fixture-records-history-a",
+          "replica": {
+            "worker": "worker-amber",
+            "volume": "fixture-active-volume"
+          },
+          "complete": true,
+          "observed_at": 1900001740,
+          "entries": [
+            {
+              "sequence": 40,
+              "value": "fixture-anchor"
+            },
+            {
+              "sequence": 41,
+              "value": "fixture-record-one"
+            },
+            {
+              "sequence": 42,
+              "value": "fixture-record-two"
+            },
+            {
+              "sequence": 43,
+              "value": "fixture-latest-update"
+            }
+          ]
+        },
+        "returning": {
+          "observer": "lab-controller",
+          "review": "records-failback-review-b",
+          "workload": "fixture-records",
+          "lineage": "fixture-records-history-a",
+          "replica": {
+            "worker": "worker-slate",
+            "volume": "fixture-returning-volume"
+          },
+          "complete": true,
+          "observed_at": 1900001750,
+          "write_fenced": true,
+          "entries": [
+            {
+              "sequence": 40,
+              "value": "fixture-anchor"
+            },
+            {
+              "sequence": 41,
+              "value": "fixture-record-one"
+            },
+            {
+              "sequence": 42,
+              "value": "fixture-record-two"
+            },
+            {
+              "sequence": 43,
+              "value": "fixture-latest-update"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "returning_journal_is_missing_update",
+      "captures": {
+        "active": {
+          "observer": "lab-controller",
+          "review": "records-failback-review-b",
+          "workload": "fixture-records",
+          "lineage": "fixture-records-history-a",
+          "replica": {
+            "worker": "worker-amber",
+            "volume": "fixture-active-volume"
+          },
+          "complete": true,
+          "observed_at": 1900001740,
+          "entries": [
+            {
+              "sequence": 40,
+              "value": "fixture-anchor"
+            },
+            {
+              "sequence": 41,
+              "value": "fixture-record-one"
+            },
+            {
+              "sequence": 42,
+              "value": "fixture-record-two"
+            },
+            {
+              "sequence": 43,
+              "value": "fixture-latest-update"
+            }
+          ]
+        },
+        "returning": {
+          "observer": "lab-controller",
+          "review": "records-failback-review-b",
+          "workload": "fixture-records",
+          "lineage": "fixture-records-history-a",
+          "replica": {
+            "worker": "worker-slate",
+            "volume": "fixture-returning-volume"
+          },
+          "complete": true,
+          "observed_at": 1900001750,
+          "write_fenced": true,
+          "entries": [
+            {
+              "sequence": 40,
+              "value": "fixture-anchor"
+            },
+            {
+              "sequence": 41,
+              "value": "fixture-record-one"
+            },
+            {
+              "sequence": 42,
+              "value": "fixture-record-two"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "same_sequence_has_different_contents",
+      "captures": {
+        "active": {
+          "observer": "lab-controller",
+          "review": "records-failback-review-b",
+          "workload": "fixture-records",
+          "lineage": "fixture-records-history-a",
+          "replica": {
+            "worker": "worker-amber",
+            "volume": "fixture-active-volume"
+          },
+          "complete": true,
+          "observed_at": 1900001740,
+          "entries": [
+            {
+              "sequence": 40,
+              "value": "fixture-anchor"
+            },
+            {
+              "sequence": 41,
+              "value": "fixture-record-one"
+            },
+            {
+              "sequence": 42,
+              "value": "fixture-record-two"
+            },
+            {
+              "sequence": 43,
+              "value": "fixture-latest-update"
+            }
+          ]
+        },
+        "returning": {
+          "observer": "lab-controller",
+          "review": "records-failback-review-b",
+          "workload": "fixture-records",
+          "lineage": "fixture-records-history-a",
+          "replica": {
+            "worker": "worker-slate",
+            "volume": "fixture-returning-volume"
+          },
+          "complete": true,
+          "observed_at": 1900001750,
+          "write_fenced": true,
+          "entries": [
+            {
+              "sequence": 40,
+              "value": "fixture-anchor"
+            },
+            {
+              "sequence": 41,
+              "value": "fixture-record-one"
+            },
+            {
+              "sequence": 42,
+              "value": "fixture-record-two"
+            },
+            {
+              "sequence": 43,
+              "value": "fixture-divergent-update"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
