@@ -6,12 +6,14 @@ on:
     paths:
       - modules/reference-systems/QUICKSTART.md
       - scripts/check_workspace_quickstart.py
+      - scripts/check_workspace_recovery.cjs
       - .github/workflows/workspace-public-quickstart.yml
   push:
     branches: [main]
     paths:
       - modules/reference-systems/QUICKSTART.md
       - scripts/check_workspace_quickstart.py
+      - scripts/check_workspace_recovery.cjs
       - .github/workflows/workspace-public-quickstart.yml
 
 permissions:
@@ -46,3 +48,33 @@ jobs:
           QUICKSTART_SCENARIO: ${{ matrix.scenario }}
         shell: bash
         run: python3 -I -B scripts/check_workspace_quickstart.py "$QUICKSTART_SCENARIO"
+
+  recovery:
+    name: Public quickstart recovery (Python 3.10)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the quickstart
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+
+      - name: Install Playwright and Chromium
+        shell: bash
+        run: |
+          playwright_dir="$RUNNER_TEMP/workspace-playwright"
+          npm install --prefix "$playwright_dir" --no-save --ignore-scripts --package-lock=false playwright@1.64.1
+          "$playwright_dir/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Run both documented recovery blocks in Chromium
+        shell: bash
+        run: |
+          python3 --version
+          test "$(python3 -I -B -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')" = '3.10'
+          NODE_PATH="$RUNNER_TEMP/workspace-playwright/node_modules" \
+            node --test scripts/check_workspace_recovery.cjs
