@@ -1,0 +1,201 @@
+{
+  "now": 1900000800,
+  "plan": {
+    "observer": "lab-controller",
+    "handoff": "records-handoff-b",
+    "worker": "worker-amber",
+    "workload": "fixture-records",
+    "volume": "fixture-volume-records",
+    "pod_before_restart": "fixture-pod-before-restart",
+    "pod_after_restart": "fixture-pod-after-restart",
+    "failover_at": 1900000720,
+    "max_age_seconds": 60,
+    "checkpoint": {
+      "sequence": 42,
+      "value": "fixture-checkpoint"
+    },
+    "update": {
+      "sequence": 43,
+      "value": "fixture-first-update"
+    }
+  },
+  "cases": [
+    {
+      "name": "acknowledged_update_survives_restart",
+      "evidence": {
+        "restore": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-pod-before-restart",
+          "observed_at": 1900000740,
+          "checkpoint": {
+            "sequence": 42,
+            "value": "fixture-checkpoint"
+          }
+        },
+        "acknowledgment": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-pod-before-restart",
+          "observed_at": 1900000750,
+          "acknowledged": true,
+          "update": {
+            "sequence": 43,
+            "value": "fixture-first-update"
+          }
+        },
+        "restart": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "previous_pod": "fixture-pod-before-restart",
+          "pod": "fixture-pod-after-restart",
+          "observed_at": 1900000760
+        },
+        "readback": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-pod-after-restart",
+          "observed_at": 1900000761,
+          "checkpoint": {
+            "sequence": 42,
+            "value": "fixture-checkpoint"
+          },
+          "latest": {
+            "sequence": 43,
+            "value": "fixture-first-update"
+          }
+        }
+      }
+    },
+    {
+      "name": "acknowledged_update_lost_after_restart",
+      "evidence": {
+        "restore": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-pod-before-restart",
+          "observed_at": 1900000740,
+          "checkpoint": {
+            "sequence": 42,
+            "value": "fixture-checkpoint"
+          }
+        },
+        "acknowledgment": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-pod-before-restart",
+          "observed_at": 1900000750,
+          "acknowledged": true,
+          "update": {
+            "sequence": 43,
+            "value": "fixture-first-update"
+          }
+        },
+        "restart": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "previous_pod": "fixture-pod-before-restart",
+          "pod": "fixture-pod-after-restart",
+          "observed_at": 1900000760
+        },
+        "readback": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-pod-after-restart",
+          "observed_at": 1900000761,
+          "checkpoint": {
+            "sequence": 42,
+            "value": "fixture-checkpoint"
+          },
+          "latest": {
+            "sequence": 42,
+            "value": "fixture-checkpoint"
+          }
+        }
+      }
+    },
+    {
+      "name": "readback_belongs_to_former_writer",
+      "evidence": {
+        "restore": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-pod-before-restart",
+          "observed_at": 1900000740,
+          "checkpoint": {
+            "sequence": 42,
+            "value": "fixture-checkpoint"
+          }
+        },
+        "acknowledgment": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-pod-before-restart",
+          "observed_at": 1900000750,
+          "acknowledged": true,
+          "update": {
+            "sequence": 43,
+            "value": "fixture-first-update"
+          }
+        },
+        "restart": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-amber",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "previous_pod": "fixture-pod-before-restart",
+          "pod": "fixture-pod-after-restart",
+          "observed_at": 1900000760
+        },
+        "readback": {
+          "observer": "lab-controller",
+          "handoff": "records-handoff-b",
+          "worker": "worker-slate",
+          "workload": "fixture-records",
+          "volume": "fixture-volume-records",
+          "pod": "fixture-former-pod",
+          "observed_at": 1900000761,
+          "checkpoint": {
+            "sequence": 42,
+            "value": "fixture-checkpoint"
+          },
+          "latest": {
+            "sequence": 43,
+            "value": "fixture-first-update"
+          }
+        }
+      }
+    }
+  ]
+}
