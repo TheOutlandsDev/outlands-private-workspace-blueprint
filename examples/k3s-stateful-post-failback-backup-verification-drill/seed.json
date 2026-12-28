@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "handoff": "fixture-handoff",
+    "observer": "fixture-controller",
+    "former_writer": ["fixture-worker-blue", "fixture-volume-blue", 7],
+    "current_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+    "acknowledged_at": 120,
+    "reviewed_at": 140,
+    "journal": [
+      [42, "fixture-anchor"],
+      [43, "fixture-update-43"],
+      [44, "fixture-update-44"],
+      [45, "fixture-first-after-failback"]
+    ]
+  },
+  "cases": [
+    {
+      "name": "current_writer_backup",
+      "snapshot_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "snapshot_through": 45,
+      "receipt": {
+        "handoff": "fixture-handoff", "observer": "fixture-controller",
+        "writer": ["fixture-worker-green", "fixture-volume-green", 8],
+        "captured_at": 132, "checkpoint": 45
+      }
+    },
+    {
+      "name": "former_writer_backup",
+      "snapshot_writer": ["fixture-worker-blue", "fixture-volume-blue", 7],
+      "snapshot_through": 44,
+      "receipt": {
+        "handoff": "fixture-handoff", "observer": "fixture-controller",
+        "writer": ["fixture-worker-blue", "fixture-volume-blue", 7],
+        "captured_at": 136, "checkpoint": 44
+      }
+    },
+    {
+      "name": "receipt_overstates_checkpoint",
+      "snapshot_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "snapshot_through": 44,
+      "receipt": {
+        "handoff": "fixture-handoff", "observer": "fixture-controller",
+        "writer": ["fixture-worker-green", "fixture-volume-green", 8],
+        "captured_at": 132, "checkpoint": 45
+      }
+    }
+  ]
+}
