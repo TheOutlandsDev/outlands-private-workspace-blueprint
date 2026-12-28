@@ -72,6 +72,7 @@ plan for its persistent data.
 | [K3s Upgrade Failure Recovery Preview](../examples/k3s-upgrade-failure-recovery-preview/README.md) | Hold a fictional rollout after a failed workload probe and check the recovery receipt. |
 | [K3s Post-Upgrade Fleet Acceptance Preview](../examples/k3s-post-upgrade-fleet-acceptance-preview/README.md) | Check fictional node readiness, worker scheduling, and the full Ready backend set after an upgrade. |
 | [K3s Worker Replacement Identity Preview](../examples/k3s-worker-replacement-identity-preview/README.md) | Compare the observed worker UID with the approved replacement at a fixed clock. |
+| [K3s Replacement Worker Scheduling Policy Preview](../examples/k3s-replacement-worker-scheduling-policy-preview/README.md) | Check a fictional workload's required labels and taint tolerations on its replacement worker. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.
