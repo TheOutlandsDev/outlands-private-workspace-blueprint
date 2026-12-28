@@ -8,6 +8,8 @@ const { test } = require('node:test');
 const { setTimeout: delay } = require('node:timers/promises');
 const { chromium } = require('playwright');
 
+const workspaceOrigin = /^Synthetic workspace: (http:\/\/127\.0\.0\.1:\d+)\/$/m;
+
 async function waitFor(check, timeout, message) {
   const deadline = Date.now() + timeout;
   do {
@@ -26,7 +28,7 @@ async function verifyStopped(origin) {
     } catch (error) {
       return error.cause?.code === 'ECONNREFUSED';
     }
-  }, 5000, () => 'The loopback listener remained reachable after Ctrl+C.');
+  }, 5000, () => 'The loopback listener remained reachable after shutdown.');
 }
 
 async function visit(page, origin, path, expectedStatus) {
@@ -46,12 +48,113 @@ async function signIn(page, role) {
   await page.getByRole('heading', { name: 'Workspace overview', exact: true }).waitFor();
 }
 
+async function openWorkspacePage(browser, allowed) {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  await context.route('**/*', route => allowed.has(new URL(route.request().url()).origin)
+    ? route.continue() : route.abort());
+  const page = await context.newPage();
+  page.setDefaultTimeout(8000);
+  page.setDefaultNavigationTimeout(8000);
+  return { context, page };
+}
+
+async function saveStale(page, origin) {
+  await visit(page, origin, '/', 200);
+  await signIn(page, 'owner');
+  const setting = page.getByLabel('Synthetic source state');
+  assert.equal(await setting.inputValue(), 'fresh');
+  await setting.selectOption('stale');
+  await page.getByRole('button', { name: 'Apply fixture state', exact: true }).click();
+  await page.getByText('Synthetic source state changed.', { exact: true }).waitFor();
+  const summary = await visit(page, origin, '/api/summary', 200);
+  assert.equal((await summary.json()).inventory.state, 'STALE');
+  const cookie = await summary.request().headerValue('cookie');
+  assert.ok(cookie, 'The original request did not carry an owner session.');
+  return cookie;
+}
+
+async function verifyOldSessionDenied(page, origin, originalCookie) {
+  const denied = await visit(page, origin, '/api/summary', 401);
+  assert.ok((await denied.request().headerValue('cookie')) === originalCookie,
+    'The request did not carry the original owner session.');
+  assert.equal((await denied.json()).result, 'DENIED');
+}
+
+async function verifySavedStale(page, origin) {
+  await visit(page, origin, '/', 200);
+  await signIn(page, 'owner');
+  assert.equal(await page.getByLabel('Synthetic source state').inputValue(), 'stale');
+  const summary = await visit(page, origin, '/api/summary', 200);
+  assert.equal((await summary.json()).inventory.state, 'STALE');
+}
+
 function runState(launcher, ...args) {
   const result = spawnSync('python3', ['-I', '-B', launcher, 'state', ...args], {
     encoding: 'utf8', timeout: 10_000,
   });
   assert.ifError(result.error);
   return { exitCode: result.status, result: JSON.parse(result.stdout).result };
+}
+
+function startOwnedWorkspace(launcher, directory) {
+  const child = spawn('python3', ['-I', '-B', launcher, 'workspace', '--serve', '--state-dir', directory], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let output = '';
+  child.stdout.setEncoding('utf8').on('data', data => { output += data; });
+  child.stderr.setEncoding('utf8').on('data', data => { output += data; });
+  child.on('error', error => { output += error.message; });
+  const closed = new Promise(resolve => child.once('close', (code, signal) => resolve({ code, signal })));
+  const origin = () => waitFor(() => {
+    const startup = output.match(workspaceOrigin);
+    if (startup) return startup[1];
+    assert.ok(child.pid && child.exitCode === null && child.signalCode === null,
+      `The demo process exited before startup.\n${output}`);
+    return false;
+  }, 10_000, () => `The demo process did not print a loopback URL.\n${output}`);
+  return { child, closed, origin };
+}
+
+async function verifyAbruptRestart(t, browser, launcher, stateRoot) {
+  const directory = join(stateRoot, 'abrupt-restart');
+  assert.deepEqual(runState(launcher, 'init', '--directory', directory), { exitCode: 0, result: 'PASS' });
+  const allowed = new Set();
+  const { context, page } = await openWorkspacePage(browser, allowed);
+  const demos = [];
+  try {
+    const original = startOwnedWorkspace(launcher, directory);
+    demos.push(original);
+    const first = await original.origin();
+    allowed.add(first);
+    const oldCookie = await saveStale(page, first);
+
+    assert.ok(original.child.kill('SIGKILL'), 'Could not kill the owned demo process.');
+    assert.deepEqual(await original.closed, { code: null, signal: 'SIGKILL' });
+    await verifyStopped(first);
+    t.diagnostic('The workspace acknowledged the stale setting, then the owned demo process exited with SIGKILL.');
+
+    const restarted = startOwnedWorkspace(launcher, directory);
+    demos.push(restarted);
+    const origin = await restarted.origin();
+    allowed.add(origin);
+    await verifyOldSessionDenied(page, origin, oldCookie);
+    await verifySavedStale(page, origin);
+    t.diagnostic('Restarting from the same state directory kept stale and rejected the original session with HTTP 401.');
+
+    assert.ok(restarted.child.kill('SIGINT'), 'Could not stop the restarted demo process.');
+    assert.deepEqual(await restarted.closed, { code: 0, signal: null });
+    await verifyStopped(origin);
+    t.diagnostic('The restarted demo stopped cleanly and its loopback listener closed.');
+  } finally {
+    try {
+      for (const { child, closed } of demos) {
+        if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
+        await closed;
+      }
+    } finally {
+      await context.close();
+    }
+  }
 }
 
 function releasedRestoreError(launcher, snapshot, destination) {
@@ -116,8 +219,7 @@ async function verifyRestoreOverwrite(t, launcher, checkDir, existing) {
   t.diagnostic('The same incoming snapshot restored to a fresh directory and reproduced its saved fresh state.');
 }
 
-async function verifyRestoreSafeguards(t, stateRoot, archive) {
-  const launcher = join(stateRoot, archive.replace(/\.tar\.gz$/, ''), 'modules/reference-systems/run.py');
+async function verifyRestoreSafeguards(t, launcher, stateRoot) {
   const source = join(stateRoot, 'source');
   const checkDir = await mkdtemp(join(stateRoot, 'snapshot-check-'));
   const validPath = join(checkDir, 'valid.json');
@@ -195,7 +297,7 @@ test('recover a fresh public Workspace release using the quickstart blocks', { t
   const originAfter = offset => waitFor(
     () => {
       const output = terminal.slice(offset);
-      const startup = output.match(/^Synthetic workspace: (http:\/\/127\.0\.0\.1:\d+)\/$/m);
+      const startup = output.match(workspaceOrigin);
       if (startup) return startup[1];
       assert.equal(shell.exitCode, null, `The shell exited before starting the workspace.\n${output}`);
       return false;
@@ -205,12 +307,7 @@ test('recover a fresh public Workspace release using the quickstart blocks', { t
   const browser = await chromium.launch({ headless: true });
   t.after(() => browser.close());
   const allowed = new Set();
-  const context = await browser.newContext({ serviceWorkers: 'block' });
-  await context.route('**/*', route => allowed.has(new URL(route.request().url()).origin)
-    ? route.continue() : route.abort());
-  const page = await context.newPage();
-  page.setDefaultTimeout(8000);
-  page.setDefaultNavigationTimeout(8000);
+  const { page } = await openWorkspacePage(browser, allowed);
 
   shell.stdin.write(blocks[0]);
   const first = await originAfter(0);
@@ -224,17 +321,8 @@ test('recover a fresh public Workspace release using the quickstart blocks', { t
   assert.equal(await readFile(join(stateRoot, 'SHA256SUMS'), 'utf8'), `${sha256}  ${archive}\n`);
   t.diagnostic('The fresh public archive and SHA256SUMS match the startup pin.');
 
-  await visit(page, first, '/', 200);
-  await signIn(page, 'owner');
-  const setting = page.getByLabel('Synthetic source state');
-  assert.equal(await setting.inputValue(), 'fresh');
-  await setting.selectOption('stale');
-  await page.getByRole('button', { name: 'Apply fixture state', exact: true }).click();
-  await page.getByText('Synthetic source state changed.', { exact: true }).waitFor();
-  const before = await visit(page, first, '/api/summary', 200);
-  assert.equal((await before.json()).inventory.state, 'STALE');
-  const oldCookie = await before.request().headerValue('cookie');
-  assert.ok(oldCookie, 'The original request did not carry an owner session.');
+  const launcher = join(stateRoot, archive.replace(/\.tar\.gz$/, ''), 'modules/reference-systems/run.py');
+  const oldCookie = await saveStale(page, first);
 
   const stopOffset = terminal.length;
   shell.stdin.write('\x03');
@@ -242,7 +330,8 @@ test('recover a fresh public Workspace release using the quickstart blocks', { t
   await waitFor(() => /^RECOVERY_SOURCE_STOPPED\r?$/m.test(terminal.slice(stopOffset)), 5000,
     () => 'The temporary shell did not regain control after stopping the original workspace.');
   await verifyStopped(first);
-  await verifyRestoreSafeguards(t, stateRoot, archive);
+  await verifyRestoreSafeguards(t, launcher, stateRoot);
+  await verifyAbruptRestart(t, browser, launcher, stateRoot);
   const offset = terminal.length;
   shell.stdin.write(blocks[1]);
   const restored = await originAfter(offset);
@@ -250,17 +339,10 @@ test('recover a fresh public Workspace release using the quickstart blocks', { t
   assert.ok((await stat(join(stateRoot, 'snapshot.json'))).isFile());
   assert.ok((await stat(join(stateRoot, 'restored'))).isDirectory());
 
-  const denied = await visit(page, restored, '/api/summary', 401);
-  assert.ok((await denied.request().headerValue('cookie')) === oldCookie,
-    'The restored request did not carry the original owner session.');
-  assert.equal((await denied.json()).result, 'DENIED');
+  await verifyOldSessionDenied(page, restored, oldCookie);
   t.diagnostic('The restored API rejected the original owner session with HTTP 401.');
 
-  await visit(page, restored, '/', 200);
-  await signIn(page, 'owner');
-  assert.equal(await setting.inputValue(), 'stale');
-  const after = await visit(page, restored, '/api/summary', 200);
-  assert.equal((await after.json()).inventory.state, 'STALE');
+  await verifySavedStale(page, restored);
   t.diagnostic('The restored stale setting matched in the browser and API.');
 
   await visit(page, restored, '/', 200);
@@ -276,5 +358,5 @@ test('recover a fresh public Workspace release using the quickstart blocks', { t
   shell.stdin.write('exit\n');
   assert.deepEqual(await closed, { code: 0, signal: null }, 'The temporary shell did not exit cleanly.');
   assert.deepEqual(await readdir(scratch), [], 'The walkthrough left recovery files behind.');
-  t.diagnostic('Both listeners closed and shell exit removed the download, state directories, and snapshot.');
+  t.diagnostic('The documented listeners closed and shell exit removed the download, snapshots, and every state directory.');
 });
