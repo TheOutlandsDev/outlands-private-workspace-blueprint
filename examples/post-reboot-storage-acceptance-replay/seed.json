@@ -1,0 +1,321 @@
+{
+  "fictional": true,
+  "window": {
+    "boot_id": "fixture-boot-current",
+    "previous_boot_id": "fixture-boot-earlier",
+    "target_id": "fixture-target-archive",
+    "volume_id": "fixture-volume-archive",
+    "root_volume_id": "fixture-volume-root",
+    "boot_started_at": 70,
+    "evaluated_at": 125
+  },
+  "cases": [
+    {
+      "id": "fixture-case-verified-current-boot",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 112,
+        "write_ok": true,
+        "readback_ok": true,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "VERIFIED",
+        "reason": "current_boot_volume_and_probe_verified"
+      }
+    },
+    {
+      "id": "fixture-case-root-fallback",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-root",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "mount_root_fallback"
+      }
+    },
+    {
+      "id": "fixture-case-different-volume",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-other",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "mount_wrong_volume"
+      }
+    },
+    {
+      "id": "fixture-case-read-only-volume",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "ro"
+      },
+      "probe": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "mount_read_only"
+      }
+    },
+    {
+      "id": "fixture-case-write-failed",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 112,
+        "write_ok": false,
+        "readback_ok": false,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "probe_write_failed"
+      }
+    },
+    {
+      "id": "fixture-case-readback-failed",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 112,
+        "write_ok": true,
+        "readback_ok": false,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "probe_readback_failed"
+      }
+    },
+    {
+      "id": "fixture-case-cleanup-failed",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 112,
+        "write_ok": true,
+        "readback_ok": true,
+        "cleanup_ok": false
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "probe_cleanup_failed"
+      }
+    },
+    {
+      "id": "fixture-case-previous-boot-only",
+      "mount": {
+        "boot_id": "fixture-boot-earlier",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 58,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-earlier",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 61,
+        "write_ok": true,
+        "readback_ok": true,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "PENDING",
+        "reason": "mount_previous_boot"
+      }
+    },
+    {
+      "id": "fixture-case-missing-mount",
+      "mount": null,
+      "probe": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 112,
+        "write_ok": true,
+        "readback_ok": true,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "PENDING",
+        "reason": "mount_missing"
+      }
+    },
+    {
+      "id": "fixture-case-missing-probe",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": null,
+      "expected": {
+        "decision": "PENDING",
+        "reason": "probe_missing"
+      }
+    },
+    {
+      "id": "fixture-case-stale-mount",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 94,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 112,
+        "write_ok": true,
+        "readback_ok": true,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "PENDING",
+        "reason": "mount_stale"
+      }
+    },
+    {
+      "id": "fixture-case-different-mount-instance",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-other",
+        "observed_at": 112,
+        "write_ok": true,
+        "readback_ok": true,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "probe_mount_binding_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-previous-boot-probe",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-earlier",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 61,
+        "write_ok": true,
+        "readback_ok": true,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "PENDING",
+        "reason": "probe_previous_boot"
+      }
+    },
+    {
+      "id": "fixture-case-probe-before-mount-reading",
+      "mount": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 105,
+        "access": "rw"
+      },
+      "probe": {
+        "boot_id": "fixture-boot-current",
+        "target_id": "fixture-target-archive",
+        "volume_id": "fixture-volume-archive",
+        "mount_id": "fixture-mount-current",
+        "observed_at": 104,
+        "write_ok": true,
+        "readback_ok": true,
+        "cleanup_ok": true
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "probe_before_mount_observation"
+      }
+    }
+  ]
+}
