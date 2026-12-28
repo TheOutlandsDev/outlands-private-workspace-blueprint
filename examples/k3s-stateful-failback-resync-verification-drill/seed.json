@@ -1,0 +1,167 @@
+{
+  "plan": {
+    "active": {
+      "identity": {
+        "worker": "worker-amber",
+        "volume": "fixture-active-volume",
+        "lineage": "fixture-journal-a"
+      },
+      "generation": "fixture-generation-44",
+      "journal": [
+        [
+          42,
+          "fixture-anchor"
+        ],
+        [
+          43,
+          "fixture-update-43"
+        ],
+        [
+          44,
+          "fixture-update-44"
+        ]
+      ]
+    },
+    "returning": {
+      "worker": "worker-slate",
+      "volume": "fixture-returning-volume",
+      "lineage": "fixture-journal-a"
+    }
+  },
+  "cases": [
+    {
+      "name": "apply_tail_then_retry",
+      "attempts": 2,
+      "initial_journal": [
+        [
+          42,
+          "fixture-anchor"
+        ]
+      ],
+      "observed": {
+        "active": {
+          "identity": {
+            "worker": "worker-amber",
+            "volume": "fixture-active-volume",
+            "lineage": "fixture-journal-a"
+          },
+          "generation": "fixture-generation-44",
+          "journal": [
+            [
+              42,
+              "fixture-anchor"
+            ],
+            [
+              43,
+              "fixture-update-43"
+            ],
+            [
+              44,
+              "fixture-update-44"
+            ]
+          ]
+        },
+        "returning": {
+          "identity": {
+            "worker": "worker-slate",
+            "volume": "fixture-returning-volume",
+            "lineage": "fixture-journal-a"
+          },
+          "write_fenced": true
+        }
+      }
+    },
+    {
+      "name": "active_checkpoint_advanced",
+      "attempts": 1,
+      "initial_journal": [
+        [
+          42,
+          "fixture-anchor"
+        ]
+      ],
+      "observed": {
+        "active": {
+          "identity": {
+            "worker": "worker-amber",
+            "volume": "fixture-active-volume",
+            "lineage": "fixture-journal-a"
+          },
+          "generation": "fixture-generation-45",
+          "journal": [
+            [
+              42,
+              "fixture-anchor"
+            ],
+            [
+              43,
+              "fixture-update-43"
+            ],
+            [
+              44,
+              "fixture-update-44"
+            ],
+            [
+              45,
+              "fixture-update-45"
+            ]
+          ]
+        },
+        "returning": {
+          "identity": {
+            "worker": "worker-slate",
+            "volume": "fixture-returning-volume",
+            "lineage": "fixture-journal-a"
+          },
+          "write_fenced": true
+        }
+      }
+    },
+    {
+      "name": "conflicting_row_rolls_back_tail",
+      "attempts": 1,
+      "initial_journal": [
+        [
+          42,
+          "fixture-anchor"
+        ],
+        [
+          44,
+          "fixture-conflict-at-44"
+        ]
+      ],
+      "observed": {
+        "active": {
+          "identity": {
+            "worker": "worker-amber",
+            "volume": "fixture-active-volume",
+            "lineage": "fixture-journal-a"
+          },
+          "generation": "fixture-generation-44",
+          "journal": [
+            [
+              42,
+              "fixture-anchor"
+            ],
+            [
+              43,
+              "fixture-update-43"
+            ],
+            [
+              44,
+              "fixture-update-44"
+            ]
+          ]
+        },
+        "returning": {
+          "identity": {
+            "worker": "worker-slate",
+            "volume": "fixture-returning-volume",
+            "lineage": "fixture-journal-a"
+          },
+          "write_fenced": true
+        }
+      }
+    }
+  ]
+}
