@@ -169,6 +169,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Replacement Pod Startup and Readiness Preview](../examples/k3s-replacement-pod-startup-and-readiness-preview/README.md)
 - [K3s Replacement Pod EndpointSlice Cutover Preview](../examples/k3s-replacement-pod-endpointslice-cutover-preview/README.md)
 - [K3s Internal Service Traffic Policy Preview](../examples/k3s-internal-service-traffic-policy-preview/README.md)
+- [K3s Service DNS Resolution Evidence Preview](../examples/k3s-service-dns-resolution-evidence-preview/README.md)
 - [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md)
 - [Python Container Baseline](../examples/python-container-baseline/README.md)
 - [Python Service Template metrics replay](../examples/python-service-metrics/README.md)
