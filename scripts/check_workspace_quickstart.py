@@ -1,7 +1,8 @@
-"""Exercise the Bash block readers copy from the public Workspace quickstart."""
+"""Exercise the documented startup and provide the exact blocks for recovery CI."""
 
 import argparse
 from contextlib import contextmanager
+import json
 import os
 from pathlib import Path
 import re
@@ -17,13 +18,39 @@ from urllib.request import ProxyHandler, build_opener
 QUICKSTART = Path(__file__).resolve().parents[1] / "modules/reference-systems/QUICKSTART.md"
 
 
-def quickstart_block():
-    markdown = QUICKSTART.read_text(encoding="utf-8")
-    sections = re.findall(r"^## Start the workspace[ \t]*\n(.*?)(?=^## |\Z)", markdown, re.M | re.S)
-    assert len(sections) == 1, "Expected one Start the workspace section."
+def bash_blocks(markdown, heading, count):
+    sections = re.findall(rf"^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", markdown, re.M | re.S)
+    assert len(sections) == 1, f"Expected one {heading} section."
     blocks = re.findall(r"^```bash[ \t]*\n(.*?)^```[ \t]*$", sections[0], re.M | re.S)
-    assert len(blocks) == 1, "Expected one Bash block under Start the workspace."
-    return blocks[0]
+    assert len(blocks) == count, f"Expected {count} Bash block(s) under {heading}."
+    return blocks
+
+
+def assignment(block, name, value_pattern):
+    matches = list(re.finditer(rf"^[ \t]*{name}='({value_pattern})'$", block, re.M))
+    assert len(matches) == 1, f"Expected one {name} assignment."
+    return matches[0]
+
+
+def release_asset(block):
+    url = assignment(block, "release_assets", r"[^'\n]+").group(1)
+    version = re.fullmatch(
+        r"https://github\.com/TheOutlandsDev/outlands-private-workspace-blueprint/"
+        r"releases/download/(v[0-9]+\.[0-9]+\.[0-9]+)", url,
+    )
+    assert version, "Expected the public Workspace release download URL."
+    archive = assignment(block, "archive", r"[^'\n]+").group(1)
+    assert archive == f"outlands-workspace-{version[1]}.tar.gz", "Archive name does not match its release."
+    return version[1], archive
+
+
+def recovery_config(markdown):
+    startup, = bash_blocks(markdown, "Start the workspace", 1)
+    recovery = bash_blocks(markdown, "Rehearse backup and restore", 2)
+    version, archive = release_asset(startup)
+    assert (version, archive) == release_asset(recovery[0]), "Startup and recovery reference different releases."
+    expected_sha = assignment(startup, "archive_sha256", r"[0-9a-f]{64}").group(1)
+    return {"version": version, "archive": archive, "sha256": expected_sha, "blocks": recovery}
 
 
 @contextmanager
@@ -104,18 +131,20 @@ def verify_rejection(block, directory, blocked_command, diagnostic):
 
 
 def wrong_checksum(block):
-    assignments = list(re.finditer(r"^[ \t]*archive_sha256='([0-9a-f]{64})'$", block, re.M))
-    assert len(assignments) == 1, "Expected one pinned archive SHA-256."
-    offset = assignments[0].start(1)
+    offset = assignment(block, "archive_sha256", r"[0-9a-f]{64}").start(1)
     bad_digit = "1" if block[offset] == "0" else "0"
     return block[:offset] + bad_digit + block[offset + 1:]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scenario", choices=("supported", "unsupported"))
+    parser.add_argument("scenario", choices=("supported", "unsupported", "recovery-config"))
     args = parser.parse_args()
-    block = quickstart_block()
+    markdown = QUICKSTART.read_text(encoding="utf-8")
+    if args.scenario == "recovery-config":
+        print(json.dumps(recovery_config(markdown)))
+        return
+    block, = bash_blocks(markdown, "Start the workspace", 1)
     print(f"Python {sys.version.split()[0]}", flush=True)
     with tempfile.TemporaryDirectory(prefix="workspace-quickstart-ci-") as directory:
         if args.scenario == "unsupported":
