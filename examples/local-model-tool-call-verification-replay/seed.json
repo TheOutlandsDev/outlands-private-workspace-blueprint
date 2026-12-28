@@ -1,0 +1,193 @@
+{
+  "fictional": true,
+  "contract": {
+    "attempt_id": "fictional-quay-attempt",
+    "tool": "read_fixture",
+    "fixture_id": "willow-card",
+    "expected_read": "Fictional marker: WILLOW-07\n",
+    "expected_answer": "WILLOW-07"
+  },
+  "events": {
+    "request": {
+      "kind": "tool_request",
+      "attempt_id": "fictional-quay-attempt",
+      "call_id": "fictional-read-1",
+      "tool": "read_fixture",
+      "fixture_id": "willow-card"
+    },
+    "result": {
+      "kind": "tool_result",
+      "attempt_id": "fictional-quay-attempt",
+      "call_id": "fictional-read-1",
+      "tool": "read_fixture",
+      "fixture_id": "willow-card",
+      "status": "completed",
+      "content": "Fictional marker: WILLOW-07\n"
+    },
+    "answer": {
+      "kind": "answer",
+      "attempt_id": "fictional-quay-attempt",
+      "call_id": "fictional-read-1",
+      "text": "WILLOW-07"
+    },
+    "wrong-answer": {
+      "kind": "answer",
+      "attempt_id": "fictional-quay-attempt",
+      "call_id": "fictional-read-1",
+      "text": "WILLOW-70"
+    },
+    "result-other-call": {
+      "kind": "tool_result",
+      "attempt_id": "fictional-quay-attempt",
+      "call_id": "fictional-read-2",
+      "tool": "read_fixture",
+      "fixture_id": "willow-card",
+      "status": "completed",
+      "content": "Fictional marker: WILLOW-07\n"
+    },
+    "wrong-request": {
+      "kind": "tool_request",
+      "attempt_id": "fictional-quay-attempt",
+      "call_id": "fictional-read-1",
+      "tool": "read_fixture",
+      "fixture_id": "orchid-card"
+    },
+    "failed-result": {
+      "kind": "tool_result",
+      "attempt_id": "fictional-quay-attempt",
+      "call_id": "fictional-read-1",
+      "tool": "read_fixture",
+      "fixture_id": "willow-card",
+      "status": "failed",
+      "content": ""
+    },
+    "result-other-attempt": {
+      "kind": "tool_result",
+      "attempt_id": "fictional-garden-attempt",
+      "call_id": "fictional-read-1",
+      "tool": "read_fixture",
+      "fixture_id": "willow-card",
+      "status": "completed",
+      "content": "Fictional marker: WILLOW-07\n"
+    },
+    "different-content": {
+      "kind": "tool_result",
+      "attempt_id": "fictional-quay-attempt",
+      "call_id": "fictional-read-1",
+      "tool": "read_fixture",
+      "fixture_id": "willow-card",
+      "status": "completed",
+      "content": "Fictional marker: CEDAR-08\n"
+    }
+  },
+  "cases": [
+    {
+      "id": "missing-execution",
+      "trace": [
+        "request",
+        "answer"
+      ],
+      "expected": {
+        "decision": "HOLD",
+        "reason": "execution_receipt_missing"
+      }
+    },
+    {
+      "id": "wrong-final-answer",
+      "trace": [
+        "request",
+        "result",
+        "wrong-answer"
+      ],
+      "expected": {
+        "decision": "HOLD",
+        "reason": "answer_mismatch"
+      }
+    },
+    {
+      "id": "matched-round-trip",
+      "trace": [
+        "request",
+        "result",
+        "answer"
+      ],
+      "expected": {
+        "decision": "PASS",
+        "reason": "tool_call_verified"
+      }
+    },
+    {
+      "id": "mismatched-call",
+      "trace": [
+        "request",
+        "result-other-call",
+        "answer"
+      ],
+      "expected": {
+        "decision": "HOLD",
+        "reason": "call_id_mismatch"
+      }
+    },
+    {
+      "id": "wrong-request-scope",
+      "trace": [
+        "wrong-request",
+        "result",
+        "answer"
+      ],
+      "expected": {
+        "decision": "HOLD",
+        "reason": "request_outside_scope"
+      }
+    },
+    {
+      "id": "unconfirmed-read",
+      "trace": [
+        "request",
+        "failed-result",
+        "answer"
+      ],
+      "expected": {
+        "decision": "HOLD",
+        "reason": "tool_execution_unconfirmed"
+      }
+    },
+    {
+      "id": "duplicate-result",
+      "trace": [
+        "request",
+        "result",
+        "result",
+        "answer"
+      ],
+      "expected": {
+        "decision": "HOLD",
+        "reason": "event_order_unverified"
+      }
+    },
+    {
+      "id": "different-attempt",
+      "trace": [
+        "request",
+        "result-other-attempt",
+        "answer"
+      ],
+      "expected": {
+        "decision": "HOLD",
+        "reason": "attempt_mismatch"
+      }
+    },
+    {
+      "id": "wrong-read-content",
+      "trace": [
+        "request",
+        "different-content",
+        "answer"
+      ],
+      "expected": {
+        "decision": "HOLD",
+        "reason": "fixture_content_mismatch"
+      }
+    }
+  ]
+}
