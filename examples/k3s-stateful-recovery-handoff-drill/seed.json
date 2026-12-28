@@ -1,0 +1,65 @@
+{
+  "plan": {
+    "recovery": "fixture-recovery",
+    "controller": "fixture-controller",
+    "workload": "fixture-ledger",
+    "lineage": "fixture-lineage",
+    "original_writer": ["fixture-worker-blue", "fixture-volume-blue", 7],
+    "replacement_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+    "returning_writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+    "disrupted_at": 100,
+    "reviewed_at": 160,
+    "recovery_time_limit": 30
+  },
+  "receipts": {
+    "recovery_point": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "writer": ["fixture-worker-blue", "fixture-volume-blue", 7],
+      "observed_at": 104, "checkpoint": 42
+    },
+    "failover_readback": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "observed_at": 118, "checkpoint": 42
+    },
+    "resync": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "from_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "observed_at": 132, "checkpoint": 44
+    },
+    "cutover": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "from_writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "outgoing_fenced": true,
+      "observed_at": 141, "checkpoint": 45
+    },
+    "backup": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "artifact": "fixture-backup-45",
+      "observed_at": 148, "checkpoint": 45
+    },
+    "restore": {
+      "recovery": "fixture-recovery", "controller": "fixture-controller",
+      "workload": "fixture-ledger", "lineage": "fixture-lineage",
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "artifact": "fixture-backup-45",
+      "integrity_ok": true,
+      "observed_at": 155, "checkpoint": 45
+    }
+  },
+  "cases": [
+    {"name": "complete_handoff", "receipt_changes": {}},
+    {"name": "restore_from_another_recovery",
+     "receipt_changes": {"restore": {"recovery": "fixture-other-recovery"}}},
+    {"name": "restore_missing_accepted_update",
+     "receipt_changes": {"restore": {"checkpoint": 44}}}
+  ]
+}
