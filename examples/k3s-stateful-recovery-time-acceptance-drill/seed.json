@@ -1,0 +1,160 @@
+{
+  "now": 1900001400,
+  "plan": {
+    "observer": "fixture-controller",
+    "recovery_id": "fixture-recovery-a",
+    "client": "fixture-reader",
+    "replacement": {
+      "worker": "fixture-worker-b",
+      "pod": "fixture-replacement-pod",
+      "workload": "fixture-records",
+      "volume": "fixture-volume-b"
+    },
+    "checkpoint": "fixture-checkpoint-42",
+    "max_recovery_time_seconds": 300
+  },
+  "cases": [
+    {
+      "name": "verified_read_at_five_minute_limit",
+      "evidence": {
+        "disruption": {
+          "observer": "fixture-controller",
+          "recovery_id": "fixture-recovery-a",
+          "observed_at": 1900001000
+        },
+        "readiness": {
+          "observer": "fixture-controller",
+          "recovery_id": "fixture-recovery-a",
+          "replacement": {
+            "worker": "fixture-worker-b",
+            "pod": "fixture-replacement-pod",
+            "workload": "fixture-records",
+            "volume": "fixture-volume-b"
+          },
+          "observed_at": 1900001120,
+          "ready": true
+        },
+        "readbacks": [
+          {
+            "observer": "fixture-controller",
+            "recovery_id": "fixture-recovery-a",
+            "client": "fixture-reader",
+            "replacement": {
+              "worker": "fixture-worker-b",
+              "pod": "fixture-replacement-pod",
+              "workload": "fixture-records",
+              "volume": "fixture-volume-b"
+            },
+            "checkpoint": "fixture-checkpoint-42",
+            "observed_at": 1900001310,
+            "result": "success"
+          },
+          {
+            "observer": "fixture-controller",
+            "recovery_id": "fixture-recovery-a",
+            "client": "fixture-reader",
+            "replacement": {
+              "worker": "fixture-worker-b",
+              "pod": "fixture-replacement-pod",
+              "workload": "fixture-records",
+              "volume": "fixture-volume-b"
+            },
+            "checkpoint": "fixture-checkpoint-42",
+            "observed_at": 1900001300,
+            "result": "success"
+          }
+        ]
+      }
+    },
+    {
+      "name": "verified_read_is_late_despite_earlier_readiness",
+      "evidence": {
+        "disruption": {
+          "observer": "fixture-controller",
+          "recovery_id": "fixture-recovery-a",
+          "observed_at": 1900001000
+        },
+        "readiness": {
+          "observer": "fixture-controller",
+          "recovery_id": "fixture-recovery-a",
+          "replacement": {
+            "worker": "fixture-worker-b",
+            "pod": "fixture-replacement-pod",
+            "workload": "fixture-records",
+            "volume": "fixture-volume-b"
+          },
+          "observed_at": 1900001120,
+          "ready": true
+        },
+        "readbacks": [
+          {
+            "observer": "fixture-controller",
+            "recovery_id": "fixture-recovery-a",
+            "client": "fixture-reader",
+            "replacement": {
+              "worker": "fixture-worker-a",
+              "pod": "fixture-former-pod",
+              "workload": "fixture-records",
+              "volume": "fixture-volume-a"
+            },
+            "checkpoint": "fixture-checkpoint-42",
+            "observed_at": 1900001180,
+            "result": "success"
+          },
+          {
+            "observer": "fixture-controller",
+            "recovery_id": "fixture-recovery-a",
+            "client": "fixture-reader",
+            "replacement": {
+              "worker": "fixture-worker-b",
+              "pod": "fixture-replacement-pod",
+              "workload": "fixture-records",
+              "volume": "fixture-volume-b"
+            },
+            "checkpoint": "fixture-checkpoint-42",
+            "observed_at": 1900001360,
+            "result": "success"
+          }
+        ]
+      }
+    },
+    {
+      "name": "only_prior_workload_readback",
+      "evidence": {
+        "disruption": {
+          "observer": "fixture-controller",
+          "recovery_id": "fixture-recovery-a",
+          "observed_at": 1900001000
+        },
+        "readiness": {
+          "observer": "fixture-controller",
+          "recovery_id": "fixture-recovery-a",
+          "replacement": {
+            "worker": "fixture-worker-b",
+            "pod": "fixture-replacement-pod",
+            "workload": "fixture-records",
+            "volume": "fixture-volume-b"
+          },
+          "observed_at": 1900001120,
+          "ready": true
+        },
+        "readbacks": [
+          {
+            "observer": "fixture-controller",
+            "recovery_id": "fixture-recovery-a",
+            "client": "fixture-reader",
+            "replacement": {
+              "worker": "fixture-worker-a",
+              "pod": "fixture-former-pod",
+              "workload": "fixture-records",
+              "volume": "fixture-volume-a"
+            },
+            "checkpoint": "fixture-checkpoint-42",
+            "observed_at": 1900001240,
+            "result": "success"
+          }
+        ]
+      }
+    }
+  ]
+}
