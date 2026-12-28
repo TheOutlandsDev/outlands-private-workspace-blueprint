@@ -83,7 +83,9 @@ plan for its persistent data.
 | [K3s Service Named Target Port Evidence Preview](../examples/k3s-service-named-target-port-evidence-preview/README.md) | Compare a fictional Service's named target port with each Ready backend's published port. |
 | [K3s NetworkPolicy Connection Evidence Preview](../examples/k3s-networkpolicy-connection-evidence-preview/README.md) | Check fictional source egress and destination ingress evidence for one TCP connection. |
 | [K3s Cross-Node Service Reachability Evidence Preview](../examples/k3s-cross-node-service-reachability-evidence-preview/README.md) | Compare fictional Service and direct backend observations after a cutover. |
+| [K3s Cross-Node Service Reachability Preview (73401ad baseline)](../examples/k3s-cross-node-service-reachability-evidence-preview-73401ad/README.md) | Replay the originally pinned fictional comparison alongside the current preview. |
 | [K3s Ingress Route Evidence Preview](../examples/k3s-ingress-route-evidence-preview/README.md) | Check fictional host and path routing after a cutover. |
+| [K3s Ingress TLS Certificate Rotation Evidence Preview](../examples/k3s-ingress-tls-certificate-rotation-evidence-preview/README.md) | Check fictional certificate revision evidence across ingress instances. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.
