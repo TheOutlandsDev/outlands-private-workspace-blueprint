@@ -1,0 +1,127 @@
+{
+  "plan": {
+    "recovery": "fixture-recovery",
+    "workload": "fixture-ledger",
+    "controller": "fixture-controller",
+    "schedule": "fixture-recurring-backup",
+    "run_slot": 420,
+    "run_id": "fixture-run-current",
+    "writer": [
+      "fixture-worker-blue",
+      "fixture-volume-return",
+      9
+    ],
+    "worker_local_location": [
+      "fixture-worker-blue",
+      "fixture-writer-local-store"
+    ],
+    "off_worker_location": [
+      "fixture-worker-green",
+      "fixture-off-worker-store"
+    ],
+    "expected_checkpoint": 45,
+    "current_default": {
+      "recovery_point": "fixture-point-prior",
+      "checkpoint": 44
+    },
+    "reviewed_at": 480
+  },
+  "run": {
+    "recovery": "fixture-recovery",
+    "workload": "fixture-ledger",
+    "controller": "fixture-controller",
+    "schedule": "fixture-recurring-backup",
+    "run_slot": 420,
+    "run_id": "fixture-run-current",
+    "artifact_id": "fixture-artifact-current",
+    "sha256": "bc19f59cf20bfdd5acbce6f68b587f9f63b4fc862960173c71429a1648d5e993",
+    "byte_count": 59,
+    "checkpoint": 45,
+    "recovery_point": "fixture-point-current",
+    "source": [
+      "fixture-worker-blue",
+      "fixture-volume-return",
+      9
+    ],
+    "trigger": "scheduled",
+    "finished_at": 429,
+    "outcome": "verified"
+  },
+  "copy": {
+    "recovery": "fixture-recovery",
+    "workload": "fixture-ledger",
+    "controller": "fixture-controller",
+    "schedule": "fixture-recurring-backup",
+    "run_slot": 420,
+    "run_id": "fixture-run-current",
+    "artifact_id": "fixture-artifact-current",
+    "sha256": "bc19f59cf20bfdd5acbce6f68b587f9f63b4fc862960173c71429a1648d5e993",
+    "byte_count": 59,
+    "checkpoint": 45,
+    "copy_id": "fixture-copy-current",
+    "copied_from": [
+      "fixture-worker-blue",
+      "fixture-writer-local-store"
+    ],
+    "destination": [
+      "fixture-worker-green",
+      "fixture-off-worker-store"
+    ],
+    "completed_at": 445,
+    "outcome": "verified"
+  },
+  "restores": {
+    "off_worker": {
+      "recovery": "fixture-recovery",
+      "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "schedule": "fixture-recurring-backup",
+      "run_slot": 420,
+      "run_id": "fixture-run-current",
+      "artifact_id": "fixture-artifact-current",
+      "sha256": "bc19f59cf20bfdd5acbce6f68b587f9f63b4fc862960173c71429a1648d5e993",
+      "byte_count": 59,
+      "checkpoint": 45,
+      "copy_id": "fixture-copy-current",
+      "completed_at": 470,
+      "outcome": "verified",
+      "read_from": [
+        "fixture-worker-green",
+        "fixture-off-worker-store"
+      ]
+    },
+    "worker_local": {
+      "recovery": "fixture-recovery",
+      "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "schedule": "fixture-recurring-backup",
+      "run_slot": 420,
+      "run_id": "fixture-run-current",
+      "artifact_id": "fixture-artifact-current",
+      "sha256": "bc19f59cf20bfdd5acbce6f68b587f9f63b4fc862960173c71429a1648d5e993",
+      "byte_count": 59,
+      "checkpoint": 45,
+      "copy_id": "fixture-copy-current",
+      "completed_at": 470,
+      "outcome": "verified",
+      "read_from": [
+        "fixture-worker-blue",
+        "fixture-writer-local-store"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "off_worker_restore_verified",
+      "restore": "off_worker"
+    },
+    {
+      "name": "off_worker_restore_missing",
+      "restore": null
+    },
+    {
+      "name": "restore_used_worker_local_source",
+      "restore": "worker_local"
+    }
+  ]
+}
