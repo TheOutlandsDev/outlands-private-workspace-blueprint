@@ -3,6 +3,7 @@
 Choose a path based on what you want to do. The examples use fictional inputs.
 Follow the linked README for the setup, verification, and any cleanup steps.
 
+- [Recreate the Outlands Workspace](recreate-the-outlands-workspace.md)
 - [Run a seeded example](#run-a-seeded-example)
 - [Download a tool](#download-a-tool)
 - [Learn the K3s setup](#learn-the-k3s-setup)
