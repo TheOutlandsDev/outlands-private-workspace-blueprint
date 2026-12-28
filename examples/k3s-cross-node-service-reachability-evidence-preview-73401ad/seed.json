@@ -1,0 +1,134 @@
+{
+  "now": 1900000300,
+  "context": {
+    "observer": "fixture-control-plane",
+    "effective_at": 1900000180,
+    "max_age_seconds": 60,
+    "client": {
+      "uid": "fixture-client",
+      "worker": "fixture-worker-a"
+    },
+    "service": {
+      "uid": "fixture-reports-service",
+      "address": "192.0.2.10",
+      "port": 8080
+    },
+    "backend": {
+      "target": {
+        "uid": "fixture-reports-backend",
+        "address": "192.0.2.20",
+        "port": 8081
+      },
+      "service_uid": "fixture-reports-service",
+      "worker": "fixture-worker-b",
+      "ready": true
+    }
+  },
+  "cases": [
+    {
+      "name": "both_paths_respond",
+      "observations": {
+        "service": {
+          "observer": "fixture-control-plane",
+          "client": {
+            "uid": "fixture-client",
+            "worker": "fixture-worker-a"
+          },
+          "observed_at": 1900000240,
+          "target": {
+            "uid": "fixture-reports-service",
+            "address": "192.0.2.10",
+            "port": 8080
+          },
+          "outcome": "responded",
+          "responder_uid": "fixture-reports-backend"
+        },
+        "direct": {
+          "observer": "fixture-control-plane",
+          "client": {
+            "uid": "fixture-client",
+            "worker": "fixture-worker-a"
+          },
+          "observed_at": 1900000240,
+          "target": {
+            "uid": "fixture-reports-backend",
+            "address": "192.0.2.20",
+            "port": 8081
+          },
+          "outcome": "responded",
+          "responder_uid": "fixture-reports-backend"
+        }
+      }
+    },
+    {
+      "name": "service_fails_direct_responds",
+      "observations": {
+        "service": {
+          "observer": "fixture-control-plane",
+          "client": {
+            "uid": "fixture-client",
+            "worker": "fixture-worker-a"
+          },
+          "observed_at": 1900000290,
+          "target": {
+            "uid": "fixture-reports-service",
+            "address": "192.0.2.10",
+            "port": 8080
+          },
+          "outcome": "connection_failed",
+          "responder_uid": null
+        },
+        "direct": {
+          "observer": "fixture-control-plane",
+          "client": {
+            "uid": "fixture-client",
+            "worker": "fixture-worker-a"
+          },
+          "observed_at": 1900000290,
+          "target": {
+            "uid": "fixture-reports-backend",
+            "address": "192.0.2.20",
+            "port": 8081
+          },
+          "outcome": "responded",
+          "responder_uid": "fixture-reports-backend"
+        }
+      }
+    },
+    {
+      "name": "direct_evidence_stale",
+      "observations": {
+        "service": {
+          "observer": "fixture-control-plane",
+          "client": {
+            "uid": "fixture-client",
+            "worker": "fixture-worker-a"
+          },
+          "observed_at": 1900000290,
+          "target": {
+            "uid": "fixture-reports-service",
+            "address": "192.0.2.10",
+            "port": 8080
+          },
+          "outcome": "responded",
+          "responder_uid": "fixture-reports-backend"
+        },
+        "direct": {
+          "observer": "fixture-control-plane",
+          "client": {
+            "uid": "fixture-client",
+            "worker": "fixture-worker-a"
+          },
+          "observed_at": 1900000239,
+          "target": {
+            "uid": "fixture-reports-backend",
+            "address": "192.0.2.20",
+            "port": 8081
+          },
+          "outcome": "responded",
+          "responder_uid": "fixture-reports-backend"
+        }
+      }
+    }
+  ]
+}
