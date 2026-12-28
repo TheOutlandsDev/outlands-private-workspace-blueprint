@@ -177,6 +177,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s NetworkPolicy Connection Evidence Preview](../examples/k3s-networkpolicy-connection-evidence-preview/README.md)
 - [K3s Cross-Node Service Reachability Evidence Preview](../examples/k3s-cross-node-service-reachability-evidence-preview/README.md)
 - [K3s Ingress Route Evidence Preview](../examples/k3s-ingress-route-evidence-preview/README.md)
+- [K3s Ingress TLS Certificate Rotation Evidence Preview](../examples/k3s-ingress-tls-certificate-rotation-evidence-preview/README.md)
 - [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md)
 - [Python Container Baseline](../examples/python-container-baseline/README.md)
 - [Python Service Template metrics replay](../examples/python-service-metrics/README.md)
