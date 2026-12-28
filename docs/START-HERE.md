@@ -82,6 +82,7 @@ plan for its persistent data.
 | [K3s Service DNS Resolution Evidence Preview](../examples/k3s-service-dns-resolution-evidence-preview/README.md) | Compare captured A answers from two fictional workers with the current Service ClusterIP. |
 | [K3s Service Named Target Port Evidence Preview](../examples/k3s-service-named-target-port-evidence-preview/README.md) | Compare a fictional Service's named target port with each Ready backend's published port. |
 | [K3s NetworkPolicy Connection Evidence Preview](../examples/k3s-networkpolicy-connection-evidence-preview/README.md) | Check fictional source egress and destination ingress evidence for one TCP connection. |
+| [K3s Cross-Node Service Reachability Evidence Preview](../examples/k3s-cross-node-service-reachability-evidence-preview/README.md) | Compare fictional Service and direct backend observations after a cutover. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.
