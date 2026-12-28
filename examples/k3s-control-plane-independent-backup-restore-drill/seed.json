@@ -1,0 +1,93 @@
+{
+  "plan": {
+    "controller": "fixture-controller",
+    "original_worker": "fixture-worker-blue",
+    "surviving_copy": [
+      "fixture-worker-green",
+      "fixture-off-worker-store"
+    ],
+    "manifest_store": [
+      "fixture-recovery-host",
+      "fixture-standalone-manifest-store"
+    ],
+    "recovery": "fixture-recovery",
+    "workload": "fixture-ledger",
+    "lineage": "fixture-ledger-lineage",
+    "expected_artifact": "fixture-artifact-current",
+    "expected_checkpoint": 45,
+    "expected_rows": [
+      [
+        42,
+        "fixture-anchor"
+      ],
+      [
+        43,
+        "fixture-update-43"
+      ],
+      [
+        44,
+        "fixture-update-44"
+      ],
+      [
+        45,
+        "fixture-first-after-failback"
+      ]
+    ],
+    "reviewed_at": 640
+  },
+  "manifests": {
+    "approved": {
+      "artifact": "fixture-artifact-current",
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "checkpoint": 45,
+      "byte_count": 356,
+      "sha256": "07e4df6418b41482501e39a1b11e73daac0b4d72d828306d14445c13c8aa729e",
+      "stored_at": [
+        "fixture-recovery-host",
+        "fixture-standalone-manifest-store"
+      ],
+      "copied_to": [
+        "fixture-worker-green",
+        "fixture-off-worker-store"
+      ],
+      "recovery": "fixture-recovery",
+      "reviewed_at": 640
+    },
+    "foreign": {
+      "artifact": "fixture-artifact-foreign",
+      "workload": "fixture-ledger",
+      "lineage": "fixture-other-lineage",
+      "checkpoint": 45,
+      "byte_count": 355,
+      "sha256": "dfc818003f3d046377c81e04e6f9bb494c6f8208d21887c0d3d7e0f7676e9392",
+      "stored_at": [
+        "fixture-recovery-host",
+        "fixture-standalone-manifest-store"
+      ],
+      "copied_to": [
+        "fixture-worker-green",
+        "fixture-off-worker-store"
+      ],
+      "recovery": "fixture-recovery",
+      "reviewed_at": 640
+    }
+  },
+  "cases": [
+    {
+      "name": "surviving_copy_verified",
+      "archive": "approved",
+      "manifest": "approved"
+    },
+    {
+      "name": "independent_manifest_missing",
+      "archive": "approved",
+      "manifest": null
+    },
+    {
+      "name": "different_workload_lineage",
+      "archive": "foreign",
+      "manifest": "foreign"
+    }
+  ]
+}
