@@ -1,0 +1,28 @@
+{
+  "plan": {
+    "recovery": "fixture-recovery", "workload": "fixture-ledger",
+    "controller": "fixture-controller", "schedule": "fixture-recurring-backup",
+    "current_worker": "fixture-worker-blue", "former_worker": "fixture-worker-green",
+    "current_volume": "fixture-volume-return", "writer_generation": 9,
+    "handoff_at": 360, "reviewed_at": 400, "next_run_at": 420, "max_age": 30
+  },
+  "current": {
+    "recovery": "fixture-recovery", "workload": "fixture-ledger",
+    "controller": "fixture-controller", "schedule": "fixture-recurring-backup",
+    "worker": "fixture-worker-blue", "source_volume": "fixture-volume-return",
+    "writer_generation": 9, "next_run_at": 420, "observed_at": 390,
+    "enabled": true, "running_jobs": 0
+  },
+  "former": {
+    "recovery": "fixture-recovery", "workload": "fixture-ledger",
+    "controller": "fixture-controller", "schedule": "fixture-recurring-backup",
+    "worker": "fixture-worker-green", "source_volume": "fixture-volume-green",
+    "writer_generation": 8, "next_run_at": 420, "observed_at": 391,
+    "enabled": false, "running_jobs": 0
+  },
+  "cases": [
+    {"name": "current_path_only", "former_changes": {}},
+    {"name": "former_path_evidence_stale", "former_changes": {"observed_at": 365}},
+    {"name": "both_paths_enabled", "former_changes": {"enabled": true}}
+  ]
+}
