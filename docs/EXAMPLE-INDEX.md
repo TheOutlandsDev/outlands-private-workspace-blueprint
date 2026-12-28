@@ -101,6 +101,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [Grafana dashboard provisioning and rollback replay](../examples/grafana-dashboard-provisioning-rollback/README.md)
 - [Hardware Event Diagnostic Assessor replay](../examples/hardware-event-diagnostic-assessor-replay/README.md)
 - [Hardware Sensor Snapshot Validator replay](../examples/hardware-sensor-snapshot-replay/README.md)
+- [Incident Advisory replay](../examples/incident-advisory-replay/README.md)
 - [Incident Timeline Checker replay](../examples/incident-timeline-replay/README.md)
 - [Incident Triage replay](../examples/incident-triage-replay/README.md)
 - [Loki restart readiness and log continuity replay](../examples/loki-restart-readiness/README.md)
