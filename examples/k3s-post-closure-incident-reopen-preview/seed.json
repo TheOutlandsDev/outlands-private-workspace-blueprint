@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "incident": "fixture-incident", "closed_revision": 4,
+    "recovery": "fixture-recovery", "workload": "fixture-ledger",
+    "controller": "fixture-controller",
+    "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+    "expected_rule": "fixture-readback-alert", "accepted_checkpoint": 45,
+    "closed_at": 350, "reviewed_at": 370, "evidence_max_age": 20
+  },
+  "alerts": {
+    "recurrence": {
+      "incident": "fixture-incident", "closed_revision": 4,
+      "recovery": "fixture-recovery", "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "event": "fixture-new-firing", "rule": "fixture-readback-alert", "state": "firing",
+      "fired_at": 356, "delivered_at": 360
+    },
+    "late_delivery": {
+      "incident": "fixture-incident", "closed_revision": 4,
+      "recovery": "fixture-recovery", "workload": "fixture-ledger",
+      "controller": "fixture-controller",
+      "event": "fixture-old-firing", "rule": "fixture-readback-alert", "state": "firing",
+      "fired_at": 345, "delivered_at": 360
+    }
+  },
+  "observations": {
+    "current_writer_regression": {
+      "incident": "fixture-incident", "closed_revision": 4,
+      "recovery": "fixture-recovery", "workload": "fixture-ledger",
+      "controller": "fixture-controller", "event": "fixture-new-firing",
+      "writer": ["fixture-worker-blue", "fixture-volume-return", 9],
+      "observed_at": 359, "readback_checkpoint": 44
+    },
+    "former_writer_readback": {
+      "incident": "fixture-incident", "closed_revision": 4,
+      "recovery": "fixture-recovery", "workload": "fixture-ledger",
+      "controller": "fixture-controller", "event": "fixture-new-firing",
+      "writer": ["fixture-worker-green", "fixture-volume-green", 8],
+      "observed_at": 359, "readback_checkpoint": 44
+    }
+  },
+  "cases": [
+    {"name": "confirmed_recurrence", "alert": "recurrence", "observation": "current_writer_regression"},
+    {"name": "late_preclosure_alert", "alert": "late_delivery", "observation": null},
+    {"name": "worker_evidence_from_former_writer", "alert": "recurrence", "observation": "former_writer_readback"}
+  ]
+}
