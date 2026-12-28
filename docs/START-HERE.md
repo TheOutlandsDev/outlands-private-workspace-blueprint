@@ -65,6 +65,7 @@ plan for its persistent data.
 | [K3s Stateful Failover Data Continuity Drill](../examples/k3s-stateful-failover-data-continuity-drill/README.md) | Check whether a fictional replacement writer retained its acknowledged update after restart. |
 | [K3s Stateful Recovery Point Selection Preview](../examples/k3s-stateful-recovery-point-selection-preview/README.md) | Check fictional checkpoint and restore evidence against a recovery-point objective. |
 | [K3s Stateful Recovery Time Acceptance Drill](../examples/k3s-stateful-recovery-time-acceptance-drill/README.md) | Measure fictional recovery time through the first verified client readback. |
+| [K3s Stateful Failback Data Reconciliation Preview](../examples/k3s-stateful-failback-data-reconciliation-preview/README.md) | Compare fictional writer journals before failback. |
 | [K3s Worker Maintenance Drain Preview](../examples/k3s-worker-maintenance-drain-preview/README.md) | Preview whether a workload can move before maintenance, with availability and local storage checks. |
 | [K3s Worker Return-to-Service Preview](../examples/k3s-worker-return-to-service-preview/README.md) | Review fresh Ready evidence and a passing post-maintenance probe for the returning worker. |
 | [K3s Control Plane Outage and Recovery Preview](../examples/k3s-control-plane-outage-recovery-preview/README.md) | Review fresh evidence from both workers after the fictional API recovers. |
