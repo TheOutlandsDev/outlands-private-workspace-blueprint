@@ -76,6 +76,7 @@ plan for its persistent data.
 | [K3s Replacement Worker Resource Fit Preview](../examples/k3s-replacement-worker-resource-fit-preview/README.md) | Check whether a fictional workload's CPU and memory requests fit on its replacement worker. |
 | [K3s Replacement Worker Offline Image Readiness Preview](../examples/k3s-replacement-worker-offline-image-readiness-preview/README.md) | Check whether a fictional replacement worker already has a workload's pinned image and platform. |
 | [K3s Replacement Workload Configuration Readiness Preview](../examples/k3s-replacement-workload-configuration-readiness-preview/README.md) | Check required configuration keys in a fictional replacement workload's namespace. |
+| [K3s Replacement Pod Startup and Readiness Preview](../examples/k3s-replacement-pod-startup-and-readiness-preview/README.md) | Review startup and Ready evidence for a fictional replacement Pod. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.

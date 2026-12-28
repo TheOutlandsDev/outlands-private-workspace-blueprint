@@ -163,6 +163,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [K3s Replacement Worker Resource Fit Preview](../examples/k3s-replacement-worker-resource-fit-preview/README.md)
 - [K3s Replacement Worker Offline Image Readiness Preview](../examples/k3s-replacement-worker-offline-image-readiness-preview/README.md)
 - [K3s Replacement Workload Configuration Readiness Preview](../examples/k3s-replacement-workload-configuration-readiness-preview/README.md)
+- [K3s Replacement Pod Startup and Readiness Preview](../examples/k3s-replacement-pod-startup-and-readiness-preview/README.md)
 - [Maintenance Due Planner replay](../examples/maintenance-due-replay/README.md)
 - [Python Container Baseline](../examples/python-container-baseline/README.md)
 - [Python Service Template metrics replay](../examples/python-service-metrics/README.md)
