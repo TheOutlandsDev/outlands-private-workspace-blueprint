@@ -1,0 +1,38 @@
+{
+  "workload": "fixture-ledger",
+  "lineage": "fixture-ledger-lineage",
+  "controller": "fixture-controller",
+  "catalog_revision": 2,
+  "complete": true,
+  "observed_at": 532,
+  "current_default": "fixture-point-current",
+  "points": [
+    {
+      "point_id": "fixture-point-current",
+      "artifact_id": "fixture-artifact-current",
+      "sha256": "bc19f59cf20bfdd5acbce6f68b587f9f63b4fc862960173c71429a1648d5e993",
+      "checkpoint": 45,
+      "worker": "fixture-worker-green",
+      "store": "fixture-off-worker-store",
+      "captured_at": 425
+    },
+    {
+      "point_id": "fixture-point-prior",
+      "artifact_id": "fixture-artifact-prior",
+      "sha256": "294049e3efd7eac82b028af261a997e687f34ea93a56209bd7c99759840377b0",
+      "checkpoint": 44,
+      "worker": "fixture-worker-blue",
+      "store": "fixture-prior-store",
+      "captured_at": 392
+    },
+    {
+      "point_id": "fixture-point-obsolete",
+      "artifact_id": "fixture-artifact-obsolete",
+      "sha256": "ebbbc527725ec372db620306473abab22b23732d083b29feb4dfcbdc4af8b6a9",
+      "checkpoint": 42,
+      "worker": "fixture-worker-green",
+      "store": "fixture-off-worker-store",
+      "captured_at": 385
+    }
+  ]
+}
