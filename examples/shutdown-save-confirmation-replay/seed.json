@@ -1,0 +1,314 @@
+{
+  "fictional": true,
+  "request": {
+    "run_id": "fixture-run-current",
+    "instance_id": "fixture-instance-current",
+    "checkpoint_id": "fixture-checkpoint-final",
+    "requested_at": 70,
+    "evaluated_at": 100
+  },
+  "cases": [
+    {
+      "id": "fixture-case-final-save-and-graceful-exit",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "READY_FOR_BACKUP_REVIEW",
+        "reason": "final_save_and_graceful_exit_confirmed"
+      }
+    },
+    {
+      "id": "fixture-case-saved-instance-still-running",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "running"
+      },
+      "expected": {
+        "decision": "PENDING",
+        "reason": "saved_instance_still_running"
+      }
+    },
+    {
+      "id": "fixture-case-forced-exit",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "forced",
+        "exited_at": 90,
+        "exit_code": 137
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "forced_exit"
+      }
+    },
+    {
+      "id": "fixture-case-save-receipt-missing",
+      "save": null,
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "save_missing"
+      }
+    },
+    {
+      "id": "fixture-case-save-from-earlier-run",
+      "save": {
+        "run_id": "fixture-run-earlier",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "save_scope_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-wrong-checkpoint",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-older",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "save_checkpoint_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-exit-from-other-instance",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-other",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "runtime_scope_mismatch"
+      }
+    },
+    {
+      "id": "fixture-case-save-after-exit",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 95
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "exit_predates_save"
+      }
+    },
+    {
+      "id": "fixture-case-save-not-committed",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": false,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "save_commit_unverified"
+      }
+    },
+    {
+      "id": "fixture-case-graceful-exit-failed",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 1
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "unsuccessful_exit"
+      }
+    },
+    {
+      "id": "fixture-case-runtime-observation-stale",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 89,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 88,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "runtime_observation_outside_freshness_window"
+      }
+    },
+    {
+      "id": "fixture-case-runtime-observation-missing",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 85
+      },
+      "runtime": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "runtime_observation_missing"
+      }
+    },
+    {
+      "id": "fixture-case-save-before-shutdown-request",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 69
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 98,
+        "state": "exited",
+        "exit_kind": "graceful",
+        "exited_at": 90,
+        "exit_code": 0
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "save_outside_shutdown_window"
+      }
+    },
+    {
+      "id": "fixture-case-runtime-observation-before-save",
+      "save": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "checkpoint_id": "fixture-checkpoint-final",
+        "committed": true,
+        "committed_at": 96
+      },
+      "runtime": {
+        "run_id": "fixture-run-current",
+        "instance_id": "fixture-instance-current",
+        "observed_at": 95,
+        "state": "running"
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "runtime_observation_predates_save"
+      }
+    }
+  ]
+}
