@@ -1,0 +1,246 @@
+{
+  "fictional": true,
+  "request": {
+    "volume_id": "fixture-volume-archive",
+    "evaluated_at": 95,
+    "start": 110,
+    "end": 130
+  },
+  "cases": [
+    {
+      "id": "fixture-case-clear-window",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": []
+      },
+      "expected": {
+        "decision": "READY_FOR_REVIEW",
+        "reason": "volume_window_clear",
+        "jobs": []
+      }
+    },
+    {
+      "id": "fixture-case-overlapping-other-volume",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": [
+          {
+            "job_id": "fixture-job-backup",
+            "volume_id": "fixture-volume-other",
+            "state": "scheduled",
+            "start": 106,
+            "end": 114
+          }
+        ]
+      },
+      "expected": {
+        "decision": "READY_FOR_REVIEW",
+        "reason": "volume_window_clear",
+        "jobs": []
+      }
+    },
+    {
+      "id": "fixture-case-adjacent-windows",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": [
+          {
+            "job_id": "fixture-job-backup",
+            "volume_id": "fixture-volume-archive",
+            "state": "scheduled",
+            "start": 100,
+            "end": 110
+          }
+        ]
+      },
+      "expected": {
+        "decision": "READY_FOR_REVIEW",
+        "reason": "volume_window_clear",
+        "jobs": []
+      }
+    },
+    {
+      "id": "fixture-case-same-volume-overlap",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": [
+          {
+            "job_id": "fixture-job-backup",
+            "volume_id": "fixture-volume-archive",
+            "state": "scheduled",
+            "start": 106,
+            "end": 114
+          }
+        ]
+      },
+      "expected": {
+        "decision": "DEFER",
+        "reason": "shared_volume_conflict",
+        "jobs": [
+          "fixture-job-backup"
+        ]
+      }
+    },
+    {
+      "id": "fixture-case-still-running-after-planned-end",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": [
+          {
+            "job_id": "fixture-job-restore",
+            "volume_id": "fixture-volume-archive",
+            "state": "running",
+            "start": 70,
+            "end": 85
+          }
+        ]
+      },
+      "expected": {
+        "decision": "DEFER",
+        "reason": "shared_volume_conflict",
+        "jobs": [
+          "fixture-job-restore"
+        ]
+      }
+    },
+    {
+      "id": "fixture-case-past-scheduled-start-without-update",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": [
+          {
+            "job_id": "fixture-job-backup",
+            "volume_id": "fixture-volume-archive",
+            "state": "scheduled",
+            "start": 70,
+            "end": 85
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "job_state_unverified",
+        "jobs": [
+          "fixture-job-backup"
+        ]
+      }
+    },
+    {
+      "id": "fixture-case-confirmed-completion",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": [
+          {
+            "job_id": "fixture-job-backup",
+            "volume_id": "fixture-volume-archive",
+            "state": "finished",
+            "start": 80,
+            "end": 115,
+            "completed_at": 92
+          }
+        ]
+      },
+      "expected": {
+        "decision": "READY_FOR_REVIEW",
+        "reason": "volume_window_clear",
+        "jobs": []
+      }
+    },
+    {
+      "id": "fixture-case-stale-inventory",
+      "inventory": {
+        "observed_at": 79,
+        "complete": true,
+        "jobs": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "inventory_outside_freshness_window",
+        "jobs": []
+      }
+    },
+    {
+      "id": "fixture-case-incomplete-inventory",
+      "inventory": {
+        "observed_at": 93,
+        "complete": false,
+        "jobs": []
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "inventory_incomplete",
+        "jobs": []
+      }
+    },
+    {
+      "id": "fixture-case-missing-inventory",
+      "inventory": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "inventory_missing",
+        "jobs": []
+      }
+    },
+    {
+      "id": "fixture-case-finished-without-receipt",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": [
+          {
+            "job_id": "fixture-job-backup",
+            "volume_id": "fixture-volume-archive",
+            "state": "finished",
+            "start": 70,
+            "end": 85
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "job_state_unverified",
+        "jobs": [
+          "fixture-job-backup"
+        ]
+      }
+    },
+    {
+      "id": "fixture-case-multiple-conflicting-jobs",
+      "inventory": {
+        "observed_at": 93,
+        "complete": true,
+        "jobs": [
+          {
+            "job_id": "fixture-job-restore",
+            "volume_id": "fixture-volume-archive",
+            "state": "scheduled",
+            "start": 118,
+            "end": 137
+          },
+          {
+            "job_id": "fixture-job-backup",
+            "volume_id": "fixture-volume-archive",
+            "state": "scheduled",
+            "start": 104,
+            "end": 125
+          }
+        ]
+      },
+      "expected": {
+        "decision": "DEFER",
+        "reason": "shared_volume_conflict",
+        "jobs": [
+          "fixture-job-backup",
+          "fixture-job-restore"
+        ]
+      }
+    }
+  ]
+}

@@ -189,6 +189,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [Python Service Template readiness replay](../examples/python-service-readiness/README.md)
 - [Scheduled Task Preview replay](../examples/scheduled-task-preview-replay/README.md)
 - [Server Maintenance Planner replay](../examples/server-maintenance-replay/README.md)
+- [Maintenance Window Conflict replay](../examples/maintenance-window-conflict-replay/README.md)
 - [systemd mount-dependent startup replay](../examples/systemd-mount-dependent-startup/README.md)
 - [systemd scheduled job failure handling replay](../examples/systemd-scheduled-job-failure/README.md)
 
