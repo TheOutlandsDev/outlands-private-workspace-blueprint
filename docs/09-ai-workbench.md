@@ -10,6 +10,11 @@ A branded place to talk to a model. This mockup has no chat engine and sends not
 
 This is a screenshot of an original HTML teaching fixture, not a screenshot of the native app or a live deployment. It contains only invented data. Native appearance and supported customization vary by release.
 
+The [Blueprint landing page](../README.md#see-it-running) shows the OUTLANDS
+frontend running against an isolated Workbench with fictional data. The
+[public seeded replay](../examples/workbench-local-stack/README.md) reproduces the
+answer and citation using its bundled theme.
+
 ## 1. Try the local example first
 
 You need Python 3.9+ and a browser for this static demo. From the repository root:
