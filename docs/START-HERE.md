@@ -80,6 +80,7 @@ plan for its persistent data.
 | [K3s Replacement Pod EndpointSlice Cutover Preview](../examples/k3s-replacement-pod-endpointslice-cutover-preview/README.md) | Verify Ready backend identity for a fictional Service after Pod replacement. |
 | [K3s Internal Service Traffic Policy Preview](../examples/k3s-internal-service-traffic-policy-preview/README.md) | Check Ready backend eligibility from two fictional client workers under Cluster and Local policy. |
 | [K3s Service DNS Resolution Evidence Preview](../examples/k3s-service-dns-resolution-evidence-preview/README.md) | Compare captured A answers from two fictional workers with the current Service ClusterIP. |
+| [K3s Service Named Target Port Evidence Preview](../examples/k3s-service-named-target-port-evidence-preview/README.md) | Compare a fictional Service's named target port with each Ready backend's published port. |
 | [Fleet Inventory](../examples/fleet-inventory-replay/README.md) | Rehearse how to display running, stale, and missing evidence using a disposable local view. |
 
 The K3s guides cover workload placement and recovery for their own examples.
