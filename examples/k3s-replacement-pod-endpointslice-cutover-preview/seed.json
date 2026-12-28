@@ -1,0 +1,169 @@
+{
+  "now": 1900000300,
+  "plan": {
+    "observer": "lab-controller",
+    "pod_uid": "00000000-0000-4000-8000-000000000020",
+    "pod_name": "reports-replacement",
+    "worker": "service-worker",
+    "cutover_at": 1900000200,
+    "max_age_seconds": 60
+  },
+  "service": {
+    "namespace": "fixture-reports",
+    "name": "reports",
+    "uid": "00000000-0000-4000-8000-000000000040",
+    "publish_not_ready_addresses": false
+  },
+  "cases": [
+    {
+      "name": "replacement_only_ready",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000240,
+        "complete": true,
+        "slices": [
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "managed_by": "endpointslice-controller.k8s.io",
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "endpoints": [
+              {
+                "nodeName": "service-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "name": "reports-replacement",
+                  "uid": "00000000-0000-4000-8000-000000000020"
+                },
+                "conditions": {
+                  "ready": true,
+                  "serving": true,
+                  "terminating": false
+                }
+              }
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "managed_by": "endpointslice-controller.k8s.io",
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "endpoints": [
+              {
+                "nodeName": "job-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "name": "reports-previous",
+                  "uid": "00000000-0000-4000-8000-000000000019"
+                },
+                "conditions": {
+                  "ready": false,
+                  "serving": true,
+                  "terminating": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong_ready_pod_uid",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000290,
+        "complete": true,
+        "slices": [
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "managed_by": "endpointslice-controller.k8s.io",
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "endpoints": [
+              {
+                "nodeName": "service-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "name": "reports-replacement",
+                  "uid": "00000000-0000-4000-8000-000000000021"
+                },
+                "conditions": {
+                  "ready": true,
+                  "serving": true,
+                  "terminating": false
+                }
+              }
+            ]
+          },
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "managed_by": "endpointslice-controller.k8s.io",
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "endpoints": [
+              {
+                "nodeName": "job-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "name": "reports-previous",
+                  "uid": "00000000-0000-4000-8000-000000000019"
+                },
+                "conditions": {
+                  "ready": false,
+                  "serving": true,
+                  "terminating": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete_slice_capture",
+      "snapshot": {
+        "observer": "lab-controller",
+        "observed_at": 1900000290,
+        "complete": false,
+        "slices": [
+          {
+            "namespace": "fixture-reports",
+            "labels": {
+              "kubernetes.io/service-name": "reports"
+            },
+            "managed_by": "endpointslice-controller.k8s.io",
+            "service_owner_uid": "00000000-0000-4000-8000-000000000040",
+            "endpoints": [
+              {
+                "nodeName": "service-worker",
+                "targetRef": {
+                  "kind": "Pod",
+                  "namespace": "fixture-reports",
+                  "name": "reports-replacement",
+                  "uid": "00000000-0000-4000-8000-000000000020"
+                },
+                "conditions": {
+                  "ready": true,
+                  "serving": true,
+                  "terminating": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
