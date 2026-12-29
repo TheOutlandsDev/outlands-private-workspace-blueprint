@@ -1,0 +1,726 @@
+{
+  "fictional": true,
+  "plan": {
+    "runtime_id": "fixture-runtime-ferry",
+    "version": "12.4.0",
+    "backup_id": "fixture-backup-current",
+    "evaluated_at": 120
+  },
+  "cases": [
+    {
+      "id": "fixture-case-matching-format-and-pins",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "READY_FOR_SCRATCH_RESTORE",
+        "reason": "declared_format_and_pins_match",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-unsupported-save-format",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "save_format_unsupported",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-required-dependency-missing",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "required_dependency_missing",
+        "dependency_id": "fixture-dependency-catalog"
+      }
+    },
+    {
+      "id": "fixture-case-dependency-version-differs",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.9.0",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "dependency_version_mismatch",
+        "dependency_id": "fixture-dependency-reader"
+      }
+    },
+    {
+      "id": "fixture-case-same-version-checksum-differs",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "e02c4e9ae233c2f2f2e5226d9d0c6ddbaa3390233f89d8714d0afba669e31ed2"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "dependency_checksum_mismatch",
+        "dependency_id": "fixture-dependency-reader"
+      }
+    },
+    {
+      "id": "fixture-case-inventory-incomplete",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": false,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "inventory_incomplete",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-inventory-from-other-version",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.3.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "inventory_build_mismatch",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-inventory-stale",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 99,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "inventory_outside_freshness_window",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-runtime-build-mismatch",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-other",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "runtime_build_mismatch",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-wrong-backup-manifest",
+      "manifest": {
+        "backup_id": "fixture-backup-earlier",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "manifest_backup_mismatch",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-dependency-duplicated",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          },
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "inventory_dependencies_invalid",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-inventory-missing",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": null,
+      "expected": {
+        "decision": "HOLD",
+        "reason": "inventory_missing",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-additional-unrequired-dependency",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-report",
+            "version": "1.0.0",
+            "sha256": "0aa14c2d3e04473ad3d218c86221bbb9b04e541b9afedbbdb288b78142eb2eac"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          },
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "READY_FOR_SCRATCH_RESTORE",
+        "reason": "declared_format_and_pins_match",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-runtime-evidence-missing",
+      "manifest": {
+        "backup_id": "fixture-backup-current",
+        "format_id": "fixture-format-snapshot-v3",
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "runtime": null,
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "runtime_evidence_missing",
+        "dependency_id": null
+      }
+    },
+    {
+      "id": "fixture-case-backup-manifest-missing",
+      "manifest": null,
+      "runtime": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "readable_formats": [
+          "fixture-format-snapshot-v2",
+          "fixture-format-snapshot-v3"
+        ]
+      },
+      "inventory": {
+        "runtime_id": "fixture-runtime-ferry",
+        "version": "12.4.0",
+        "observed_at": 115,
+        "complete": true,
+        "dependencies": [
+          {
+            "id": "fixture-dependency-reader",
+            "version": "2.8.1",
+            "sha256": "ae4c152a418bbaf740988532b54e98075bf948b39e7bb29833c004f1af80fda1"
+          },
+          {
+            "id": "fixture-dependency-catalog",
+            "version": "3.1.0",
+            "sha256": "c4013fcb17e4058afaedef232f96053af5225bf06ef22f610201fe44cd681e26"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "HOLD",
+        "reason": "manifest_missing",
+        "dependency_id": null
+      }
+    }
+  ]
+}

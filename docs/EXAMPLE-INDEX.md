@@ -136,6 +136,7 @@ downloads and K3s guides, see [Start here](START-HERE.md).
 - [Off-host Restic repository copy verification replay](../examples/restic-offhost-copy-verification/README.md)
 - [Offline Backup & Recovery Workbench replay](../examples/backup-recovery-workbench-replay/README.md)
 - [Recovery Readiness Planner replay](../examples/recovery-readiness-replay/README.md)
+- [Restore Compatibility Preflight replay](../examples/restore-compatibility-preflight-replay/README.md)
 - [Redis append-only file recovery replay](../examples/redis-aof-recovery/README.md)
 - [Restic snapshot recovery replay](../examples/restic-snapshot-recovery/README.md)
 - [Restic snapshot retention preview](../examples/restic-retention-preview/README.md)
