@@ -73,6 +73,9 @@ to see a fictional order rise from 50 to 60 units while rejected edits preserve 
 [Run the Program Data Hub replay](examples/program-data-hub-replay/README.md)
 to see one highlighted calibration result after two imports of a fictional observatory note.
 
+[Run the Document & Template Workbench replay](examples/document-template-workbench-replay/README.md)
+to verify a fictional DOCX against its reviewed preview and see how the wrong preview hash is refused.
+
 [Run the Operations Analytics replay](examples/operations-analytics-workbench-replay/README.md)
 to see how two fictional work items rank and why the others are blocked or held.
 
