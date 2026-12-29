@@ -5,6 +5,10 @@ generator reconciles the fictional registry with its scoped capture and uses a
 seeded clock to decide whether health evidence is current. Link availability
 comes from the separate fixture route list.
 
+[![Branded Homepage directory showing health and link availability for Press Console, Label Station, and Proof Desk](../../assets/homepage-directory-branded.jpg)](../../assets/homepage-directory-branded.jpg)
+
+*All three fictional Paper Finch cards captured together in Chromium.*
+
 | Card | Expected result |
 | --- | --- |
 | Press Console | **Healthy**. Opens the fictional Press Console loopback page. |
