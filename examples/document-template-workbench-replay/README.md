@@ -3,6 +3,12 @@
 Use the public Workbench CLI to preview a fictional document, build a DOCX
 from the reviewed preview, and inspect the document's package and XML.
 
+[![OUTLANDS Document & Template Workbench showing verified fictional DOCX content and a refused build](../../assets/document-template-workbench-branded.jpg)](../../assets/document-template-workbench-branded.jpg)
+
+*The evidence view shows content read from the generated DOCX. Two fictional
+items total 7, all eight OOXML parts verify, and a wrong preview hash leaves
+the saved DOCX and SQLite ledger unchanged.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Preview | Include Summary and Requested items, omit Review notes, and show two item rows with total quantity 7. |
