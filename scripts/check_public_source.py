@@ -8,12 +8,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_FILES = 1050
+MAX_FILES = 1051
 MAX_TOTAL_BYTES = 8_000_000
 ALLOWED_EMAIL_DOMAINS = {'example.com', 'example.invalid', 'example.org'}
 # Visually reviewed fictional fixture captures and original blueprint artwork.
 # Any changed/new image requires a fresh review; arbitrary binaries stay blocked.
 REVIEWED_PUBLIC_IMAGES = {
+    'assets/order-revision-50-to-60-branded.jpg': '7ca7db5f340ebe43ab4beb07eb016f17e8863cd31c0fec89d3bcb6336d39ba97',
     'assets/system-atlas-generation-42-branded.jpg': '0c47ee67ffd6aadd570a711fc4e66d6e306c991e2d5b73500d12dd9f00a238d9',
     'assets/node-command-low-disk-branded.jpg': '49a0c301bbc4bd714ebd3a7defd3bbac7f82c8507b5d5248592ffdd6bbffedbf',
     'assets/identity-administration-revoked-branded.jpg': '1f14129a3499bdf5c25a42e33690ab1ed6278e05c084c6e7d1c4465b13c9b269',

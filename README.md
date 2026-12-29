@@ -52,6 +52,9 @@ to see the filesystem panel flag low space while CPU and memory stay green.
 [Run the OUT Engineering release-readiness replay](examples/out-engineering-readiness/README.md)
 to see why a browser check from an earlier revision holds a release for review.
 
+[Run the Production Planning Order Revision replay](examples/production-planning-order-revision-replay/README.md)
+to see a fictional order rise from 50 to 60 units while rejected edits preserve the saved plan.
+
 [Run the Homepage service directory replay](examples/homepage-directory-replay/README.md)
 to see how three service cards report health and link availability separately.
 
