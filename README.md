@@ -58,6 +58,9 @@ to see why a browser check from an earlier revision holds a release for review.
 [Run the Production Planning Order Revision replay](examples/production-planning-order-revision-replay/README.md)
 to see a fictional order rise from 50 to 60 units while rejected edits preserve the saved plan.
 
+[Run the Program Data Hub replay](examples/program-data-hub-replay/README.md)
+to see one highlighted calibration result after two imports of a fictional observatory note.
+
 [Run the Homepage service directory replay](examples/homepage-directory-replay/README.md)
 to see how three service cards report health and link availability separately.
 
