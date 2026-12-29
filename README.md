@@ -46,6 +46,9 @@ to see how distinct healthy readings resolve an incident and how the current rev
 [Run the Compute Pool dashboard replay](examples/compute-pool-dashboard-replay/README.md)
 to see a lease stay held after a timeout and the next job take the slot after completion.
 
+[Run the Workload Engineering Lifecycle replay](examples/workload-engineering-lifecycle/README.md)
+to follow two fictional jobs from approved board cards to worker leases and verified completion.
+
 [Run the Resource Capacity replay](examples/resource-capacity-replay/README.md)
 to see why one worker can take a job while two others hold new work.
 
