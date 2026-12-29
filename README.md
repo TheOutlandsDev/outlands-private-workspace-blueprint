@@ -40,6 +40,9 @@ to see how a verified inventory snapshot stays available through partial and lat
 [Run the Incident Triage replay](examples/incident-triage-replay/README.md)
 to see Case #1 open, a retry reuse it, and an unknown service stay queued.
 
+[Run the Service Reliability & Incident Workbench replay](examples/service-reliability-incident-workbench-replay/README.md)
+to see how distinct healthy readings resolve an incident and how the current review verifies eight export files.
+
 [Run the Compute Pool dashboard replay](examples/compute-pool-dashboard-replay/README.md)
 to see a lease stay held after a timeout and the next job take the slot after completion.
 
