@@ -76,6 +76,9 @@ to see a fictional order rise from 50 to 60 units while rejected edits preserve 
 [Run the Program Data Hub replay](examples/program-data-hub-replay/README.md)
 to see one highlighted calibration result after two imports of a fictional observatory note.
 
+[Run the SQL & Report Workbench replay](examples/sql-report-workbench-replay/README.md)
+to compare two query results from one SQLite snapshot and verify report field mappings.
+
 [Run the Document & Template Workbench replay](examples/document-template-workbench-replay/README.md)
 to verify a fictional DOCX against its reviewed preview and see how the wrong preview hash is refused.
 
