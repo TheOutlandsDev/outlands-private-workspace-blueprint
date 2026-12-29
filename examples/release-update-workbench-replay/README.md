@@ -4,6 +4,12 @@ Exercise the public Workbench CLI from package comparison through approval,
 private handoff, and revocation. The replay uses two fictional packages in one
 disposable SQLite workspace. Every target update checkpoint stays unperformed.
 
+[![OUTLANDS Release & Update Workbench showing a blocked plan, verified fictional handoff, and refused export after revocation](../../assets/release-update-workbench-branded.jpg)](../../assets/release-update-workbench-branded.jpg)
+
+*The approved handoff contains seven verified JSON records. After approval
+was revoked, a second export was refused, and the original handoff and
+SQLite ledger stayed byte-for-byte unchanged.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Blocked plan | Five unconfirmed policy checks leave the plan blocked. Approval and export exit 2, with no handoff created. |

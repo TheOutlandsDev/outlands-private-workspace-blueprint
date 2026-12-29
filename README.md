@@ -64,6 +64,9 @@ to compare three one-step baselines across four fictional holdout readings.
 [Run the OUT Engineering release-readiness replay](examples/out-engineering-readiness/README.md)
 to see why a browser check from an earlier revision holds a release for review.
 
+[Run the Release & Update Workbench replay](examples/release-update-workbench-replay/README.md)
+to verify a fictional release handoff and see how revoking approval stops a second export.
+
 [Run the Test & Evidence Workbench replay](examples/test-evidence-workbench-replay/README.md)
 to see a matching result, a saved mismatch, and a stale plan refused before execution.
 
