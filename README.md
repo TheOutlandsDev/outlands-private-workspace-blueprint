@@ -61,6 +61,9 @@ to see a fictional order rise from 50 to 60 units while rejected edits preserve 
 [Run the Program Data Hub replay](examples/program-data-hub-replay/README.md)
 to see one highlighted calibration result after two imports of a fictional observatory note.
 
+[Run the Operations Analytics replay](examples/operations-analytics-workbench-replay/README.md)
+to see how two fictional work items rank and why the others are blocked or held.
+
 [Run the Homepage service directory replay](examples/homepage-directory-replay/README.md)
 to see how three service cards report health and link availability separately.
 

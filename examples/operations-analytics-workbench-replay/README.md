@@ -4,6 +4,12 @@ Run the public Workbench CLI with a fictional scenario and completion-event
 batch in a disposable SQLite workspace. The replay reads saved plans and the
 event ledger to check the exact results.
 
+[![OUTLANDS Operations Analytics advisory dispatch showing ready, blocked, and held work](../../assets/operations-analytics-dispatch-branded.jpg)](../../assets/operations-analytics-dispatch-branded.jpg)
+
+*The fictional advisory ranking places `ready-a` ahead of `ready-b`. It shows
+the missing prerequisites and downstream capacity for `blocked-b` and the
+active hold on `held-a`.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Capacity | The scenario has 336 productive minutes per person and yields 201 whole units of capacity. The minimum staffing estimate under these assumptions is three people. |
