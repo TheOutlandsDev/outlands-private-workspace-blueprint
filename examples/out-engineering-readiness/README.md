@@ -3,6 +3,10 @@
 Compare three independent evidence snapshots for the same fictional Paper Finch
 release. Each snapshot uses the exact same verified export and candidate revision.
 
+[![Branded OUT Engineering dashboard marking a previous-revision browser pass as stale and holding the release for review](../../assets/out-engineering-stale-branded.jpg)](../../assets/out-engineering-stale-branded.jpg)
+
+*The fictional Paper Finch stale-evidence view captured in Chromium.*
+
 | Snapshot | Expected decision | Evidence |
 | --- | --- | --- |
 | Current evidence | Ready for review | All three required checks passed for the candidate revision. |
