@@ -5,6 +5,12 @@ readings provide the initial history. Each of the next four readings is scored
 against a prediction using only earlier readings. MAE is mean absolute error.
 RMSE is root mean squared error.
 
+[![OUTLANDS Forecast Baseline Evaluator comparing three baselines on four fictional holdouts](../../assets/forecast-baseline-comparison-branded.jpg)](../../assets/forecast-baseline-comparison-branded.jpg)
+
+*MAE and RMSE are both 4 for last value, 2 for the two-reading mean, and 0
+for the two-period seasonal baseline. The missing and conflicting inputs
+produce no scores.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Alternating series | Exit 0 and `PASS`. Across four holdouts, last-value scores MAE and RMSE of 4, a two-reading mean scores 2, and a two-period seasonal-naive baseline scores 0. |

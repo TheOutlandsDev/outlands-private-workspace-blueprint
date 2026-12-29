@@ -58,6 +58,9 @@ to see the filesystem panel flag low space while CPU and memory stay green.
 [Run the Telemetry Chart Statistics replay](examples/telemetry-chart-statistics-replay/README.md)
 to see zero plotted as a valid reading and four unusable samples excluded.
 
+[Run the Forecast Baseline Evaluator replay](examples/forecast-baseline-replay/README.md)
+to compare three one-step baselines across four fictional holdout readings.
+
 [Run the OUT Engineering release-readiness replay](examples/out-engineering-readiness/README.md)
 to see why a browser check from an earlier revision holds a release for review.
 
