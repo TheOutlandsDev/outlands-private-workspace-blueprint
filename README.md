@@ -76,6 +76,9 @@ to see a fictional order rise from 50 to 60 units while rejected edits preserve 
 [Run the Inventory Reorder Planning replay](examples/inventory-reorder-planning-replay/README.md)
 to see how crossing the reorder point changes the suggested quantity and how an invalid count is refused.
 
+[Run the Process Performance and Cycle Time replay](examples/process-performance-cycle-time-replay/README.md)
+to compare cycle statistics with and without samples and see why an inconsistent run is refused.
+
 [Run the Program Data Hub replay](examples/program-data-hub-replay/README.md)
 to see one highlighted calibration result after two imports of a fictional observatory note.
 

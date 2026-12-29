@@ -6,6 +6,11 @@ measurements for one assembly cell. The seeded run has 480 planned minutes,
 At an ideal cycle time of 2 minutes per unit, overall equipment effectiveness (OEE)
 is `2 × 135 ÷ 480 = 56.25%`.
 
+[![OUTLANDS Process Performance and Cycle Time showing 56.25% OEE, cycle statistics, and the refused inconsistent run](../../assets/process-performance-cycle-time-branded.jpg)](../../assets/process-performance-cycle-time-branded.jpg)
+
+*Both valid runs return 56.25% OEE. Only the complete run has cycle samples.
+The inconsistent run leaves both saved plans and the SQLite bytes unchanged.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Complete run | OEE is 56.25%. Samples of 8, 2, 5 and 3 minutes give a 4-minute median and a 7.1-minute 90th percentile using linear interpolation. |
