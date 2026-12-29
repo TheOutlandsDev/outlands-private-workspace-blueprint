@@ -4,6 +4,11 @@ Run the public Workbench CLI on a fictional dataset materialized into a fresh
 SQLite snapshot. The replay checks ordered query results, bound parameters,
 saved result evidence, and report field mappings.
 
+[![OUTLANDS SQL & Report Workbench showing the baseline query, bound filter, and report field validation](../../assets/sql-report-workbench-branded.jpg)](../../assets/sql-report-workbench-branded.jpg)
+
+*On the same fictional snapshot, raising the minimum from 0 to 4 changes
+alpha's total from 8 to 5. The renamed report field fails validation.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Baseline query | With `minimum = 0`, the exact ordered results are alpha 8 and beta 11. |
