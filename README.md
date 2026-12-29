@@ -76,6 +76,9 @@ to see a fictional order rise from 50 to 60 units while rejected edits preserve 
 [Run the Program Data Hub replay](examples/program-data-hub-replay/README.md)
 to see one highlighted calibration result after two imports of a fictional observatory note.
 
+[Run the Data Import & Migration Workbench replay](examples/import-migration-workbench-replay/README.md)
+to trace imported rows to their source and verify that duplicate imports and conflicting keys preserve the saved ledger.
+
 [Run the SQL & Report Workbench replay](examples/sql-report-workbench-replay/README.md)
 to compare two query results from one SQLite snapshot and verify report field mappings.
 

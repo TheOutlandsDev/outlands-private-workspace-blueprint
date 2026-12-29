@@ -3,6 +3,11 @@
 Exercise the public Workbench CLI with its pinned fictional CSV and JSONL inputs.
 The replay checks the preview and independently reads the resulting SQLite store.
 
+[![OUTLANDS Data Import & Migration Workbench showing the reviewed import, both refused imports, and verified source provenance](../../assets/import-migration-workbench-branded.jpg)](../../assets/import-migration-workbench-branded.jpg)
+
+*Seven fictional rows produce three stored records. One record traces back
+to two lines in the same source file. The repeat and conflicting-key imports are refused.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Reviewed import | Seven source rows yield three normalized records, two identical duplicates and two rejected rows. SQLite preserves five accepted source locations with their original hashes and line spans, and both rejection codes with their source locations. |
