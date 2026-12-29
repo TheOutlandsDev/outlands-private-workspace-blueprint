@@ -73,6 +73,9 @@ to see a matching result, a saved mismatch, and a stale plan refused before exec
 [Run the Production Planning Order Revision replay](examples/production-planning-order-revision-replay/README.md)
 to see a fictional order rise from 50 to 60 units while rejected edits preserve the saved plan.
 
+[Run the Inventory Reorder Planning replay](examples/inventory-reorder-planning-replay/README.md)
+to see how crossing the reorder point changes the suggested quantity and how an invalid count is refused.
+
 [Run the Program Data Hub replay](examples/program-data-hub-replay/README.md)
 to see one highlighted calibration result after two imports of a fictional observatory note.
 

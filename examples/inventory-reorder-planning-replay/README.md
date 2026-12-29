@@ -6,6 +6,11 @@ allocations, plus confirmed inbound units. The seeded assumptions are 10 units
 per day, three lead days, two review days and five safety units. They give a
 reorder point of 35 and a target of 55.
 
+[![OUTLANDS Inventory Reorder Planning showing zero units above the reorder point, a 24-unit proposal at the point, and an invalid count refusal](../../assets/inventory-reorder-planning-branded.jpg)](../../assets/inventory-reorder-planning-branded.jpg)
+
+*Moving from position 36 to 35 changes the proposal from zero to 24 units.
+The invalid count leaves both saved plans and the SQLite bytes unchanged.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Above the reorder point | Position 36 proposes 0 units. |
