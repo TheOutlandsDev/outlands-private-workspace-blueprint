@@ -3,6 +3,12 @@
 Run the public Workbench CLI on one fictional file tree. The replay creates a
 fresh SQLite workspace for each case and deletes all three workspaces on exit.
 
+[![OUTLANDS Offline Backup & Recovery Workbench showing both verified restores and the wrong-manifest refusal](../../assets/backup-recovery-workbench-branded.jpg)](../../assets/backup-recovery-workbench-branded.jpg)
+
+*Both restores recover three fictional files totaling 42 bytes. The copied
+snapshot restores with zero registered snapshots in the new index. A wrong
+manifest hash produces one failed job and no restore directory.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Registered restore | Snapshot and restore three files totaling 42 bytes. Their SHA-256 hashes match. The empty directory is preserved and the cache subtree is excluded. |
