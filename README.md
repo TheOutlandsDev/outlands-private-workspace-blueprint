@@ -52,6 +52,9 @@ to open worker telemetry at phone width and return with the same worker selected
 [Run the Node Command replay](examples/node-command-replay/README.md)
 to see the filesystem panel flag low space while CPU and memory stay green.
 
+[Run the Telemetry Chart Statistics replay](examples/telemetry-chart-statistics-replay/README.md)
+to see zero plotted as a valid reading and four unusable samples excluded.
+
 [Run the OUT Engineering release-readiness replay](examples/out-engineering-readiness/README.md)
 to see why a browser check from an earlier revision holds a release for review.
 

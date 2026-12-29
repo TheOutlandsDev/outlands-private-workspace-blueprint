@@ -4,6 +4,11 @@ Summarize fictional telemetry with the public `series_stats`, `percentile`,
 and `nice_axis_max` helpers. Standard JSON fixtures encode non-finite samples
 as strings, which the replay converts before calling the helpers.
 
+[![OUTLANDS Telemetry Chart Statistics showing five usable fictional readings and four excluded samples](../../assets/telemetry-chart-mixed-readings-branded.jpg)](../../assets/telemetry-chart-mixed-readings-branded.jpg)
+
+*The fictional mixed series keeps zero as a usable reading. The median is 20,
+p95 is 38, and the verified axis ceiling is 50.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Mixed readings | From 0, 10, 20, 30, and 40 mixed with missing and non-finite values, the mean and median are both 20, p95 is 38, and the axis ceiling is 50. |
