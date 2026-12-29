@@ -43,6 +43,9 @@ to see why one worker can take a job while two others hold new work.
 [Run the Hosted Systems dashboard replay](examples/hosted-systems-dashboard-replay/README.md)
 to see why a running print queue can still be blocked by a required dependency.
 
+[Run the Game Server Operations recovery replay](examples/game-server-recovery/README.md)
+to see readiness return after restoring the fictional save from checkpoint 37 to 42.
+
 [Run the Mobile Command replay](examples/mobile-command-replay/README.md)
 to open worker telemetry at phone width and return with the same worker selected.
 

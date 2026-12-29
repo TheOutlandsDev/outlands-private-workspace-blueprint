@@ -8,12 +8,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_FILES = 1051
+MAX_FILES = 1052
 MAX_TOTAL_BYTES = 8_000_000
 ALLOWED_EMAIL_DOMAINS = {'example.com', 'example.invalid', 'example.org'}
 # Visually reviewed fictional fixture captures and original blueprint artwork.
 # Any changed/new image requires a fresh review; arbitrary binaries stay blocked.
 REVIEWED_PUBLIC_IMAGES = {
+    'assets/game-server-checkpoint-37-to-42-branded.jpg': 'f3f1b7f3ceddcb5aa5541654245b3d840c952f9ca458012bb975149bfab1e4aa',
     'assets/order-revision-50-to-60-branded.jpg': '7ca7db5f340ebe43ab4beb07eb016f17e8863cd31c0fec89d3bcb6336d39ba97',
     'assets/system-atlas-generation-42-branded.jpg': '0c47ee67ffd6aadd570a711fc4e66d6e306c991e2d5b73500d12dd9f00a238d9',
     'assets/node-command-low-disk-branded.jpg': '49a0c301bbc4bd714ebd3a7defd3bbac7f82c8507b5d5248592ffdd6bbffedbf',
