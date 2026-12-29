@@ -14,6 +14,12 @@ Both rejected commands exit with status 2 and preserve the latest plan,
 revision history and SQLite bytes. The replay uses fictional orders and does
 not reserve lots or authorize shipments.
 
+[![OUTLANDS Order Revision evidence showing the fictional 50-to-60 update and two rejected edits](../../assets/order-revision-50-to-60-branded.jpg)](../../assets/order-revision-50-to-60-branded.jpg)
+
+*The offline CLI replay increased the fictional order from 50 to 60 units and
+remaining demand from 160 to 170. Both rejected edits left the SQLite database
+byte-for-byte unchanged.*
+
 ## Prepare the public inputs
 
 Use CPython 3.12 with `venv` and `pip` on Linux x86-64 with glibc. The
