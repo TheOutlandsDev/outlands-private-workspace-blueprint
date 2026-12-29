@@ -14,6 +14,10 @@ Each snapshot has zero available slots. In the last case, the worker
 briefly becomes available after Alder completes, then Birch takes its slot.
 The replay separately checks that intermediate state in SQLite.
 
+[![Branded Compute Pool dashboard showing Birch holding the active lease, an empty queue, and Alder in completion history](../../assets/compute-pool-branded.jpg)](../../assets/compute-pool-branded.jpg)
+
+*Completed and reassigned, captured in Chromium from the fictional replay.*
+
 ## Run offline
 
 From the Blueprint root with Python 3.10+ and its SQLite module:
