@@ -19,6 +19,9 @@ the answer, the no-match and integrity-error cases, and the Grafana count checks
 [Replay the Copper Finch Coding Jobs patch](examples/coding-jobs-rollback/README.md)
 to see the branded Coding Jobs tab and verify approval, install, and rollback.
 
+[Run the Copper Orchard Storage & Recovery replay](examples/storage-recovery-dashboard/README.md)
+to verify backup freshness, restore evidence, and the exact Prometheus alerts.
+
 ## Pick a project
 
 | What you want to do | Where to start |
