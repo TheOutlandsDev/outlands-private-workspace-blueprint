@@ -5,6 +5,12 @@ in Grafana. The dashboard uses the fictional Copper Orchard
 [recovery drill](../seeded-backup-recovery-drill/README.md) and the existing
 [Prometheus readiness rules](../backup-readiness-alerting/rules.yml).
 
+![OUTLANDS Storage & Recovery dashboard showing a fresh four-hour backup, an unverified restore receipt, and the Copper Orchard restore alert](../../assets/storage-recovery-copper-orchard.jpg)
+
+*Case three in the fictional Copper Orchard replay. The native Grafana panels
+show a fresh backup and an unverified restore receipt. The OUTLANDS header
+and alert emphasis were applied for the capture.*
+
 ## Run offline
 
 Use Linux, Python 3.10 or later with SQLite support, and Node.js with

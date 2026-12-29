@@ -1,0 +1,24 @@
+{
+  "artifact": "fixture-artifact-current",
+  "workload": "fixture-ledger",
+  "lineage": "fixture-ledger-lineage",
+  "checkpoint": 45,
+  "rows": [
+    [
+      42,
+      "fixture-anchor"
+    ],
+    [
+      43,
+      "fixture-update-43"
+    ],
+    [
+      44,
+      "fixture-update-44"
+    ],
+    [
+      45,
+      "fixture-first-after-failback"
+    ]
+  ]
+}

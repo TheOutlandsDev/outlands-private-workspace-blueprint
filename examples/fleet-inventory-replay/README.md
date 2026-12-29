@@ -4,6 +4,12 @@ Inspect a fictional fleet and the Blueprint's fictional Git project coverage
 in a read-only HTML or JSON view. The example reads its checked-in seed and
 uses no live inventory, credentials, containers, or external services.
 
+![OUTLANDS Fleet Inventory showing healthy, stale, and unavailable fictional services and three Git coverage results](../../assets/fleet-inventory-branded.jpg)
+
+*Branded capture of the read-only Willow Paperworks fixture. The service table
+shows which health evidence belongs to the selected project. The Git table
+keeps a recorded zero distinct from unavailable coverage.*
+
 ## Run the offline verification
 
 Use Linux, Python 3.10 or later, `unshare` with user and network namespaces,

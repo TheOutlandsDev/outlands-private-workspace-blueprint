@@ -3,6 +3,11 @@
 Run this fictional patch through approval, installation, and rollback. The job
 changes the separator in the Copper Finch slug from an underscore to a hyphen.
 
+![OUTLANDS Coding Jobs tab showing the fictional Copper Finch rollback and two rejected cases](../../assets/coding-jobs-copper-finch.jpg)
+
+*The branded Coding Jobs tab in an isolated Open WebUI. The evidence card
+shows the results of this fictional replay.*
+
 Run the replay from the Blueprint root with Python 3.10 or later and Git on a
 standard system path.
 

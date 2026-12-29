@@ -3,6 +3,12 @@
 A running process can load an older save. This replay checks liveness and the
 actual save identity through a disposable loopback HTTP fixture.
 
+[![OUTLANDS Game Server Operations evidence showing fictional checkpoint 37 recovered to 42](../../assets/game-server-checkpoint-37-to-42-branded.jpg)](../../assets/game-server-checkpoint-37-to-42-branded.jpg)
+
+*Checkpoint 37 returned HTTP 200 for liveness and HTTP 503 for readiness. After
+restoring checkpoint 42 and restarting the disposable service, readiness
+returned HTTP 200 and the restored save matched the expected snapshot bytes.*
+
 | Seeded case | Expected response |
 | --- | --- |
 | Expected save | Liveness and readiness return HTTP 200. The service reports checkpoint 42 and the expected save digest. |

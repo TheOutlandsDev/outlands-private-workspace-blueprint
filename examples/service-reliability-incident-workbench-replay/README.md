@@ -4,6 +4,12 @@ Run the public Workbench CLI on fictional service observations. Each case uses
 a new disposable SQLite workspace. Observation timestamps are fixed in the
 fixtures.
 
+[![OUTLANDS Service Reliability and Incident Workbench showing availability, incident recovery, and eight verified export payloads](../../assets/service-reliability-incident-workbench-branded.jpg)](../../assets/service-reliability-incident-workbench-branded.jpg)
+
+*The fictional replay shows a 100-second availability window, recovery
+after a second distinct healthy reading, and eight verified evidence files.
+A review of an earlier revision creates no report directory.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Availability | The 100-second window has 30 healthy, 25 down, 25 unknown, and 20 maintenance seconds. Known time is 55 seconds and eligible time is 80 seconds. The last snapshot adds no duration. |

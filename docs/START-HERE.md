@@ -3,9 +3,11 @@
 Choose a path based on what you want to do. The examples use fictional inputs.
 Follow the linked README for the setup, verification, and any cleanup steps.
 
+- [Recreate the Outlands Workspace](recreate-the-outlands-workspace.md)
 - [Run a seeded example](#run-a-seeded-example)
 - [Download a tool](#download-a-tool)
 - [Learn the K3s setup](#learn-the-k3s-setup)
+- [Rehearse K3s stateful recovery](#rehearse-k3s-stateful-recovery)
 
 ## Run a seeded example
 
@@ -98,3 +100,18 @@ The K3s guides cover workload placement and recovery for their own examples.
 Their validation sections describe the checks performed and the acceptance
 checks to repeat in your environment. Keep your inventory, addresses,
 credentials, and state in your own deployment records.
+
+## Rehearse K3s stateful recovery
+
+Follow the steps in order to trace a fictional outage from backup selection
+through failback and backup verification. Each linked replay runs independently
+with its own seeded inputs. Use its README for the command and expected result.
+
+| Step | Replays | What to verify |
+| --- | --- | --- |
+| Choose a recovery point and measure recovery time | [Recovery Point Selection](../examples/k3s-stateful-recovery-point-selection-preview/README.md) · [Recovery Time Acceptance](../examples/k3s-stateful-recovery-time-acceptance-drill/README.md) | The checkpoint meets the recovery-point objective and the first verified client read meets the recovery-time objective. |
+| Restore when the control plane is unavailable | [Control-Plane-Independent Backup Restore](../examples/k3s-control-plane-independent-backup-restore-drill/README.md) | A surviving copy and an independently held manifest support a disposable SQLite restore of four rows through checkpoint 45. |
+| Reconcile data before switching writers | [Data Reconciliation](../examples/k3s-stateful-failback-data-reconciliation-preview/README.md) · [Resync Verification](../examples/k3s-stateful-failback-resync-verification-drill/README.md) · [Cutover Acceptance](../examples/k3s-stateful-failback-cutover-acceptance-drill/README.md) | Journal evidence agrees, the resync passes in disposable SQLite, and the cutover evidence shows a single writer. |
+| Hand off recovery and observe stability | [Post-Failback Backup Verification](../examples/k3s-stateful-post-failback-backup-verification-drill/README.md) · [Recovery Handoff](../examples/k3s-stateful-recovery-handoff-drill/README.md) · [Stability Window](../examples/k3s-post-recovery-stability-window-preview/README.md) | The backup restores the accepted data, the handoff receipts cover the same recovery, and fresh observations cover the stability window. |
+| Decide whether to close or reopen the incident | [Incident Closure](../examples/k3s-post-recovery-incident-closure-preview/README.md) · [Incident Reopen](../examples/k3s-post-closure-incident-reopen-preview/README.md) | Closure has fresh evidence and any recurrence is checked against the closed incident. |
+| Resume the backup schedule and protect recovery points | [Backup Ownership Handoff](../examples/k3s-scheduled-backup-ownership-handoff-preview/README.md) · [First Scheduled Backup Run](../examples/k3s-first-scheduled-backup-run-verification-preview/README.md) · [Recovery Point Promotion](../examples/k3s-scheduled-backup-recovery-point-promotion-preview/README.md) · [Retention Guard](../examples/k3s-recovery-point-retention-guard-preview/README.md) · [Key Retirement Readiness](../examples/k3s-backup-key-retirement-readiness-preview/README.md) | The intended owner produced a verified first backup. Promotion, retention, and key retirement preserve the required recoverable points. |

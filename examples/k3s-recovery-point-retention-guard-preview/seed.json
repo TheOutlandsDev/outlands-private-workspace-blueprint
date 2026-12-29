@@ -1,0 +1,81 @@
+{
+  "plan": {
+    "workload": "fixture-ledger",
+    "lineage": "fixture-ledger-lineage",
+    "controller": "fixture-controller",
+    "catalog_revision": 2,
+    "current_default": "fixture-point-current",
+    "promoted_at": 481,
+    "reviewed_at": 540,
+    "catalog_max_age": 20,
+    "restore_max_age": 30
+  },
+  "restore_receipts": {
+    "fixture-point-current": {
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "controller": "fixture-controller",
+      "catalog_revision": 2,
+      "point_id": "fixture-point-current",
+      "artifact_id": "fixture-artifact-current",
+      "sha256": "bc19f59cf20bfdd5acbce6f68b587f9f63b4fc862960173c71429a1648d5e993",
+      "checkpoint": 45,
+      "worker": "fixture-worker-green",
+      "store": "fixture-off-worker-store",
+      "outcome": "verified",
+      "restored_at": 530
+    },
+    "fixture-point-prior": {
+      "workload": "fixture-ledger",
+      "lineage": "fixture-ledger-lineage",
+      "controller": "fixture-controller",
+      "catalog_revision": 2,
+      "point_id": "fixture-point-prior",
+      "artifact_id": "fixture-artifact-prior",
+      "sha256": "294049e3efd7eac82b028af261a997e687f34ea93a56209bd7c99759840377b0",
+      "checkpoint": 44,
+      "worker": "fixture-worker-blue",
+      "store": "fixture-prior-store",
+      "outcome": "verified",
+      "restored_at": 510
+    }
+  },
+  "cases": [
+    {
+      "name": "obsolete_point_with_verified_fallback",
+      "remove": [
+        "fixture-point-obsolete"
+      ],
+      "receipt_overrides": {}
+    },
+    {
+      "name": "fallback_restore_receipt_stale",
+      "remove": [
+        "fixture-point-obsolete"
+      ],
+      "receipt_overrides": {
+        "fixture-point-prior": {
+          "workload": "fixture-ledger",
+          "lineage": "fixture-ledger-lineage",
+          "controller": "fixture-controller",
+          "catalog_revision": 2,
+          "point_id": "fixture-point-prior",
+          "artifact_id": "fixture-artifact-prior",
+          "sha256": "294049e3efd7eac82b028af261a997e687f34ea93a56209bd7c99759840377b0",
+          "checkpoint": 44,
+          "worker": "fixture-worker-blue",
+          "store": "fixture-prior-store",
+          "outcome": "verified",
+          "restored_at": 509
+        }
+      }
+    },
+    {
+      "name": "only_independent_fallback_removed",
+      "remove": [
+        "fixture-point-prior"
+      ],
+      "receipt_overrides": {}
+    }
+  ]
+}

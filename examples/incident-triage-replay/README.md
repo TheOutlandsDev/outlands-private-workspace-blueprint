@@ -5,6 +5,10 @@ ledger. The replay covers the queue-to-case handoff. For evidence capture and
 resolution after a case exists, see the
 [Steven Incident Ledger replay](https://github.com/TheOutlandsDev/steven-incident-ledger#run-the-seeded-replay).
 
+[![OUTLANDS Incident Triage evidence showing Case #1 opened, a retry reusing it, and an unknown service held in the queue](../../assets/incident-triage-branded.jpg)](../../assets/incident-triage-branded.jpg)
+
+*Branded evidence view captured in Chromium from the three fictional replay results.*
+
 ## Run offline
 
 From the Blueprint root, use Python 3.10 or later.

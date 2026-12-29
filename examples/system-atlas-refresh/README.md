@@ -5,6 +5,10 @@ Paper Finch. The snapshot combines a scoped runtime capture and dependency
 records. A generation is the order in which the fixture collected its
 evidence. It does not depend on when a capture arrived.
 
+[![Branded System Atlas evidence showing generation 42 stayed published after a partial refresh and a late capture](../../assets/system-atlas-generation-42-branded.jpg)](../../assets/system-atlas-generation-42-branded.jpg)
+
+*The fictional Paper Finch refresh decisions and the published generation 42 hash.*
+
 | Seeded case | Expected reader result |
 | --- | --- |
 | Complete refresh | Generation 42 replaces generation 40 with the expected services and dependency order. A reader with the old file already open still reads generation 40. |

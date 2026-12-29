@@ -10,6 +10,11 @@ A branded place to talk to a model. This mockup has no chat engine and sends not
 
 This is a screenshot of an original HTML teaching fixture, not a screenshot of the native app or a live deployment. It contains only invented data. Native appearance and supported customization vary by release.
 
+The [Blueprint landing page](../README.md#see-it-running) shows the OUTLANDS
+frontend running against an isolated Workbench with fictional data. The
+[public seeded replay](../examples/workbench-local-stack/README.md) reproduces the
+answer and citation using its bundled theme.
+
 ## 1. Try the local example first
 
 You need Python 3.9+ and a browser for this static demo. From the repository root:
@@ -74,6 +79,24 @@ Check both phone and PC. A browser viewport simulation is useful but does not re
 A page that stays blue can be a cached stylesheet; inspect the loaded asset before rebuilding. A blank page may be a failed bundle or content-security policy, not a model failure. Keep a known working image and Compose input set for rollback. Restore the image/static layer without overwriting chats, model choices, RAG settings or credentials. Verify sign-in and a harmless model test separately, with the owner's approval.
 
 Keep a timestamped private backup before any approved native theme edit. Change one app at a time. Stop on unexpected behavior instead of repeatedly recreating containers. Use the [operations checklist](05-operations.md) to distinguish a visual rollback from restoring application data.
+
+## Measure whether local inference saves hosted work
+
+Use a fictional task with a deterministic answer key before adding local inference to a coding workflow. A service receipt with three fields works well. Freeze the input, field types, required facts, and formatting rules before the first turn.
+
+Compare three ways to finish the same task.
+
+| Mode | Where the work happens | Measure |
+| --- | --- | --- |
+| Hosted-only | The hosted assistant completes the task. | Exact fields, hosted usage, and elapsed time. |
+| Hosted with local assistance | The hosted assistant stays in charge and calls a local helper when eligible. | Exact fields, local calls, hosted usage including fallback, and elapsed time. |
+| Direct local | An explicitly selected local model completes the task. | Exact fields, repairs, manual review, and any hosted follow-up. |
+
+Record content accuracy and formatting separately. For JSON, score field names, values, and types before counting a pass. A bounded repair such as removing one enclosing Markdown fence can be measured separately. A missing fact or wrong value still fails its original check. Keep each original and revised score.
+
+For example, suppose a fictional hosted-only turn passes all three fields with 1,000 hosted tokens. An assisted turn passes the same checks with 1,300 hosted tokens after a fallback. A direct-local turn passes all checks and requires zero hosted calls. The example shows one avoided hosted turn for the direct-local task. The assisted task used 300 more hosted tokens. Compare a series of matched tasks before generalizing either result.
+
+Test an ordinary task, an eligible task, and a busy or unavailable helper. Keep paid fallback explicit. A useful run record contains the chosen mode, completed route, score, repair count, elapsed time, and usage totals. Keep prompt and response bodies out of routine measurement records.
 
 ## Official reference
 

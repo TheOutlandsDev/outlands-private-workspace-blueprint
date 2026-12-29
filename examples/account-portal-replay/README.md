@@ -5,6 +5,10 @@ Each case starts a fresh loopback portal, issuer, and Chromium profile. The
 issuer preselects an invented identity for each scenario. Clicks, redirects,
 the account response, and the sign-out form run in Chromium.
 
+[![Branded Account Portal showing the signed-in fictional Paper Finch owner page](../../assets/account-portal-paper-finch-branded.jpg)](../../assets/account-portal-paper-finch-branded.jpg)
+
+*The fictional Paper Finch owner page captured in Chromium after sign-in.*
+
 | Case | Expected browser result |
 | --- | --- |
 | Owner sign-in | The fixture sign-in completes and the account URL serves the Paper Finch owner page with HTTP 200. |

@@ -4,6 +4,10 @@ Use a fictional dashboard to see whether a worker can accept a new job and
 read the reason for each decision. The example evaluates a fixed snapshot and
 uses no host inventory or live scheduler.
 
+[![Branded Resource Capacity dashboard showing Clover eligible, Mallow held while draining, and Sorrel held with unverified target space](../../assets/resource-capacity-branded.jpg)](../../assets/resource-capacity-branded.jpg)
+
+*Three fictional worker decisions captured together in Chromium.*
+
 ## Run offline
 
 From the Blueprint root, use Python 3.10 or later.
