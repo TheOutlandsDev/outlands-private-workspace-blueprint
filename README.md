@@ -43,6 +43,9 @@ to see why a running print queue can still be blocked by a required dependency.
 [Run the Mobile Command replay](examples/mobile-command-replay/README.md)
 to open worker telemetry at phone width and return with the same worker selected.
 
+[Run the Node Command replay](examples/node-command-replay/README.md)
+to see the filesystem panel flag low space while CPU and memory stay green.
+
 [Run the OUT Engineering release-readiness replay](examples/out-engineering-readiness/README.md)
 to see why a browser check from an earlier revision holds a release for review.
 

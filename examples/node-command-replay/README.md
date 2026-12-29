@@ -3,6 +3,10 @@
 Run a Grafana dashboard for fictional CPU, memory, and filesystem readings.
 Each case is a separate Prometheus scrape target using a loopback fixture.
 
+[![Branded Node Command Low disk view showing green CPU and memory readings and 8% filesystem free space in red](../../assets/node-command-low-disk-branded.jpg)](../../assets/node-command-low-disk-branded.jpg)
+
+*The fictional Low disk case captured in Chromium with Grafana's original value colors.*
+
 ## Run offline
 
 Use Linux, Python 3.10 or later, standalone Prometheus and Grafana OSS
