@@ -4,6 +4,11 @@ Exercise the public Workbench CLI with two pinned fictional arithmetic checks.
 The replay verifies saved case and trust revisions, the stored SQLite evidence,
 and the exact captured stdout and stderr bytes.
 
+[![OUTLANDS Test & Evidence Workbench showing matched output, a mismatch, and a refused stale plan](../../assets/test-evidence-results-branded.jpg)](../../assets/test-evidence-results-branded.jpg)
+
+*The fictional checks both produced `8`. One expected `8` and the other
+expected `9`. The stale plan was refused before either check ran again.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Matching output | The check adds 3 and 5. Output `8` matches the expected `8`, and the saved capture hash matches its bytes. |
