@@ -16,6 +16,9 @@ Quillbarrow Relay question returns Neri, with a citation to line 3.*
 [Run the seeded Workbench](examples/workbench-local-stack/README.md) to reproduce
 the answer, the no-match and integrity-error cases, and the Grafana count checks.
 
+[Replay the Copper Finch Coding Jobs patch](examples/coding-jobs-rollback/README.md)
+to see the branded Coding Jobs tab and verify approval, install, and rollback.
+
 ## Pick a project
 
 | What you want to do | Where to start |
