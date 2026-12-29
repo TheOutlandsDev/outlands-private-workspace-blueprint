@@ -34,6 +34,9 @@ to see Case #1 open, a retry reuse it, and an unknown service stay queued.
 [Run the Compute Pool dashboard replay](examples/compute-pool-dashboard-replay/README.md)
 to see a lease stay held after a timeout and the next job take the slot after completion.
 
+[Run the Resource Capacity replay](examples/resource-capacity-replay/README.md)
+to see why one worker can take a job while two others hold new work.
+
 ## Pick a project
 
 | What you want to do | Where to start |
