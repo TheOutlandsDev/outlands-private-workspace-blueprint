@@ -4,6 +4,11 @@ Follow a fictional approved board card through intake, worker selection,
 dispatch, acknowledgment, result verification, and lease release. Run from
 the Blueprint root with Python 3.10+ and SQLite.
 
+[![OUTLANDS Workload Engineering Lifecycle showing all three lease outcomes and both saved job links](../../assets/workload-engineering-lifecycle-branded.jpg)](../../assets/workload-engineering-lifecycle-branded.jpg)
+
+*Verified completion frees the worker for the second job. A lost acknowledgment
+or a conflicting result leaves the first lease held and the second job queued.*
+
 ```sh
 python3 -I -B examples/workload-engineering-lifecycle/replay.py
 ```
