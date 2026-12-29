@@ -40,6 +40,9 @@ to see why one worker can take a job while two others hold new work.
 [Run the Hosted Systems dashboard replay](examples/hosted-systems-dashboard-replay/README.md)
 to see why a running print queue can still be blocked by a required dependency.
 
+[Run the Mobile Command replay](examples/mobile-command-replay/README.md)
+to open worker telemetry at phone width and return with the same worker selected.
+
 ## Pick a project
 
 | What you want to do | Where to start |
