@@ -8,12 +8,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_FILES = 1046
+MAX_FILES = 1047
 MAX_TOTAL_BYTES = 8_000_000
 ALLOWED_EMAIL_DOMAINS = {'example.com', 'example.invalid', 'example.org'}
 # Visually reviewed fictional fixture captures and original blueprint artwork.
 # Any changed/new image requires a fresh review; arbitrary binaries stay blocked.
 REVIEWED_PUBLIC_IMAGES = {
+    'assets/account-portal-paper-finch-branded.jpg': 'b265af626f3c64a76457ca6b25f5db575bab33fbff17e736041addcfb644aac6',
     'assets/homepage-directory-branded.jpg': '42b3d1ae4989b733e16185e267767e72f9c4294342f70e963679d0df73cdfe00',
     'assets/out-engineering-stale-branded.jpg': '3baf0af0c1b4831ab3973df6bfef87df95887a24eb97b7eedf3eba69e29f1365',
     'assets/mobile-command-sorrel-branded.jpg': 'd0ee9622efe4a016e4e6526c76433960729950aa911961d5ca1c61143369d35b',

@@ -49,6 +49,9 @@ to see why a browser check from an earlier revision holds a release for review.
 [Run the Homepage service directory replay](examples/homepage-directory-replay/README.md)
 to see how three service cards report health and link availability separately.
 
+[Run the Account Portal replay](examples/account-portal-replay/README.md)
+to verify owner sign-in, restricted reader access, and session cleanup after sign-out.
+
 ## Pick a project
 
 | What you want to do | Where to start |
