@@ -25,6 +25,9 @@ to verify backup freshness, restore evidence, and the exact Prometheus alerts.
 [Run the Daily Cockpit refresh replay](examples/daily-cockpit-replay/README.md)
 to see a current zero and a stale zero side by side after a partial refresh.
 
+[Run the Fleet Inventory replay](examples/fleet-inventory-replay/README.md)
+to see healthy, stale, and unavailable services alongside Git project coverage.
+
 ## Pick a project
 
 | What you want to do | Where to start |
