@@ -8,12 +8,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_FILES = 1062
-MAX_TOTAL_BYTES = 8_000_000
+MAX_FILES = 1063
+MAX_TOTAL_BYTES = 8_100_000
 ALLOWED_EMAIL_DOMAINS = {'example.com', 'example.invalid', 'example.org'}
 # Visually reviewed fictional fixture captures and original blueprint artwork.
 # Any changed/new image requires a fresh review; arbitrary binaries stay blocked.
 REVIEWED_PUBLIC_IMAGES = {
+    'assets/inventory-reorder-planning-branded.jpg': '67cb7ef97daebacd525fe6781f7500e3380e66a7d56fbae87720bda92e3ce8cf',
     'assets/import-migration-workbench-branded.jpg': 'e0e035b00ad73e03b82ed28ddf1c79eaff0bc479382a73dc5d84f808ebd639cc',
     'assets/sql-report-workbench-branded.jpg': 'b646975f64dc7b2bf552ed6926e0cb41546d53d5ba6b154c0cc9e62d14aea821',
     'assets/release-update-workbench-branded.jpg': 'd755724ecdb246b24700526fdd906fc233425fe9ecf6b2895965c73d8a435576',
