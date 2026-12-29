@@ -8,12 +8,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_FILES = 1056
+MAX_FILES = 1057
 MAX_TOTAL_BYTES = 8_000_000
 ALLOWED_EMAIL_DOMAINS = {'example.com', 'example.invalid', 'example.org'}
 # Visually reviewed fictional fixture captures and original blueprint artwork.
 # Any changed/new image requires a fresh review; arbitrary binaries stay blocked.
 REVIEWED_PUBLIC_IMAGES = {
+    'assets/verified-transfers-results-branded.jpg': '99bbdae7448242a984bdadf2001a412396f3d451eea2aa88fda9cfdc5d6561d8',
     'assets/telemetry-chart-mixed-readings-branded.jpg': '52299c2261919c26e74dfc208da475ed7d08de357adc2e36fb1f00475b40e888',
     'assets/test-evidence-results-branded.jpg': '6071e2d469d037af591f1d7e131bb776ba9f99f1423029ee81fd7fcfaaaed5c2',
     'assets/operations-analytics-dispatch-branded.jpg': '17776111e24bde8617b7c1d30a870d1d469e5ae8b90dcafba9700674a9d56e09',

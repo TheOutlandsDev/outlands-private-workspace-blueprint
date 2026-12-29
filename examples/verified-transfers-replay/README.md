@@ -6,6 +6,12 @@ The three files are treated as opaque bytes in a disposable workspace.
 The expected backup manifest and its SHA-256 pin are defined in this example
 before the backup runs.
 
+[![OUTLANDS Verified Transfers results showing three matching restored files and two refused restores](../../assets/verified-transfers-results-branded.jpg)](../../assets/verified-transfers-results-branded.jpg)
+
+*All three fictional files matched the source byte for byte. The corrupt
+bundle created no restore directory, and the occupied destination stayed
+unchanged.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Verified round trip | Backup, pinned verification, and restore exit 0. All three restored files match the source byte for byte. |
