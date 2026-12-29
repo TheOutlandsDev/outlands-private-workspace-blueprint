@@ -52,6 +52,9 @@ to see how three service cards report health and link availability separately.
 [Run the Account Portal replay](examples/account-portal-replay/README.md)
 to verify owner sign-in, restricted reader access, and session cleanup after sign-out.
 
+[Run the Identity Administration replay](examples/identity-grant-replay/README.md)
+to see how grant expiry and revocation change access while the observer stays signed in.
+
 ## Pick a project
 
 | What you want to do | Where to start |
