@@ -4,6 +4,12 @@ Review due tasks, open incidents, and held workers in a read-only dashboard.
 The replay keeps the time and value of each last verified count when its
 fictional feed drops out.
 
+![OUTLANDS Daily Cockpit at 08:10 UTC showing zero current tasks, zero stale incidents last verified at 08:05 UTC, and one current held worker](../../assets/daily-cockpit-0810.jpg)
+
+*Branded capture of the fictional 08:10 UTC partial refresh. The incident
+count retains its 08:05 UTC observation time while tasks and workers show
+current counts.*
+
 ## Run offline
 
 On Linux with Python 3.10 or later, generate the self-contained cockpit from

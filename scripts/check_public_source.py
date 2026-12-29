@@ -8,12 +8,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_FILES = 1037
+MAX_FILES = 1038
 MAX_TOTAL_BYTES = 8_000_000
 ALLOWED_EMAIL_DOMAINS = {'example.com', 'example.invalid', 'example.org'}
 # Visually reviewed fictional fixture captures and original blueprint artwork.
 # Any changed/new image requires a fresh review; arbitrary binaries stay blocked.
 REVIEWED_PUBLIC_IMAGES = {
+    'assets/daily-cockpit-0810.jpg': '7d89a4d71ab3afcc718c86c79d4eade5ebd0a466318cf8773905aad497baf375',
     'assets/storage-recovery-copper-orchard.jpg': 'd66f5d6b39c69391622b1229f14e74a37378ac7723765778736bc390237977b8',
     'assets/coding-jobs-copper-finch.jpg': '152ec62307264a5ac4962f0ce16e59c35b555e92fa246da4bdd8f693041264fd',
     'assets/open-webui-seeded-workbench.jpg': 'a0f37f606e3af9cc1f5d7e1108cb4e7270749c547e00ebc440499aba4d15c437',

@@ -22,6 +22,9 @@ to see the branded Coding Jobs tab and verify approval, install, and rollback.
 [Run the Copper Orchard Storage & Recovery replay](examples/storage-recovery-dashboard/README.md)
 to verify backup freshness, restore evidence, and the exact Prometheus alerts.
 
+[Run the Daily Cockpit refresh replay](examples/daily-cockpit-replay/README.md)
+to see a current zero and a stale zero side by side after a partial refresh.
+
 ## Pick a project
 
 | What you want to do | Where to start |
