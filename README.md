@@ -46,6 +46,9 @@ to open worker telemetry at phone width and return with the same worker selected
 [Run the OUT Engineering release-readiness replay](examples/out-engineering-readiness/README.md)
 to see why a browser check from an earlier revision holds a release for review.
 
+[Run the Homepage service directory replay](examples/homepage-directory-replay/README.md)
+to see how three service cards report health and link availability separately.
+
 ## Pick a project
 
 | What you want to do | Where to start |
