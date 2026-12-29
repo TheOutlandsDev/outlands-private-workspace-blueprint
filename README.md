@@ -28,6 +28,9 @@ to see a current zero and a stale zero side by side after a partial refresh.
 [Run the Fleet Inventory replay](examples/fleet-inventory-replay/README.md)
 to see healthy, stale, and unavailable services alongside Git project coverage.
 
+[Run the Incident Triage replay](examples/incident-triage-replay/README.md)
+to see Case #1 open, a retry reuse it, and an unknown service stay queued.
+
 ## Pick a project
 
 | What you want to do | Where to start |
