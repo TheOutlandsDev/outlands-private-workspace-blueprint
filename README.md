@@ -37,6 +37,9 @@ to see a lease stay held after a timeout and the next job take the slot after co
 [Run the Resource Capacity replay](examples/resource-capacity-replay/README.md)
 to see why one worker can take a job while two others hold new work.
 
+[Run the Hosted Systems dashboard replay](examples/hosted-systems-dashboard-replay/README.md)
+to see why a running print queue can still be blocked by a required dependency.
+
 ## Pick a project
 
 | What you want to do | Where to start |

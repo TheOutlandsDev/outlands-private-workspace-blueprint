@@ -3,6 +3,10 @@
 Compare three fictional readiness snapshots for Paper Finch's print queue
 in native Grafana.
 
+[![Branded Hosted Systems Blocked view showing the catalog store down while the indexer and print queue are running](../../assets/hosted-systems-blocked-branded.jpg)](../../assets/hosted-systems-blocked-branded.jpg)
+
+*The fictional Paper Finch Blocked case, captured from the Grafana replay in Chromium.*
+
 | Seeded state | Expected result |
 | --- | --- |
 | Ready | The print queue and both transitive dependencies are confirmed running. |

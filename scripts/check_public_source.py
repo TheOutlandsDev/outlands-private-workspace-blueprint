@@ -8,12 +8,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_FILES = 1042
+MAX_FILES = 1043
 MAX_TOTAL_BYTES = 8_000_000
 ALLOWED_EMAIL_DOMAINS = {'example.com', 'example.invalid', 'example.org'}
 # Visually reviewed fictional fixture captures and original blueprint artwork.
 # Any changed/new image requires a fresh review; arbitrary binaries stay blocked.
 REVIEWED_PUBLIC_IMAGES = {
+    'assets/hosted-systems-blocked-branded.jpg': '25d3499c91e583e5f811196d56387bbeb54bbc41c46e26ac9ac1cb6394ec2411',
     'assets/resource-capacity-branded.jpg': '67524171cab7050ebab05510568305f5be6f218e6645a732bcaea8c2afadde6e',
     'assets/compute-pool-branded.jpg': 'ce8f91cccfce88699e949c0b180cff047acc8a3a6adf7567c40d4d7e3289d32e',
     'assets/incident-triage-branded.jpg': '9870602331516676849f20ff8e0537a72530ee26493fe08ddb7d71537ea3c7a4',
