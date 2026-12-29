@@ -5,6 +5,10 @@ loopback service. Each case uses a fresh SQLite ledger and a browser
 session seeded by the harness. The service checks the current grant on each
 application request.
 
+[![Branded Identity Administration Revoked evidence showing an HTTP 403 response and the fictional revocation audit row](../../assets/identity-administration-revoked-branded.jpg)](../../assets/identity-administration-revoked-branded.jpg)
+
+*The fictional Print Queue request is denied at tick 24, before the grant's original expiry. The audit row shows who revoked the grant and when.*
+
 | Case | Expected result |
 | --- | --- |
 | Granted | The signed-in observer can open Print Queue once the grant is recorded. Maintenance still returns HTTP 403. |
