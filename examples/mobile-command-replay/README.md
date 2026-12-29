@@ -3,6 +3,10 @@
 Open a fictional Grafana overview at phone width, drill into a worker's
 measurements, and return with that worker still selected.
 
+[![Branded Mobile Command portrait showing Sorrel Index at 0% CPU, no memory reading, and 24% filesystem free space](../../assets/mobile-command-sorrel-branded.jpg)](../../assets/mobile-command-sorrel-branded.jpg)
+
+*Fictional Sorrel Index detail captured in Chromium at 375 pixels wide.*
+
 ## Run offline
 
 Use Linux, Python 3.10 or later, Node.js with Playwright Core and its Chromium
