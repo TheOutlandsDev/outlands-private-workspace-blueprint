@@ -4,6 +4,11 @@ Run the public Program Data Hub CLI with fictional inputs. Each case creates a
 fresh SQLite database. The replay uses SQLite FTS5 for search and checks the
 stored rows and provenance independently.
 
+[![OUTLANDS Program Data Hub evidence showing one highlighted calibration result](../../assets/program-data-hub-calibration-branded.jpg)](../../assets/program-data-hub-calibration-branded.jpg)
+
+*The fictional observatory note returned one highlighted `calibration` result.
+The second import reused the first asset.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Document search and retry | Import the observatory note twice. Search for `calibration` returns one highlighted hit and the retry reuses the original asset. |
