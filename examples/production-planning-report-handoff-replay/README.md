@@ -6,6 +6,11 @@ receiving CLI with generated fixtures. It stores the source project's identity,
 fictional revision, manifest SHA-256 and quantity totals in a new analytics
 revision. The attachment records the upstream quantities as declared.
 
+[![OUTLANDS Production Planning Report Handoff showing an accepted 100-unit report and both refusal cases](../../assets/production-planning-report-handoff-branded.jpg)](../../assets/production-planning-report-handoff-branded.jpg)
+
+*The valid report reconciles 100 units and creates one Analytics revision.
+Both refusals preserve the saved revision, report attachment, and SQLite bytes.*
+
 | Seeded case | Expected result |
 | --- | --- |
 | Valid report | 100 units of remaining demand equals 20 dock-allocated, 60 covered and 20 uncovered. One new analytics revision stores the report reference. |

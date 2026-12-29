@@ -79,6 +79,9 @@ to see a matching result, a saved mismatch, and a stale plan refused before exec
 [Run the Production Planning Order Revision replay](examples/production-planning-order-revision-replay/README.md)
 to see a fictional order rise from 50 to 60 units while rejected edits preserve the saved plan.
 
+[Run the Production Planning Report Handoff replay](examples/production-planning-report-handoff-replay/README.md)
+to attach a verified fictional planning report and see how the receiving CLI handles changed files and inconsistent totals.
+
 [Run the Inventory Reorder Planning replay](examples/inventory-reorder-planning-replay/README.md)
 to see how crossing the reorder point changes the suggested quantity and how an invalid count is refused.
 
